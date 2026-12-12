@@ -1,0 +1,6 @@
+# Keep data files byte-stable across platforms
+*.csv  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+# If a data file grows large, track it with Git LFS instead of plain git:
+#   git lfs track "datasets/<id>/data.csv"

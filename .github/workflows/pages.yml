@@ -1,0 +1,37 @@
+name: Publish catalog (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "registry.json", "registry.csv"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp docs/index.md _site/index.md
+          mkdir -p _site/how-to && cp docs/how-to/*.md _site/how-to/
+          cp registry.json registry.csv _site/
+          cp docs/_config.yml _site/ 2>/dev/null || true
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_site
+          destination: ./_out
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_out
+      - id: deployment
+        uses: actions/deploy-pages@v4

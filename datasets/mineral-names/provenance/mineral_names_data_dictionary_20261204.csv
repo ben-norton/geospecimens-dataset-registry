@@ -1,0 +1,106 @@
+uuid,column_name,column_label,column_description,column_datatype,is_nullable,table_name,table_label,table_description,database_name,object_type,has_model,model_name,history_note,usage_note,created_at,updated_at
+de5078e6-eb1e-11f0-b11e-266ca4a8eb4f,name,Name,,varchar(255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de507ca8-eb1e-11f0-b11e-266ca4a8eb4f,name_type,Name Type,skos:hiddenLabel for name type expressed for machine actionable methods (e.g. API get paramter),varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de508136-eb1e-11f0-b11e-266ca4a8eb4f,name_type_label,Name Type Label,skos:prefLabel for the Top level categorization of mineral names that include alternate names and classification. Subtypes are organization by category or hierarchical rank,varchar(255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,Not present in the database schema as of 2026-10-31,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de508629-eb1e-11f0-b11e-266ca4a8eb4f,sources,Sources,"Citable sources of mineral names, primarily used for classification systems",varchar(1000),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de508a0c-eb1e-11f0-b11e-266ca4a8eb4f,remarks,Remarks,,text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de508e73-eb1e-11f0-b11e-266ca4a8eb4f,description,Description,"Description of name from cited sources (Rruff, MinDat)",text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de5092d7-eb1e-11f0-b11e-266ca4a8eb4f,chemical_formula,Chemical Formula,Ideal chemical formula,varchar(1255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de5098f9-eb1e-11f0-b11e-266ca4a8eb4f,variety_of_name,Variety Of Name,Name of mineral related to variety,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de509f82-eb1e-11f0-b11e-266ca4a8eb4f,variety_of_name_type,Variety Of Name Type,Name type of related mineral,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50a606-eb1e-11f0-b11e-266ca4a8eb4f,ima_number,Ima Number,IMA Number,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50aaa7-eb1e-11f0-b11e-266ca4a8eb4f,ima_status,Ima Status,,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50af88-eb1e-11f0-b11e-266ca4a8eb4f,chemistry_elements,Chemistry Elements,,varchar(255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50b53e-eb1e-11f0-b11e-266ca4a8eb4f,crystal_systems,Crystal Systems,,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50bb0c-eb1e-11f0-b11e-266ca4a8eb4f,paragenetic_modes,Paragenetic Modes,,text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50c02e-eb1e-11f0-b11e-266ca4a8eb4f,oldest_known_age,Oldest Known Age,,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50c615-eb1e-11f0-b11e-266ca4a8eb4f,type_locality,Type Locality,,varchar(255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50d1f3-eb1e-11f0-b11e-266ca4a8eb4f,source_table_name,Source Table Name,Temp column for stoiring source table name,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,Not present in the database schema as of 2026-10-31,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50d755-eb1e-11f0-b11e-266ca4a8eb4f,mindat_resource_url,Mindat Resource Url,URL to MinDat resource associated wtih the Mineral,varchar(255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50e20c-eb1e-11f0-b11e-266ca4a8eb4f,heys_number,Heys Number,,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50e684-eb1e-11f0-b11e-266ca4a8eb4f,dana_number,Dana Number,,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de50eaf8-eb1e-11f0-b11e-266ca4a8eb4f,strunz_mindat_number,Strunz Mindat Number,,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-01-06 08:43:45,2026-10-31 12:25:45
+de6df693-eb1e-11f0-b11e-266ca4a8eb4f,,,,,,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,table,0,,,,2026-01-06 08:43:46,2026-10-31 12:25:45
+d809926b-d560-11f1-b606-86fcfde9fe6c,id,ID,,bigint unsigned,NO,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d815291c-d560-11f1-b606-86fcfde9fe6c,uuid,UUID,,char(36),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d8209c0a-d560-11f1-b606-86fcfde9fe6c,label_en,Label En,,text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d82c32f4-d560-11f1-b606-86fcfde9fe6c,label_de,Label De,,text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d837a879-d560-11f1-b606-86fcfde9fe6c,label_fr,Label Fr,,text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d8434307-d560-11f1-b606-86fcfde9fe6c,translation_remarks,Translation Remarks,,text,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d84ed7be-d560-11f1-b606-86fcfde9fe6c,name_variant_type,Name Variant Type,Top-level generalized categorization of mineral name types,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d85a6fb3-d560-11f1-b606-86fcfde9fe6c,name_variant,Name Variant,"Categorization scheme for name variant types into more specific groups such as Fleischers Group is the varient of the name variant type, Group)",varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d865e451-d560-11f1-b606-86fcfde9fe6c,name_variant_label,Name Variant Label,"Human readable, formal version of the name variant",varchar(255),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:34,2026-10-31 12:25:34
+d8717a30-d560-11f1-b606-86fcfde9fe6c,name_type_uri,Name Type Uri,URI of term in https://kos.geospecimens.org/vocab/geological-specimen-name-type,varchar(100),YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:35,2026-10-31 12:25:35
+d87d1a04-d560-11f1-b606-86fcfde9fe6c,parent_id,Parent ID,,bigint unsigned,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:35,2026-10-31 12:25:35
+d888af82-d560-11f1-b606-86fcfde9fe6c,updated_at,Updated At,,timestamp,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:35,2026-10-31 12:25:35
+d8944638-d560-11f1-b606-86fcfde9fe6c,created_at,Created At,,timestamp,YES,mineral_names,Mineral Names,"Registry of mineral names thatr includes all name types and subtypes. Single-parent child relationships can be created. Records are grouped by name, not by source similar to its predecessor. Related tables: mineral_varieties (mineral_name_id), mineral_names (parent_id), classification_codes (mineral_name_id)
+
+2025/08/05",geospecimens_data_registry,column,0,,,,2026-10-31 12:25:35,2026-10-31 12:25:35

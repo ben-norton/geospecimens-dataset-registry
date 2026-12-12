@@ -1,0 +1,2329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geospecimens.org/schemas/ch-portal/dataset-registry/dataset_metadata_schema.json",
+  "title": "Collections Portal Dataset Registry — Dataset Metadata Record",
+  "description": "Metadata record for a dataset in the authoritative dataset registry of the Swiss geology collections portal. Modelled on W3C DCAT 3 (dcat:Dataset with its dcat:Distribution(s) and dcat:CatalogRecord), with Dublin Core Terms, PROV-O, ADMS and SPDX properties as used by DCAT 3, plus a small 'reg:' extension for collections-specific fields. Each property carries an 'x-dcat' block giving the RDF property, IRI, range and cardinality so records can be exported to DCAT RDF without loss. Field names are snake_case; multilingual literals are language maps (LangString).",
+  "version": "1.0.0",
+  "x-conforms-to": [
+    "https://www.w3.org/TR/vocab-dcat-3/"
+  ],
+  "x-namespaces": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "adms": "http://www.w3.org/ns/adms#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "reg": "https://geospecimens.org/ns/registry#"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "dataset_type",
+    "title",
+    "description",
+    "themes",
+    "publisher",
+    "contact_points",
+    "modified",
+    "status",
+    "languages",
+    "license",
+    "access_rights",
+    "catalog_record"
+  ],
+  "properties": {
+    "id": {
+      "title": "Registry identifier",
+      "description": "Persistent, registry-assigned identifier of the dataset record. Used as the subject IRI of the dcat:Dataset when serialised to RDF. Stable within the registry; never reused. Recommended form: UUID or prefixed slug.",
+      "type": "string",
+      "minLength": 1,
+      "x-dcat": {
+        "property": "dct:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "range": "rdfs:Literal",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        "ch-geo-ds-0001a2b3"
+      ],
+      "x-group": "identification"
+    },
+    "identifiers": {
+      "title": "Other identifiers",
+      "description": "Additional identifiers under which the same dataset is known in other systems (GBIF dataset key, DOI, IPT resource ID, institution-internal ID). Each entry carries the scheme and value. GBIF dataset key and DOI are strongly recommended once the dataset is published.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Identifier"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "adms:identifier",
+        "iri": "http://www.w3.org/ns/adms#identifier",
+        "range": "adms:Identifier",
+        "cardinality": "0..n",
+        "source": "ADMS"
+      },
+      "examples": [
+        [
+          {
+            "scheme": "GBIF",
+            "value": "5a1b2c3d-…"
+          },
+          {
+            "scheme": "DOI",
+            "value": "10.15468/abcd12"
+          }
+        ]
+      ],
+      "x-group": "identification"
+    },
+    "dataset_type": {
+      "title": "Dataset type",
+      "description": "Kind of dataset in the portal sense: specimen/occurrence data, a checklist, sampling-event data, or a metadata-only description of a collection. Drives validation of distributions and record counts downstream.",
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "occurrence",
+        "checklist",
+        "sampling-event",
+        "metadata-only"
+      ],
+      "x-dcat": {
+        "property": "dct:type",
+        "iri": "http://purl.org/dc/terms/type",
+        "range": "skos:Concept",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "reg:DatasetType — occurrence | checklist | sampling-event | metadata-only (aligned to GBIF dataset types)",
+      "examples": [
+        "occurrence"
+      ],
+      "x-group": "identification"
+    },
+    "title": {
+      "title": "Title",
+      "description": "Name given to the dataset. Multilingual: one value per language tag. At least one language required; English recommended for international aggregation.",
+      "$ref": "#/$defs/LangString",
+      "x-dcat": {
+        "property": "dct:title",
+        "iri": "http://purl.org/dc/terms/title",
+        "range": "rdfs:Literal (language-tagged)",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "IETF BCP 47 language tag (Swiss portal: de, fr, it, rm, en)",
+      "examples": [
+        {
+          "de": "Mineralogische Sammlung NMBE",
+          "en": "Mineralogical collection NMBE"
+        }
+      ],
+      "x-group": "identification"
+    },
+    "description": {
+      "title": "Description",
+      "description": "Free-text account of the dataset: scope, content, collecting history, caveats. Multilingual. Markdown allowed; avoid HTML.",
+      "$ref": "#/$defs/LangString",
+      "x-dcat": {
+        "property": "dct:description",
+        "iri": "http://purl.org/dc/terms/description",
+        "range": "rdfs:Literal (language-tagged)",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "IETF BCP 47 language tag (Swiss portal: de, fr, it, rm, en)",
+      "examples": [
+        {
+          "en": "Specimen-level records of the mineral collection …"
+        }
+      ],
+      "x-group": "identification"
+    },
+    "alternative_titles": {
+      "title": "Alternative titles",
+      "description": "Other names or abbreviations for the dataset.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:alternative",
+        "iri": "http://purl.org/dc/terms/alternative",
+        "range": "rdfs:Literal",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        [
+          "NMBE Minerals"
+        ]
+      ],
+      "x-group": "identification"
+    },
+    "keywords": {
+      "title": "Keywords",
+      "description": "Free-text tags describing the dataset. Lower-case, singular where sensible.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dcat:keyword",
+        "iri": "http://www.w3.org/ns/dcat#keyword",
+        "range": "rdfs:Literal",
+        "cardinality": "0..n",
+        "source": "DCAT 3"
+      },
+      "examples": [
+        [
+          "mineralogy",
+          "Switzerland",
+          "museum collection"
+        ]
+      ],
+      "x-group": "classification"
+    },
+    "themes": {
+      "title": "Themes",
+      "description": "Main category of the dataset from a SKOS concept scheme. DCAT 3 requires dcat:themeTaxonomy on the catalog; the registry fixes it to the EU Data Theme table for opendata.swiss compatibility.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^http://publications\\.europa\\.eu/resource/authority/data-theme/[A-Z_]+$"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "x-dcat": {
+        "property": "dcat:theme",
+        "iri": "http://www.w3.org/ns/dcat#theme",
+        "range": "skos:Concept",
+        "cardinality": "1..n",
+        "source": "DCAT 3"
+      },
+      "x-vocabulary": "EU Data Theme authority table — http://publications.europa.eu/resource/authority/data-theme",
+      "examples": [
+        [
+          "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+        ]
+      ],
+      "x-group": "classification"
+    },
+    "subjects": {
+      "title": "Subjects",
+      "description": "Domain subject concepts (e.g. GCMD, UNESCO, or project vocabularies) finer than themes. Optional; use for discipline facets in the portal UI.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:subject",
+        "iri": "http://purl.org/dc/terms/subject",
+        "range": "skos:Concept",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        [
+          "http://vocabs.geospecimens.org/subject/mineralogy"
+        ]
+      ],
+      "x-group": "classification"
+    },
+    "geologic_age_coverage": {
+      "title": "Geologic age coverage",
+      "description": "Chronostratigraphic intervals represented by the specimens (NOT the collecting dates — see temporal_coverage). Registry profile of dct:coverage for Earth-science collections.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:coverage",
+        "iri": "http://purl.org/dc/terms/coverage",
+        "range": "skos:Concept",
+        "cardinality": "0..n",
+        "source": "Registry extension"
+      },
+      "x-vocabulary": "ICS International Chronostratigraphic Chart IRIs — http://resource.geosciml.org/classifier/ics/ischart/",
+      "examples": [
+        [
+          "http://resource.geosciml.org/classifier/ics/ischart/Jurassic"
+        ]
+      ],
+      "x-group": "classification"
+    },
+    "publisher": {
+      "title": "Publisher",
+      "description": "Entity responsible for making the dataset available — normally the holding institution. Publisher identifier should be the GRSciColl institution key where one exists; ROR as secondary.",
+      "$ref": "#/$defs/Agent",
+      "x-dcat": {
+        "property": "dct:publisher",
+        "iri": "http://purl.org/dc/terms/publisher",
+        "range": "foaf:Agent",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        {
+          "name": "Naturhistorisches Museum Bern",
+          "identifier": "https://ror.org/…",
+          "grscicoll_key": "…",
+          "type": "Organization"
+        }
+      ],
+      "x-group": "agents"
+    },
+    "creators": {
+      "title": "Creators",
+      "description": "Entities primarily responsible for producing the dataset (curators, digitisation teams).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Agent"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:creator",
+        "iri": "http://purl.org/dc/terms/creator",
+        "range": "foaf:Agent",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "x-group": "agents"
+    },
+    "contact_points": {
+      "title": "Contact points",
+      "description": "Contact information for sending comments or questions about the dataset. At least one; role-based mailbox preferred over personal address.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ContactPoint"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "x-dcat": {
+        "property": "dcat:contactPoint",
+        "iri": "http://www.w3.org/ns/dcat#contactPoint",
+        "range": "vcard:Kind",
+        "cardinality": "1..n",
+        "source": "DCAT 3"
+      },
+      "examples": [
+        [
+          {
+            "name": "Collection manager, Earth sciences",
+            "email": "collections@example.ch",
+            "organization": "NMBE"
+          }
+        ]
+      ],
+      "x-group": "agents"
+    },
+    "qualified_attributions": {
+      "title": "Qualified attributions",
+      "description": "Agents with a stated role towards the dataset (custodian, owner, funder, data steward).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Attribution"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "prov:qualifiedAttribution",
+        "iri": "http://www.w3.org/ns/prov#qualifiedAttribution",
+        "range": "prov:Attribution",
+        "cardinality": "0..n",
+        "source": "PROV"
+      },
+      "x-vocabulary": "ISO 19115 CI_RoleCode (http://def.isotc211.org/iso19115/-1/2014/CommonClasses/code/CI_RoleCode/) e.g. custodian, owner, originator, distributor, pointOfContact",
+      "examples": [
+        [
+          {
+            "agent": {
+              "name": "SwissCollNet"
+            },
+            "role": "funder"
+          }
+        ]
+      ],
+      "x-group": "agents"
+    },
+    "issued": {
+      "title": "Release date",
+      "description": "Date of formal issuance (publication) of the dataset.",
+      "type": "string",
+      "format": "date",
+      "x-dcat": {
+        "property": "dct:issued",
+        "iri": "http://purl.org/dc/terms/issued",
+        "range": "xsd:date | xsd:dateTime",
+        "cardinality": "0..1",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        "2026-03-15"
+      ],
+      "x-group": "lifecycle"
+    },
+    "modified": {
+      "title": "Modification date",
+      "description": "Most recent date on which the dataset content was changed.",
+      "type": "string",
+      "format": "date-time",
+      "x-dcat": {
+        "property": "dct:modified",
+        "iri": "http://purl.org/dc/terms/modified",
+        "range": "xsd:date | xsd:dateTime",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        "2026-11-30T09:12:00Z"
+      ],
+      "x-group": "lifecycle"
+    },
+    "accrual_periodicity": {
+      "title": "Update frequency",
+      "description": "Frequency with which the dataset is updated.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^http://publications\\.europa\\.eu/resource/authority/frequency/[A-Z_]+$",
+      "x-dcat": {
+        "property": "dct:accrualPeriodicity",
+        "iri": "http://purl.org/dc/terms/accrualPeriodicity",
+        "range": "dct:Frequency",
+        "cardinality": "0..1",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "EU Frequency authority table — http://publications.europa.eu/resource/authority/frequency",
+      "examples": [
+        "http://publications.europa.eu/resource/authority/frequency/QUARTERLY"
+      ],
+      "x-group": "lifecycle"
+    },
+    "status": {
+      "title": "Status",
+      "description": "Lifecycle status of the dataset. adms:status is a DCAT 3 Resource property.",
+      "type": "string",
+      "format": "uri",
+      "enum": [
+        "http://publications.europa.eu/resource/authority/dataset-status/COMPLETED",
+        "http://publications.europa.eu/resource/authority/dataset-status/DEVELOP",
+        "http://publications.europa.eu/resource/authority/dataset-status/DEPRECATED",
+        "http://publications.europa.eu/resource/authority/dataset-status/WITHDRAWN"
+      ],
+      "x-dcat": {
+        "property": "adms:status",
+        "iri": "http://www.w3.org/ns/adms#status",
+        "range": "skos:Concept",
+        "cardinality": "1..1",
+        "source": "ADMS"
+      },
+      "x-vocabulary": "EU Dataset Status authority table — http://publications.europa.eu/resource/authority/dataset-status (COMPLETED | DEVELOP | DEPRECATED | WITHDRAWN)",
+      "examples": [
+        "http://publications.europa.eu/resource/authority/dataset-status/COMPLETED"
+      ],
+      "x-group": "lifecycle"
+    },
+    "languages": {
+      "title": "Languages",
+      "description": "Languages of the dataset content. BCP 47 tags in JSON; map to EU Language authority IRIs on RDF export.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "x-dcat": {
+        "property": "dct:language",
+        "iri": "http://purl.org/dc/terms/language",
+        "range": "dct:LinguisticSystem",
+        "cardinality": "1..n",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "IETF BCP 47 language tag (Swiss portal: de, fr, it, rm, en)",
+      "examples": [
+        [
+          "de",
+          "en"
+        ]
+      ],
+      "x-group": "language"
+    },
+    "spatial_coverage": {
+      "title": "Spatial coverage",
+      "description": "Geographic region(s) covered by the dataset — collecting localities, not the museum location.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Location"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:spatial",
+        "iri": "http://purl.org/dc/terms/spatial",
+        "range": "dct:Location",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "GeoNames IRI (https://sws.geonames.org/) or swisstopo administrative unit; Switzerland = https://sws.geonames.org/2658434/",
+      "examples": [
+        [
+          {
+            "label": "Switzerland",
+            "identifier": "https://sws.geonames.org/2658434/",
+            "bbox": "POLYGON((5.96 45.82,10.49 45.82,10.49 47.81,5.96 47.81,5.96 45.82))"
+          }
+        ]
+      ],
+      "x-group": "spatial"
+    },
+    "spatial_resolution_in_meters": {
+      "title": "Spatial resolution (m)",
+      "description": "Minimum spatial separation resolvable in the dataset, in metres. Use to signal generalisation of sensitive localities.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "x-dcat": {
+        "property": "dcat:spatialResolutionInMeters",
+        "iri": "http://www.w3.org/ns/dcat#spatialResolutionInMeters",
+        "range": "xsd:decimal",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "examples": [
+        100
+      ],
+      "x-group": "spatial"
+    },
+    "temporal_coverage": {
+      "title": "Temporal coverage",
+      "description": "Period of time covered by the dataset — the span of collecting/acquisition events. Geologic age is NOT temporal coverage; see geologic_age_coverage.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PeriodOfTime"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:temporal",
+        "iri": "http://purl.org/dc/terms/temporal",
+        "range": "dct:PeriodOfTime",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        [
+          {
+            "start_date": "1830-01-01",
+            "end_date": "2025-12-31"
+          }
+        ]
+      ],
+      "x-group": "temporal"
+    },
+    "temporal_resolution": {
+      "title": "Temporal resolution",
+      "description": "Minimum time period resolvable in the dataset.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+      "x-dcat": {
+        "property": "dcat:temporalResolution",
+        "iri": "http://www.w3.org/ns/dcat#temporalResolution",
+        "range": "xsd:duration",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "x-vocabulary": "ISO 8601 duration (xsd:duration), e.g. P1D, P1Y",
+      "examples": [
+        "P1D"
+      ],
+      "x-group": "temporal"
+    },
+    "license": {
+      "title": "License",
+      "description": "Legal document under which the dataset is made available. Mandatory in the registry: every dataset must declare a single license. CC0, CC BY or CC BY-NC only for GBIF publication.",
+      "type": "string",
+      "format": "uri",
+      "x-dcat": {
+        "property": "dct:license",
+        "iri": "http://purl.org/dc/terms/license",
+        "range": "dct:LicenseDocument",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "Creative Commons license IRIs (CC0-1.0, CC-BY-4.0, CC-BY-NC-4.0) — https://creativecommons.org/ ; SPDX identifier in parentheses",
+      "examples": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "x-group": "rights"
+    },
+    "access_rights": {
+      "title": "Access rights",
+      "description": "Information regarding who can access the dataset.",
+      "type": "string",
+      "format": "uri",
+      "enum": [
+        "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+        "http://publications.europa.eu/resource/authority/access-right/RESTRICTED",
+        "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+      ],
+      "x-dcat": {
+        "property": "dct:accessRights",
+        "iri": "http://purl.org/dc/terms/accessRights",
+        "range": "dct:RightsStatement",
+        "cardinality": "1..1",
+        "source": "DCTERMS"
+      },
+      "x-vocabulary": "EU Access Right authority table — http://publications.europa.eu/resource/authority/access-right (PUBLIC | RESTRICTED | NON_PUBLIC)",
+      "examples": [
+        "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+      ],
+      "x-group": "rights"
+    },
+    "rights": {
+      "title": "Rights statement",
+      "description": "Additional rights information not covered by license or access rights (e.g. attribution text, image rights differing from data rights).",
+      "$ref": "#/$defs/LangString",
+      "x-dcat": {
+        "property": "dct:rights",
+        "iri": "http://purl.org/dc/terms/rights",
+        "range": "dct:RightsStatement",
+        "cardinality": "0..1",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        {
+          "en": "Images are licensed separately; see distribution-level rights."
+        }
+      ],
+      "x-group": "rights"
+    },
+    "rights_holder": {
+      "title": "Rights holder",
+      "description": "Agent owning or managing rights over the dataset. Defaults to the publisher when absent.",
+      "$ref": "#/$defs/Agent",
+      "x-dcat": {
+        "property": "dct:rightsHolder",
+        "iri": "http://purl.org/dc/terms/rightsHolder",
+        "range": "foaf:Agent",
+        "cardinality": "0..1",
+        "source": "DCTERMS"
+      },
+      "x-group": "rights"
+    },
+    "conforms_to": {
+      "title": "Conforms to",
+      "description": "Standards or data models the dataset content conforms to.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:conformsTo",
+        "iri": "http://purl.org/dc/terms/conformsTo",
+        "range": "dct:Standard",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        [
+          "http://rs.tdwg.org/dwc/",
+          "https://geospecimens.org/schemas/ch-portal/import-schema/v1.3"
+        ]
+      ],
+      "x-group": "conformance"
+    },
+    "provenance": {
+      "title": "Provenance statement",
+      "description": "Statement of changes in ownership and custody, and of the digitisation / ETL history significant for authenticity.",
+      "$ref": "#/$defs/LangString",
+      "x-dcat": {
+        "property": "dct:provenance",
+        "iri": "http://purl.org/dc/terms/provenance",
+        "range": "dct:ProvenanceStatement",
+        "cardinality": "0..1",
+        "source": "DCTERMS"
+      },
+      "x-group": "provenance"
+    },
+    "was_generated_by": {
+      "title": "Generating activity",
+      "description": "Activity (digitisation campaign, ETL pipeline run, migration) that produced the dataset.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Activity"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "prov:wasGeneratedBy",
+        "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
+        "range": "prov:Activity",
+        "cardinality": "0..n",
+        "source": "PROV"
+      },
+      "examples": [
+        [
+          {
+            "label": "GeoDAGI ETL v1.3",
+            "started_at": "2026-05-01",
+            "ended_at": "2026-05-03",
+            "used": [
+              "https://github.com/…"
+            ]
+          }
+        ]
+      ],
+      "x-group": "provenance"
+    },
+    "sources": {
+      "title": "Sources",
+      "description": "Resources from which the dataset is derived (source database export, legacy catalogue).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "range": "dcat:Dataset | rdfs:Resource",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "x-group": "provenance"
+    },
+    "version": {
+      "title": "Version",
+      "description": "Version indicator of the dataset. Semantic versioning recommended.",
+      "type": "string",
+      "minLength": 1,
+      "x-dcat": {
+        "property": "dcat:version",
+        "iri": "http://www.w3.org/ns/dcat#version",
+        "range": "rdfs:Literal",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "examples": [
+        "2.1.0"
+      ],
+      "x-group": "versioning"
+    },
+    "version_notes": {
+      "title": "Version notes",
+      "description": "Description of the differences between this version and the previous one.",
+      "$ref": "#/$defs/LangString",
+      "x-dcat": {
+        "property": "adms:versionNotes",
+        "iri": "http://www.w3.org/ns/adms#versionNotes",
+        "range": "rdfs:Literal (language-tagged)",
+        "cardinality": "0..1",
+        "source": "ADMS"
+      },
+      "x-group": "versioning"
+    },
+    "is_version_of": {
+      "title": "Is version of",
+      "description": "Identifier of the abstract dataset of which this is a version.",
+      "type": "string",
+      "format": "uri",
+      "x-dcat": {
+        "property": "dcat:isVersionOf",
+        "iri": "http://www.w3.org/ns/dcat#isVersionOf",
+        "range": "dcat:Dataset",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "x-group": "versioning"
+    },
+    "has_version": {
+      "title": "Has versions",
+      "description": "Identifiers of versions of this dataset.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dcat:hasVersion",
+        "iri": "http://www.w3.org/ns/dcat#hasVersion",
+        "range": "dcat:Dataset",
+        "cardinality": "0..n",
+        "source": "DCAT 3"
+      },
+      "x-group": "versioning"
+    },
+    "previous_version": {
+      "title": "Previous version",
+      "description": "Identifier of the version immediately preceding this one.",
+      "type": "string",
+      "format": "uri",
+      "x-dcat": {
+        "property": "dcat:previousVersion",
+        "iri": "http://www.w3.org/ns/dcat#previousVersion",
+        "range": "dcat:Dataset",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "x-group": "versioning"
+    },
+    "has_current_version": {
+      "title": "Current version",
+      "description": "Identifier of the current (latest) version of this dataset.",
+      "type": "string",
+      "format": "uri",
+      "x-dcat": {
+        "property": "dcat:hasCurrentVersion",
+        "iri": "http://www.w3.org/ns/dcat#hasCurrentVersion",
+        "range": "dcat:Dataset",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "x-group": "versioning"
+    },
+    "replaces": {
+      "title": "Replaces",
+      "description": "Identifier of a dataset that this one supersedes.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:replaces",
+        "iri": "http://purl.org/dc/terms/replaces",
+        "range": "dcat:Dataset",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "x-group": "versioning"
+    },
+    "in_series": {
+      "title": "In series",
+      "description": "Dataset series (e.g. annual snapshots) of which this dataset is a member.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dcat:inSeries",
+        "iri": "http://www.w3.org/ns/dcat#inSeries",
+        "range": "dcat:DatasetSeries",
+        "cardinality": "0..n",
+        "source": "DCAT 3"
+      },
+      "x-group": "relations"
+    },
+    "has_part": {
+      "title": "Has part",
+      "description": "Datasets that are components of this dataset.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:hasPart",
+        "iri": "http://purl.org/dc/terms/hasPart",
+        "range": "dcat:Dataset",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "x-group": "relations"
+    },
+    "is_referenced_by": {
+      "title": "Is referenced by",
+      "description": "Publications or resources that cite or reference the dataset.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:isReferencedBy",
+        "iri": "http://purl.org/dc/terms/isReferencedBy",
+        "range": "rdfs:Resource",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "examples": [
+        [
+          "https://doi.org/10.3897/…"
+        ]
+      ],
+      "x-group": "relations"
+    },
+    "relations": {
+      "title": "Related resources",
+      "description": "Untyped links to related resources. Prefer qualified_relations when the role is known.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dct:relation",
+        "iri": "http://purl.org/dc/terms/relation",
+        "range": "rdfs:Resource",
+        "cardinality": "0..n",
+        "source": "DCTERMS"
+      },
+      "x-group": "relations"
+    },
+    "qualified_relations": {
+      "title": "Qualified relations",
+      "description": "Links to related resources with an explicit role — used in the registry to bind datasets to GRSciColl collections and institutions. Every dataset must link at least one GRSciColl collection via role=collection (registry rule).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Relationship"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dcat:qualifiedRelation",
+        "iri": "http://www.w3.org/ns/dcat#qualifiedRelation",
+        "range": "dcat:Relationship",
+        "cardinality": "0..n",
+        "source": "DCAT 3"
+      },
+      "x-vocabulary": "reg:RelationRole — collection | institution | source | derived | supplement | related (registry-defined roles for dcat:hadRole)",
+      "examples": [
+        [
+          {
+            "relation": "https://www.gbif.org/grscicoll/collection/…",
+            "role": "collection"
+          }
+        ]
+      ],
+      "x-group": "relations"
+    },
+    "landing_page": {
+      "title": "Landing page",
+      "description": "Web page that gives access to the dataset, its distributions and/or additional information.",
+      "type": "string",
+      "format": "uri",
+      "x-dcat": {
+        "property": "dcat:landingPage",
+        "iri": "http://www.w3.org/ns/dcat#landingPage",
+        "range": "foaf:Document",
+        "cardinality": "0..1",
+        "source": "DCAT 3"
+      },
+      "examples": [
+        "https://portal.example.ch/datasets/ch-geo-ds-0001a2b3"
+      ],
+      "x-group": "relations"
+    },
+    "documentation": {
+      "title": "Documentation",
+      "description": "Pages or documents describing the dataset (methods, data dictionary).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "foaf:page",
+        "iri": "http://xmlns.com/foaf/0.1/page",
+        "range": "foaf:Document",
+        "cardinality": "0..n",
+        "source": "FOAF"
+      },
+      "x-group": "relations"
+    },
+    "distributions": {
+      "title": "Distributions",
+      "description": "Available representations of the dataset (DwC-A download, IPT/EML endpoint, API, portal export). Required (1..n) once status = COMPLETED.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Distribution"
+      },
+      "uniqueItems": true,
+      "x-dcat": {
+        "property": "dcat:distribution",
+        "iri": "http://www.w3.org/ns/dcat#distribution",
+        "range": "dcat:Distribution",
+        "cardinality": "0..n",
+        "source": "DCAT 3"
+      },
+      "x-group": "distributions"
+    },
+    "record_count": {
+      "title": "Record count",
+      "description": "Number of specimen/occurrence records in the dataset at the last modification. No DCAT equivalent; registry extension.",
+      "type": "integer",
+      "minimum": 0,
+      "x-dcat": {
+        "property": "reg:recordCount",
+        "iri": "https://geospecimens.org/ns/registry#recordCount",
+        "range": "xsd:nonNegativeInteger",
+        "cardinality": "0..1",
+        "source": "Registry extension"
+      },
+      "examples": [
+        48213
+      ],
+      "x-group": "registry"
+    },
+    "record_count_date": {
+      "title": "Record count date",
+      "description": "Date on which record_count was measured.",
+      "type": "string",
+      "format": "date",
+      "x-dcat": {
+        "property": "reg:recordCountDate",
+        "iri": "https://geospecimens.org/ns/registry#recordCountDate",
+        "range": "xsd:date",
+        "cardinality": "0..1",
+        "source": "Registry extension"
+      },
+      "examples": [
+        "2026-11-30"
+      ],
+      "x-group": "registry"
+    },
+    "gbif_publishing_organization_key": {
+      "title": "GBIF publishing organisation",
+      "description": "GBIF Registry key of the publishing organisation, if the dataset is published to GBIF.",
+      "type": "string",
+      "minLength": 1,
+      "x-dcat": {
+        "property": "reg:gbifPublishingOrganizationKey",
+        "iri": "https://geospecimens.org/ns/registry#gbifPublishingOrganizationKey",
+        "range": "xsd:string",
+        "cardinality": "0..1",
+        "source": "Registry extension"
+      },
+      "x-vocabulary": "GRSciColl / GBIF Registry key or IRI — https://www.gbif.org/grscicoll",
+      "x-group": "registry"
+    },
+    "ipt_resource_url": {
+      "title": "IPT resource URL",
+      "description": "URL of the resource on the institution's or hub's Integrated Publishing Toolkit, if any. Also expose as a distribution with media type application/zip (DwC-A).",
+      "type": "string",
+      "format": "uri",
+      "x-dcat": {
+        "property": "reg:iptResourceUrl",
+        "iri": "https://geospecimens.org/ns/registry#iptResourceUrl",
+        "range": "xsd:anyURI",
+        "cardinality": "0..1",
+        "source": "Registry extension"
+      },
+      "examples": [
+        "https://ipt.example.ch/resource?r=nmbe-minerals"
+      ],
+      "x-group": "registry"
+    },
+    "sensitivity_flag": {
+      "title": "Sensitive content flag",
+      "description": "Whether the dataset contains locality or other information that is generalised or withheld in public distributions. Pairs with spatial_resolution_in_meters and dwc:informationWithheld at record level.",
+      "type": "boolean",
+      "x-dcat": {
+        "property": "reg:hasSensitiveContent",
+        "iri": "https://geospecimens.org/ns/registry#hasSensitiveContent",
+        "range": "xsd:boolean",
+        "cardinality": "0..1",
+        "source": "Registry extension"
+      },
+      "examples": [
+        false
+      ],
+      "x-group": "registry"
+    },
+    "catalog_record": {
+      "title": "Catalog record",
+      "description": "Metadata about the registry entry itself (listing date, last update, metadata standard), distinct from the dataset.",
+      "$ref": "#/$defs/CatalogRecord",
+      "x-dcat": {
+        "property": "dcat:record",
+        "iri": "http://www.w3.org/ns/dcat#record",
+        "range": "dcat:CatalogRecord",
+        "cardinality": "1..1",
+        "source": "DCAT 3"
+      },
+      "examples": [
+        {
+          "listed": "2026-01-10",
+          "updated": "2026-11-30T09:12:00Z",
+          "conforms_to": [
+            "https://www.w3.org/TR/vocab-dcat-3/"
+          ],
+          "maintainer": "registry@example.ch"
+        }
+      ],
+      "x-group": "catalog_record"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "http://publications.europa.eu/resource/authority/dataset-status/COMPLETED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "distributions": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "distributions"
+        ]
+      },
+      "$comment": "A COMPLETED dataset must expose at least one distribution."
+    },
+    {
+      "properties": {
+        "qualified_relations": {
+          "contains": {
+            "properties": {
+              "role": {
+                "const": "collection"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "qualified_relations"
+      ],
+      "$comment": "Registry rule: every dataset is bound to at least one GRSciColl collection."
+    }
+  ],
+  "$defs": {
+    "LangString": {
+      "title": "Language-tagged string",
+      "description": "Language map: object whose keys are BCP 47 language tags and whose values are strings.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minProperties": 1,
+      "examples": [
+        {
+          "de": "Mineralogische Sammlung",
+          "en": "Mineralogical collection"
+        }
+      ],
+      "x-dcat": {
+        "range": "rdfs:Literal with xml:lang",
+        "note": "Each key/value pair becomes one language-tagged literal on export."
+      }
+    },
+    "Identifier": {
+      "title": "Identifier",
+      "description": "Identifier in an external scheme.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "adms:Identifier",
+        "iri": "http://www.w3.org/ns/adms#Identifier"
+      },
+      "required": [
+        "scheme",
+        "value"
+      ],
+      "properties": {
+        "scheme": {
+          "title": "Scheme",
+          "description": "Identifier scheme or agency (GBIF, DOI, IPT, LOCAL).",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "adms:schemeAgency",
+            "iri": "http://www.w3.org/ns/adms#schemeAgency",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "DOI"
+          ]
+        },
+        "value": {
+          "title": "Value",
+          "description": "The identifier string.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "skos:notation",
+            "iri": "http://www.w3.org/2004/02/skos/core#notation",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "10.15468/abcd12"
+          ]
+        },
+        "uri": {
+          "title": "URI",
+          "description": "Resolvable form of the identifier if one exists.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dct:identifier",
+            "iri": "http://purl.org/dc/terms/identifier",
+            "range": "xsd:anyURI",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "https://doi.org/10.15468/abcd12"
+          ]
+        }
+      }
+    },
+    "Agent": {
+      "title": "Agent",
+      "description": "Organisation or person.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "foaf:Agent",
+        "iri": "http://xmlns.com/foaf/0.1/Agent"
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "title": "Name",
+          "description": "Full name of the agent.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "foaf:name",
+            "iri": "http://xmlns.com/foaf/0.1/name",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "Naturhistorisches Museum Bern"
+          ]
+        },
+        "type": {
+          "title": "Agent type",
+          "description": "Organisation or person.",
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "Organization",
+            "Person"
+          ],
+          "x-dcat": {
+            "property": "dct:type",
+            "iri": "http://purl.org/dc/terms/type",
+            "range": "skos:Concept",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "x-vocabulary": "foaf:Organization | foaf:Person",
+          "examples": [
+            "Organization"
+          ]
+        },
+        "identifier": {
+          "title": "Identifier",
+          "description": "Persistent identifier (ROR for organisations, ORCID for persons).",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dct:identifier",
+            "iri": "http://purl.org/dc/terms/identifier",
+            "range": "xsd:anyURI",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "Research Organization Registry IRI — https://ror.org/",
+          "examples": [
+            "https://ror.org/03z6ms285"
+          ]
+        },
+        "grscicoll_key": {
+          "title": "GRSciColl key",
+          "description": "GRSciColl institution key (organisations only).",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "reg:grscicollKey",
+            "iri": "https://geospecimens.org/ns/registry#grscicollKey",
+            "range": "xsd:string",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "GRSciColl / GBIF Registry key or IRI — https://www.gbif.org/grscicoll"
+        },
+        "homepage": {
+          "title": "Homepage",
+          "description": "Web site of the agent.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "foaf:homepage",
+            "iri": "http://xmlns.com/foaf/0.1/homepage",
+            "range": "foaf:Document",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "https://www.nmbe.ch"
+          ]
+        },
+        "email": {
+          "title": "Email",
+          "description": "Mailbox of the agent.",
+          "type": "string",
+          "format": "email",
+          "x-dcat": {
+            "property": "foaf:mbox",
+            "iri": "http://xmlns.com/foaf/0.1/mbox",
+            "range": "rdfs:Resource",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        }
+      }
+    },
+    "ContactPoint": {
+      "title": "ContactPoint",
+      "description": "Contact information (vCard).",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "vcard:Kind",
+        "iri": "http://www.w3.org/2006/vcard/ns#Kind"
+      },
+      "required": [
+        "name",
+        "email"
+      ],
+      "properties": {
+        "name": {
+          "title": "Formatted name",
+          "description": "Display name of the contact (person or role).",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "vcard:fn",
+            "iri": "http://www.w3.org/2006/vcard/ns#fn",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "Curator of Mineralogy"
+          ]
+        },
+        "email": {
+          "title": "Email",
+          "description": "Contact email address.",
+          "type": "string",
+          "format": "email",
+          "x-dcat": {
+            "property": "vcard:hasEmail",
+            "iri": "http://www.w3.org/2006/vcard/ns#hasEmail",
+            "range": "rdfs:Resource",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "mineralogy@example.ch"
+          ]
+        },
+        "organization": {
+          "title": "Organisation",
+          "description": "Organisation the contact belongs to.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "vcard:organization-name",
+            "iri": "http://www.w3.org/2006/vcard/ns#organization-name",
+            "range": "rdfs:Literal",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "NMBE"
+          ]
+        },
+        "url": {
+          "title": "URL",
+          "description": "Contact web page.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "vcard:hasURL",
+            "iri": "http://www.w3.org/2006/vcard/ns#hasURL",
+            "range": "rdfs:Resource",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "telephone": {
+          "title": "Telephone",
+          "description": "Contact telephone number.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "vcard:hasTelephone",
+            "iri": "http://www.w3.org/2006/vcard/ns#hasTelephone",
+            "range": "rdfs:Resource",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        }
+      }
+    },
+    "Attribution": {
+      "title": "Attribution",
+      "description": "Agent with a role towards the dataset.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "prov:Attribution",
+        "iri": "http://www.w3.org/ns/prov#Attribution"
+      },
+      "required": [
+        "agent",
+        "role"
+      ],
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "description": "The attributed agent.",
+          "$ref": "#/$defs/Agent",
+          "x-dcat": {
+            "property": "prov:agent",
+            "iri": "http://www.w3.org/ns/prov#agent",
+            "range": "foaf:Agent",
+            "cardinality": "1..1",
+            "source": ""
+          }
+        },
+        "role": {
+          "title": "Role",
+          "description": "Role of the agent.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dcat:hadRole",
+            "iri": "http://www.w3.org/ns/dcat#hadRole",
+            "range": "dcat:Role",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "x-vocabulary": "ISO 19115 CI_RoleCode (http://def.isotc211.org/iso19115/-1/2014/CommonClasses/code/CI_RoleCode/) e.g. custodian, owner, originator, distributor, pointOfContact",
+          "examples": [
+            "custodian"
+          ]
+        }
+      }
+    },
+    "PeriodOfTime": {
+      "title": "PeriodOfTime",
+      "description": "Interval of time.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "dct:PeriodOfTime",
+        "iri": "http://purl.org/dc/terms/PeriodOfTime"
+      },
+      "required": [],
+      "properties": {
+        "start_date": {
+          "title": "Start date",
+          "description": "Start of the period.",
+          "type": "string",
+          "format": "date",
+          "x-dcat": {
+            "property": "dcat:startDate",
+            "iri": "http://www.w3.org/ns/dcat#startDate",
+            "range": "xsd:date | xsd:dateTime",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "1830-01-01"
+          ]
+        },
+        "end_date": {
+          "title": "End date",
+          "description": "End of the period.",
+          "type": "string",
+          "format": "date",
+          "x-dcat": {
+            "property": "dcat:endDate",
+            "iri": "http://www.w3.org/ns/dcat#endDate",
+            "range": "xsd:date | xsd:dateTime",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "2025-12-31"
+          ]
+        }
+      }
+    },
+    "Location": {
+      "title": "Location",
+      "description": "Spatial region or named place.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "dct:Location",
+        "iri": "http://purl.org/dc/terms/Location"
+      },
+      "required": [],
+      "properties": {
+        "label": {
+          "title": "Label",
+          "description": "Human-readable place name.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "rdfs:label",
+            "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+            "range": "rdfs:Literal",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "Switzerland"
+          ]
+        },
+        "identifier": {
+          "title": "Identifier",
+          "description": "IRI of the place in a gazetteer.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dct:identifier",
+            "iri": "http://purl.org/dc/terms/identifier",
+            "range": "xsd:anyURI",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "GeoNames IRI (https://sws.geonames.org/) or swisstopo administrative unit; Switzerland = https://sws.geonames.org/2658434/",
+          "examples": [
+            "https://sws.geonames.org/2658434/"
+          ]
+        },
+        "geometry": {
+          "title": "Geometry",
+          "description": "Geometry of the region as WKT.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "locn:geometry",
+            "iri": "http://www.w3.org/ns/locn#geometry",
+            "range": "geosparql:wktLiteral",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "WKT literal (geosparql:wktLiteral), CRS84 / WGS 84 lon-lat"
+        },
+        "bbox": {
+          "title": "Bounding box",
+          "description": "Bounding box of the region as WKT polygon.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dcat:bbox",
+            "iri": "http://www.w3.org/ns/dcat#bbox",
+            "range": "geosparql:wktLiteral",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "WKT literal (geosparql:wktLiteral), CRS84 / WGS 84 lon-lat",
+          "examples": [
+            "POLYGON((5.96 45.82,10.49 45.82,10.49 47.81,5.96 47.81,5.96 45.82))"
+          ]
+        },
+        "centroid": {
+          "title": "Centroid",
+          "description": "Centroid point as WKT.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dcat:centroid",
+            "iri": "http://www.w3.org/ns/dcat#centroid",
+            "range": "geosparql:wktLiteral",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "WKT literal (geosparql:wktLiteral), CRS84 / WGS 84 lon-lat",
+          "examples": [
+            "POINT(8.23 46.80)"
+          ]
+        }
+      }
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Process that generated the dataset.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "prov:Activity",
+        "iri": "http://www.w3.org/ns/prov#Activity"
+      },
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "title": "Label",
+          "description": "Short name of the activity.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "rdfs:label",
+            "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "GeoDAGI ETL v1.3"
+          ]
+        },
+        "description": {
+          "title": "Description",
+          "description": "What the activity did.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dct:description",
+            "iri": "http://purl.org/dc/terms/description",
+            "range": "rdfs:Literal",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "started_at": {
+          "title": "Started at",
+          "description": "Start time of the activity.",
+          "type": "string",
+          "format": "date-time",
+          "x-dcat": {
+            "property": "prov:startedAtTime",
+            "iri": "http://www.w3.org/ns/prov#startedAtTime",
+            "range": "xsd:dateTime",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "ended_at": {
+          "title": "Ended at",
+          "description": "End time of the activity.",
+          "type": "string",
+          "format": "date-time",
+          "x-dcat": {
+            "property": "prov:endedAtTime",
+            "iri": "http://www.w3.org/ns/prov#endedAtTime",
+            "range": "xsd:dateTime",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "used": {
+          "title": "Used",
+          "description": "Resources (software, source files, mappings) used by the activity.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true,
+          "x-dcat": {
+            "property": "prov:used",
+            "iri": "http://www.w3.org/ns/prov#used",
+            "range": "prov:Entity",
+            "cardinality": "0..n",
+            "source": ""
+          }
+        },
+        "associated_with": {
+          "title": "Associated with",
+          "description": "Agents responsible for the activity.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Agent"
+          },
+          "uniqueItems": true,
+          "x-dcat": {
+            "property": "prov:wasAssociatedWith",
+            "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+            "range": "foaf:Agent",
+            "cardinality": "0..n",
+            "source": ""
+          }
+        }
+      }
+    },
+    "Relationship": {
+      "title": "Relationship",
+      "description": "Qualified link to another resource.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "dcat:Relationship",
+        "iri": "http://www.w3.org/ns/dcat#Relationship"
+      },
+      "required": [
+        "relation",
+        "role"
+      ],
+      "properties": {
+        "relation": {
+          "title": "Relation",
+          "description": "IRI of the related resource.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dct:relation",
+            "iri": "http://purl.org/dc/terms/relation",
+            "range": "rdfs:Resource",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "https://www.gbif.org/grscicoll/collection/…"
+          ]
+        },
+        "role": {
+          "title": "Role",
+          "description": "Role the related resource plays.",
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "collection",
+            "institution",
+            "source",
+            "derived",
+            "supplement",
+            "related"
+          ],
+          "x-dcat": {
+            "property": "dcat:hadRole",
+            "iri": "http://www.w3.org/ns/dcat#hadRole",
+            "range": "dcat:Role",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "x-vocabulary": "reg:RelationRole — collection | institution | source | derived | supplement | related (registry-defined roles for dcat:hadRole)",
+          "examples": [
+            "collection"
+          ]
+        },
+        "label": {
+          "title": "Label",
+          "description": "Display label of the related resource.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "rdfs:label",
+            "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+            "range": "rdfs:Literal",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "NMBE Mineralogy"
+          ]
+        }
+      }
+    },
+    "Checksum": {
+      "title": "Checksum",
+      "description": "Integrity check of a file.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "spdx:Checksum",
+        "iri": "http://spdx.org/rdf/terms#Checksum"
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "description": "Checksum algorithm.",
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumAlgorithm_sha1",
+            "spdx:checksumAlgorithm_md5"
+          ],
+          "x-dcat": {
+            "property": "spdx:algorithm",
+            "iri": "http://spdx.org/rdf/terms#algorithm",
+            "range": "spdx:ChecksumAlgorithm",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "x-vocabulary": "SPDX checksum algorithms — spdx:checksumAlgorithm_sha256 | _sha1 | _md5",
+          "examples": [
+            "spdx:checksumAlgorithm_sha256"
+          ]
+        },
+        "value": {
+          "title": "Value",
+          "description": "Hex-encoded checksum value.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "spdx:checksumValue",
+            "iri": "http://spdx.org/rdf/terms#checksumValue",
+            "range": "xsd:hexBinary",
+            "cardinality": "1..1",
+            "source": ""
+          }
+        }
+      }
+    },
+    "DataService": {
+      "title": "DataService",
+      "description": "Service giving access to the dataset.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "dcat:DataService",
+        "iri": "http://www.w3.org/ns/dcat#DataService"
+      },
+      "required": [
+        "title",
+        "endpoint_url"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "description": "Name of the service.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dct:title",
+            "iri": "http://purl.org/dc/terms/title",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "Portal occurrence API"
+          ]
+        },
+        "endpoint_url": {
+          "title": "Endpoint URL",
+          "description": "Root location of the service.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dcat:endpointURL",
+            "iri": "http://www.w3.org/ns/dcat#endpointURL",
+            "range": "rdfs:Resource",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "https://api.example.ch/v1/"
+          ]
+        },
+        "endpoint_description": {
+          "title": "Endpoint description",
+          "description": "Machine-readable description (OpenAPI, WSDL).",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dcat:endpointDescription",
+            "iri": "http://www.w3.org/ns/dcat#endpointDescription",
+            "range": "rdfs:Resource",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "https://api.example.ch/v1/openapi.json"
+          ]
+        },
+        "conforms_to": {
+          "title": "Conforms to",
+          "description": "Standard the service implements.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true,
+          "x-dcat": {
+            "property": "dct:conformsTo",
+            "iri": "http://purl.org/dc/terms/conformsTo",
+            "range": "dct:Standard",
+            "cardinality": "0..n",
+            "source": ""
+          }
+        }
+      }
+    },
+    "Distribution": {
+      "title": "Distribution",
+      "description": "Specific representation of the dataset.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "dcat:Distribution",
+        "iri": "http://www.w3.org/ns/dcat#Distribution"
+      },
+      "required": [
+        "id",
+        "access_url"
+      ],
+      "properties": {
+        "id": {
+          "title": "Identifier",
+          "description": "Registry identifier of the distribution.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dct:identifier",
+            "iri": "http://purl.org/dc/terms/identifier",
+            "range": "rdfs:Literal",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "ch-geo-ds-0001a2b3-dwca"
+          ]
+        },
+        "title": {
+          "title": "Title",
+          "description": "Name of the distribution.",
+          "$ref": "#/$defs/LangString",
+          "x-dcat": {
+            "property": "dct:title",
+            "iri": "http://purl.org/dc/terms/title",
+            "range": "rdfs:Literal (language-tagged)",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            {
+              "en": "Darwin Core Archive"
+            }
+          ]
+        },
+        "description": {
+          "title": "Description",
+          "description": "Description of the distribution.",
+          "$ref": "#/$defs/LangString",
+          "x-dcat": {
+            "property": "dct:description",
+            "iri": "http://purl.org/dc/terms/description",
+            "range": "rdfs:Literal (language-tagged)",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "access_url": {
+          "title": "Access URL",
+          "description": "URL giving access to the distribution (landing/download page or API). Mandatory.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dcat:accessURL",
+            "iri": "http://www.w3.org/ns/dcat#accessURL",
+            "range": "rdfs:Resource",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "https://ipt.example.ch/resource?r=nmbe-minerals"
+          ]
+        },
+        "download_url": {
+          "title": "Download URL",
+          "description": "Direct link to the downloadable file.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dcat:downloadURL",
+            "iri": "http://www.w3.org/ns/dcat#downloadURL",
+            "range": "rdfs:Resource",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "https://ipt.example.ch/archive.do?r=nmbe-minerals"
+          ]
+        },
+        "access_service": {
+          "title": "Access service",
+          "description": "Data service through which the distribution is accessed.",
+          "$ref": "#/$defs/DataService",
+          "x-dcat": {
+            "property": "dcat:accessService",
+            "iri": "http://www.w3.org/ns/dcat#accessService",
+            "range": "dcat:DataService",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "media_type": {
+          "title": "Media type",
+          "description": "IANA media type of the distribution.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dcat:mediaType",
+            "iri": "http://www.w3.org/ns/dcat#mediaType",
+            "range": "dct:MediaType",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "IANA Media Types registry — https://www.iana.org/assignments/media-types",
+          "examples": [
+            "application/zip"
+          ]
+        },
+        "format": {
+          "title": "Format",
+          "description": "File format (EU File Type IRI or label).",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dct:format",
+            "iri": "http://purl.org/dc/terms/format",
+            "range": "dct:MediaTypeOrExtent",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "EU File Type authority table — http://publications.europa.eu/resource/authority/file-type",
+          "examples": [
+            "http://publications.europa.eu/resource/authority/file-type/ZIP"
+          ]
+        },
+        "compress_format": {
+          "title": "Compression format",
+          "description": "Media type of the compression container.",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dcat:compressFormat",
+            "iri": "http://www.w3.org/ns/dcat#compressFormat",
+            "range": "dct:MediaType",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "IANA Media Types registry — https://www.iana.org/assignments/media-types",
+          "examples": [
+            "application/zip"
+          ]
+        },
+        "package_format": {
+          "title": "Package format",
+          "description": "Media type of the packaging container (multi-file archives).",
+          "type": "string",
+          "minLength": 1,
+          "x-dcat": {
+            "property": "dcat:packageFormat",
+            "iri": "http://www.w3.org/ns/dcat#packageFormat",
+            "range": "dct:MediaType",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "IANA Media Types registry — https://www.iana.org/assignments/media-types"
+        },
+        "byte_size": {
+          "title": "Byte size",
+          "description": "Size of the distribution in bytes.",
+          "type": "integer",
+          "minimum": 0,
+          "x-dcat": {
+            "property": "dcat:byteSize",
+            "iri": "http://www.w3.org/ns/dcat#byteSize",
+            "range": "xsd:nonNegativeInteger",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            73400320
+          ]
+        },
+        "checksum": {
+          "title": "Checksum",
+          "description": "Checksum of the downloadable file.",
+          "$ref": "#/$defs/Checksum",
+          "x-dcat": {
+            "property": "spdx:checksum",
+            "iri": "http://spdx.org/rdf/terms#checksum",
+            "range": "spdx:Checksum",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "license": {
+          "title": "License",
+          "description": "License of the distribution if it differs from the dataset.",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "dct:license",
+            "iri": "http://purl.org/dc/terms/license",
+            "range": "dct:LicenseDocument",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "Creative Commons license IRIs (CC0-1.0, CC-BY-4.0, CC-BY-NC-4.0) — https://creativecommons.org/ ; SPDX identifier in parentheses"
+        },
+        "access_rights": {
+          "title": "Access rights",
+          "description": "Access rights of the distribution if they differ from the dataset.",
+          "type": "string",
+          "format": "uri",
+          "enum": [
+            "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+            "http://publications.europa.eu/resource/authority/access-right/RESTRICTED",
+            "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+          ],
+          "x-dcat": {
+            "property": "dct:accessRights",
+            "iri": "http://purl.org/dc/terms/accessRights",
+            "range": "dct:RightsStatement",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "EU Access Right authority table — http://publications.europa.eu/resource/authority/access-right (PUBLIC | RESTRICTED | NON_PUBLIC)"
+        },
+        "rights": {
+          "title": "Rights",
+          "description": "Rights statement specific to the distribution (e.g. image rights).",
+          "$ref": "#/$defs/LangString",
+          "x-dcat": {
+            "property": "dct:rights",
+            "iri": "http://purl.org/dc/terms/rights",
+            "range": "dct:RightsStatement",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "conforms_to": {
+          "title": "Conforms to",
+          "description": "Schema or standard the distribution conforms to.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true,
+          "x-dcat": {
+            "property": "dct:conformsTo",
+            "iri": "http://purl.org/dc/terms/conformsTo",
+            "range": "dct:Standard",
+            "cardinality": "0..n",
+            "source": ""
+          },
+          "examples": [
+            [
+              "http://rs.tdwg.org/dwc/terms/"
+            ]
+          ]
+        },
+        "issued": {
+          "title": "Release date",
+          "description": "Date of issue of the distribution.",
+          "type": "string",
+          "format": "date",
+          "x-dcat": {
+            "property": "dct:issued",
+            "iri": "http://purl.org/dc/terms/issued",
+            "range": "xsd:date | xsd:dateTime",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "modified": {
+          "title": "Modification date",
+          "description": "Last change of the distribution.",
+          "type": "string",
+          "format": "date-time",
+          "x-dcat": {
+            "property": "dct:modified",
+            "iri": "http://purl.org/dc/terms/modified",
+            "range": "xsd:date | xsd:dateTime",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "spatial_resolution_in_meters": {
+          "title": "Spatial resolution (m)",
+          "description": "Spatial resolution of this distribution.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "x-dcat": {
+            "property": "dcat:spatialResolutionInMeters",
+            "iri": "http://www.w3.org/ns/dcat#spatialResolutionInMeters",
+            "range": "xsd:decimal",
+            "cardinality": "0..1",
+            "source": ""
+          }
+        },
+        "temporal_resolution": {
+          "title": "Temporal resolution",
+          "description": "Temporal resolution of this distribution.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+          "x-dcat": {
+            "property": "dcat:temporalResolution",
+            "iri": "http://www.w3.org/ns/dcat#temporalResolution",
+            "range": "xsd:duration",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "x-vocabulary": "ISO 8601 duration (xsd:duration), e.g. P1D, P1Y"
+        }
+      }
+    },
+    "CatalogRecord": {
+      "title": "CatalogRecord",
+      "description": "Metadata about the registry entry.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-dcat": {
+        "class": "dcat:CatalogRecord",
+        "iri": "http://www.w3.org/ns/dcat#CatalogRecord"
+      },
+      "required": [
+        "listed",
+        "updated"
+      ],
+      "properties": {
+        "listed": {
+          "title": "Listing date",
+          "description": "Date the record was first listed in the registry.",
+          "type": "string",
+          "format": "date",
+          "x-dcat": {
+            "property": "dct:issued",
+            "iri": "http://purl.org/dc/terms/issued",
+            "range": "xsd:date | xsd:dateTime",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "2026-01-10"
+          ]
+        },
+        "updated": {
+          "title": "Update date",
+          "description": "Date the record was last changed.",
+          "type": "string",
+          "format": "date-time",
+          "x-dcat": {
+            "property": "dct:modified",
+            "iri": "http://purl.org/dc/terms/modified",
+            "range": "xsd:date | xsd:dateTime",
+            "cardinality": "1..1",
+            "source": ""
+          },
+          "examples": [
+            "2026-11-30T09:12:00Z"
+          ]
+        },
+        "conforms_to": {
+          "title": "Conforms to",
+          "description": "Metadata standard(s) the record conforms to.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true,
+          "x-dcat": {
+            "property": "dct:conformsTo",
+            "iri": "http://purl.org/dc/terms/conformsTo",
+            "range": "dct:Standard",
+            "cardinality": "0..n",
+            "source": ""
+          },
+          "examples": [
+            [
+              "https://www.w3.org/TR/vocab-dcat-3/"
+            ]
+          ]
+        },
+        "maintainer": {
+          "title": "Maintainer",
+          "description": "Contact for the record itself.",
+          "type": "string",
+          "format": "email",
+          "x-dcat": {
+            "property": "reg:maintainer",
+            "iri": "https://geospecimens.org/ns/registry#maintainer",
+            "range": "rdfs:Resource",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "registry@example.ch"
+          ]
+        },
+        "source_metadata_url": {
+          "title": "Source metadata URL",
+          "description": "URL of upstream metadata the record was harvested from (EML on IPT, GBIF API).",
+          "type": "string",
+          "format": "uri",
+          "x-dcat": {
+            "property": "prov:wasDerivedFrom",
+            "iri": "http://www.w3.org/ns/prov#wasDerivedFrom",
+            "range": "prov:Entity",
+            "cardinality": "0..1",
+            "source": ""
+          },
+          "examples": [
+            "https://ipt.example.ch/eml.do?r=nmbe-minerals"
+          ]
+        }
+      }
+    }
+  }
+}

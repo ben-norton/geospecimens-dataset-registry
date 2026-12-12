@@ -1,0 +1,126 @@
+name: Release changed datasets
+
+# Rule: any change to a dataset's datapackage.json, data.csv or dictionary.csv
+# is a new date-based version. On every push to main this workflow finds the
+# datasets whose files differ from their last release tag, checks that each one
+# carries a later version, tags it <dataset-id>/<version>, publishes a GitHub
+# Release with the files attached, and rebuilds registry.json / registry.csv /
+# docs/index.md. A changed dataset whose version was not bumped fails the run.
+
+on:
+  push:
+    branches: [main]
+    paths: ["datasets/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.check.outputs.release }}
+      count: ${{ steps.check.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validate (strict)
+        run: python scripts/validate.py --strict
+      - name: Find datasets to release
+        id: check
+        run: |
+          python scripts/check_versions.py            # fails on STALE (changed without a new version)
+          OUT=$(python scripts/check_versions.py --json)
+          echo "release=$(echo "$OUT" | python -c 'import json,sys;print(json.dumps(json.load(sys.stdin)["release"]))')" >> "$GITHUB_OUTPUT"
+          echo "count=$(echo "$OUT" | python -c 'import json,sys;print(len(json.load(sys.stdin)["release"]))')" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: detect
+    if: needs.detect.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: ${{ fromJSON(needs.detect.outputs.release) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Read version
+        id: v
+        run: |
+          V=$(python -c "import json;print(json.load(open('datasets/${{ matrix.dataset }}/datapackage.json'))['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "tag=${{ matrix.dataset }}/$V" >> "$GITHUB_OUTPUT"
+
+      - name: Release notes from CHANGELOG
+        run: |
+          DIR="datasets/${{ matrix.dataset }}"
+          awk -v v="## ${{ steps.v.outputs.version }}" '$0 == v {p=1; next} /^## / && p {exit} p' "$DIR/CHANGELOG.md" > notes.md
+          printf '\n### Files\n' >> notes.md
+          python - "$DIR" >> notes.md <<'PY'
+          import json, sys
+          pkg = json.load(open(f"{sys.argv[1]}/datapackage.json"))
+          for r in pkg["resources"]:
+              print(f"- `{r['path']}` — {r.get('bytes','?')} bytes — `{r.get('hash','')}`")
+          PY
+
+      - name: Bundle
+        run: |
+          (cd "datasets/${{ matrix.dataset }}" && zip -q "$GITHUB_WORKSPACE/${{ matrix.dataset }}-${{ steps.v.outputs.version }}.zip" \
+             datapackage.json data.csv dictionary.csv schema.json CHANGELOG.md)
+
+      - name: Tag and publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "${{ matrix.dataset }} ${{ steps.v.outputs.version }}"
+          body_path: notes.md
+          files: |
+            datasets/${{ matrix.dataset }}/datapackage.json
+            datasets/${{ matrix.dataset }}/data.csv
+            datasets/${{ matrix.dataset }}/dictionary.csv
+            datasets/${{ matrix.dataset }}/schema.json
+            ${{ matrix.dataset }}-${{ steps.v.outputs.version }}.zip
+
+  registry:
+    needs: [detect, release]
+    if: always() && needs.detect.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Rebuild catalog
+        run: |
+          git fetch --tags
+          python scripts/build_registry.py --repo-url "https://github.com/${GITHUB_REPOSITORY}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add registry.json registry.csv docs/index.md
+          git diff --cached --quiet || git commit -m "registry: rebuild catalog"
+          git push origin main

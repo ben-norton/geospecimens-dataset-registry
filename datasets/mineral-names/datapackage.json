@@ -1,0 +1,227 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mineral-names",
+  "title": "Mineral Names",
+  "description": "Mineral names held by the GeoSpecimens registry: species, varieties, groups and series, with English, German and French labels, name types from the Geological Specimen Name Type vocabulary, IMA status, Dana / Strunz / Hey's numbers, chemistry and type-locality country. One row per name record; not a hierarchy (parent_id is a registry-internal id and is not resolvable within the file).",
+  "version": "2026-12-11",
+  "created": "2026-12-11T00:00:00Z",
+  "modified": "2026-12-11T14:47:44Z",
+  "homepage": "https://github.com/geospecimens/geospecimens-dataset-registry",
+  "keywords": [
+    "mineral names",
+    "nomenclature",
+    "IMA",
+    "translations",
+    "geospecimens"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Ben Norton",
+      "roles": [
+        "creator",
+        "publisher"
+      ],
+      "organization": "geospecimens.org"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RRUFF Project",
+      "path": "https://www.rruff.net"
+    },
+    {
+      "title": "MinDat",
+      "path": "https://www.mindat.org/"
+    },
+    {
+      "title": "Hazen & Morrison (2022) paragenetic modes"
+    }
+  ],
+  "citation": "Norton, B. (2026). Mineral Names (version 2026-12-11) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry",
+  "resources": [
+    {
+      "name": "data",
+      "path": "data.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ","
+      },
+      "schema": "schema.json",
+      "bytes": 8216876,
+      "hash": "sha256:89a5a271e3e4c7362f9a80d5f9e6467a2621dbe6e7a0f92abeb75c3e910e70aa"
+    },
+    {
+      "name": "dictionary",
+      "path": "dictionary.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Data dictionary for data.csv; schema.json is generated from it by scripts/build_schema.py.",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "field",
+            "type": "string",
+            "title": "Field name",
+            "description": "Column name exactly as it appears in the data file header.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "title": "Title",
+            "description": "Human-readable label."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": "Description",
+            "description": "What the field means, units, how it was derived.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "title": "Type",
+            "description": "Table Schema type.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "date",
+                "datetime",
+                "time",
+                "year",
+                "yearmonth",
+                "duration",
+                "geopoint",
+                "geojson",
+                "array",
+                "object",
+                "any"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "title": "Format",
+            "description": "Table Schema format for the type (e.g. 'default', 'uri', 'email', or a strptime pattern for dates)."
+          },
+          {
+            "name": "constraints_required",
+            "type": "boolean",
+            "title": "Required",
+            "description": "true if every row must have a value."
+          },
+          {
+            "name": "constraints_unique",
+            "type": "boolean",
+            "title": "Unique",
+            "description": "true if values must be unique across rows."
+          },
+          {
+            "name": "constraints_enum",
+            "type": "string",
+            "title": "Allowed values",
+            "description": "Pipe-separated list of allowed values."
+          },
+          {
+            "name": "constraints_minimum",
+            "type": "string",
+            "title": "Minimum",
+            "description": "Minimum value (numbers, dates)."
+          },
+          {
+            "name": "constraints_maximum",
+            "type": "string",
+            "title": "Maximum",
+            "description": "Maximum value (numbers, dates)."
+          },
+          {
+            "name": "example",
+            "type": "string",
+            "title": "Example",
+            "description": "An example value."
+          },
+          {
+            "name": "references",
+            "type": "string",
+            "title": "References",
+            "description": "Foreign key target as <resource>.<field>. Use self.id for a recursive self join (parent_id -> id)."
+          },
+          {
+            "name": "xsd_datatype",
+            "type": "string",
+            "title": "XSD datatype",
+            "description": "XSD datatype to use when the field is serialized as RDF (e.g. xsd:string, xsd:anyURI, xsd:integer)."
+          },
+          {
+            "name": "qualified_term",
+            "type": "string",
+            "title": "Qualified term",
+            "description": "Prefixed name of the standard term this field maps to (e.g. dwc:taxonRank, skos:prefLabel)."
+          },
+          {
+            "name": "qualified_term_iri",
+            "type": "string",
+            "title": "Term IRI",
+            "description": "Full IRI of the mapped term.",
+            "format": "uri"
+          },
+          {
+            "name": "qualified_term_standard",
+            "type": "string",
+            "title": "Term standard",
+            "description": "Name and version of the standard that defines the mapped term."
+          },
+          {
+            "name": "mapping_match",
+            "type": "string",
+            "title": "Mapping match",
+            "description": "Strength of the mapping (SKOS-style).",
+            "constraints": {
+              "enum": [
+                "exact",
+                "close",
+                "analogous",
+                "approximate",
+                "none"
+              ]
+            }
+          },
+          {
+            "name": "mapping_note",
+            "type": "string",
+            "title": "Mapping note",
+            "description": "How the mapping should be read, and any caveats."
+          }
+        ],
+        "primaryKey": [
+          "field"
+        ]
+      },
+      "bytes": 14383,
+      "hash": "sha256:93250ee657dae2d03ccbc31b43c9766942a4a5cf72518959711f2a51910994a9"
+    }
+  ]
+}

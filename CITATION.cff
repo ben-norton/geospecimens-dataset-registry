@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: geospecimens.org Dataset Registry
+message: "Cite individual datasets using the 'citation' field in their datapackage.json."
+type: dataset
+authors:
+  - family-names: Norton
+    given-names: Ben
+repository-code: https://github.com/geospecimens/geospecimens-dataset-registry
+license: CC-BY-4.0

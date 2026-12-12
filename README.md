@@ -1,0 +1,231 @@
+# geospecimens-dataset-registry
+
+A registry of versioned reference datasets published by geospecimens.org.
+Each dataset is a folder with three things — metadata, a data table, and a data
+dictionary — packaged as a [Frictionless Data Package](https://datapackage.org).
+Versions are dates.
+
+The registry also holds the reference datasets of the Swiss Geological Collections
+Portal: `ch-portal-dataset-registry` was merged into it on 2026-12-11, its datasets
+transformed to this registry's layout and rules.
+
+| Dataset | What it is |
+|---|---|
+| `datasets/dana-classification` | New Dana classification, 8th ed. — a hierarchy (classification structure) |
+| `datasets/strunz-classification` | Nickel-Strunz classification, 10th ed. (MinDat) — a hierarchy (classification structure) |
+| `datasets/mineral-names` | Mineral species, varieties, groups and series with en/de/fr labels — a flat table |
+| `datasets/rock-classifications` | Rock names from the BGS, Mindat, IUGS metamorphic and USGS volcanic schemes with de/fr/it labels — a flat table |
+
+The live catalog of every dataset and version is `registry.json` / `registry.csv`
+(and `docs/index.md`, published to GitHub Pages). They are generated — never edit them.
+
+## The versioning rule
+
+1. **Every dataset has a data dictionary.** `validate.py` refuses a dataset without `dictionary.csv`.
+2. **Any change to `datapackage.json`, `data.csv` or `dictionary.csv` is a new version**, and
+   versions are dates (`YYYY-MM-DD`, or `YYYY-MM-DD.1` for a second release the same day).
+3. A version is published when the commit reaches `main`: CI tags it
+   `<dataset-id>/<version>`, creates a GitHub Release with the files attached, and
+   rebuilds the catalog. A changed dataset without a later version **fails CI**
+   (`scripts/check_versions.py`), so an unversioned change cannot land.
+
+You normally never type a version: the pre-commit hook stamps today's date (and
+the file hashes) into `datapackage.json` whenever you commit a change to those
+files, and adds a changelog stub for you to fill in.
+
+The working tree holds only the **current** version of each dataset; every
+published version is a tag and a release, and the sha256 of each file is recorded
+in that version's `datapackage.json`, so a cited version can always be verified.
+
+## Layout of a dataset
+
+```
+datasets/<dataset-id>/
+  datapackage.json   metadata: title, description, version, created, modified,
+                     licenses, contributors, sources, citation, file hashes
+  data.csv           the data table (UTF-8, comma-separated, header row)
+  dictionary.csv     the data dictionary — one row per column of data.csv (you edit this)
+  schema.json        Table Schema generated from dictionary.csv (do not edit)
+  CHANGELOG.md       one entry per version, newest first
+  provenance/        optional: the export report and source data dictionary the data came
+                     from (kept for the record; not part of a release, not versioned)
+```
+
+The dictionary columns are defined in `schemas/dictionary.schema.json`. The first
+eleven are the ones you'll use most:
+
+| column | meaning |
+|---|---|
+| `field` | column name exactly as in `data.csv` |
+| `title`, `description` | label and definition |
+| `type` | `string`, `integer`, `number`, `boolean`, `date`, `datetime`, … |
+| `format` | e.g. `uri`, `email`, or a date pattern |
+| `constraints_required`, `constraints_unique` | `true` / blank |
+| `constraints_enum` | allowed values, separated by `\|` |
+| `constraints_minimum`, `constraints_maximum` | bounds |
+| `example` | an example value |
+
+Optional columns: `references` (foreign key, e.g. `self.id` for a parent → id self
+join), `xsd_datatype`, and the semantic mapping set `qualified_term`,
+`qualified_term_iri`, `qualified_term_standard`, `mapping_match`, `mapping_note`.
+
+## Setup (once)
+
+```bash
+git clone https://github.com/geospecimens/geospecimens-dataset-registry
+cd geospecimens-dataset-registry
+python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+git config core.hooksPath scripts/hooks          # auto-version on commit
+python scripts/validate.py                       # everything should say OK
+```
+
+## Add a new dataset
+
+Step-by-step version: [docs/how-to/add-a-dataset.md](docs/how-to/add-a-dataset.md).
+
+```bash
+python scripts/new_dataset.py my-dataset --title "My Dataset" --description "What it is"
+```
+
+1. Put your table in `datasets/my-dataset/data.csv`.
+2. Describe every column in `datasets/my-dataset/dictionary.csv` (one row per column).
+3. Fill in `datapackage.json`: description, keywords, licenses, contributors, sources, citation.
+4. Build and check:
+
+```bash
+python scripts/build_schema.py datasets/my-dataset
+python scripts/validate.py datasets/my-dataset
+```
+
+`validate.py` checks that every column in `data.csv` is in the dictionary and vice
+versa, that values match their declared types and constraints, that the changelog
+mentions the current version, and that `schema.json` is up to date.
+
+For a classification system, don't hand-build `data.csv` — see
+[Classification datasets](#classification-datasets) below.
+
+## Publish a version (release)
+
+Commit and push the change to `main` (directly or via a pull request). That's it:
+
+```bash
+git add datasets/my-dataset
+git commit -m "my-dataset: add 2026 species"   # hook stamps version 2026-12-11 + hashes, adds a CHANGELOG stub
+# edit datasets/my-dataset/CHANGELOG.md to describe the change, then amend or commit again
+git push
+```
+
+On `main`, CI tags `my-dataset/2026-12-11`, publishes the release (`data.csv`,
+`dictionary.csv`, `schema.json`, `datapackage.json`, zip) and regenerates
+`registry.json`, `registry.csv` and `docs/index.md`.
+
+`scripts/release.sh my-dataset [YYYY-MM-DD]` does the same steps explicitly
+(build schema → stamp → validate → check → commit → push) if you'd rather not
+rely on the hook, or want a specific date.
+
+To see what the next push would release: `python scripts/check_versions.py`.
+
+## Update a dataset
+
+Edit `data.csv` / `dictionary.csv` / `datapackage.json`, commit (the hook bumps
+the version), describe the change in `CHANGELOG.md`, push. Nothing is a new
+version until it is on `main` and tagged; nothing changed can reach `main`
+without a new version.
+
+## Get a specific version
+
+- Browse: `https://github.com/<owner>/<repo>/tree/<dataset-id>/<date>/datasets/<dataset-id>`
+- Download: the GitHub Release for tag `<dataset-id>/<date>`, or
+  `.../releases/download/<dataset-id>/<date>/data.csv`
+- Locally: `git show <dataset-id>/<date>:datasets/<dataset-id>/data.csv > data.csv`
+- Verify: compare `sha256sum data.csv` with `resources[].hash` in that version's `datapackage.json`.
+- Programmatically: read `registry.json` — every dataset, every version, every file URL and hash.
+
+Citing: use the `citation` field in `datapackage.json`, which includes the version date.
+
+## Classification datasets
+
+All classification systems (Dana, Strunz, and any added later — Hey's, IMA groups…)
+share one structure, so they can be queried the same way and joined to each other.
+`data.csv` starts with the same base columns, in this order:
+
+| column | meaning |
+|---|---|
+| `id` | stable row key (primary key) |
+| `code` | the number in the scheme (`01.01.01.01`, `9.DE.25`). **Not** necessarily unique: species often share their group's code |
+| `rank` | `class`, `subclass`, `division`, `family`, `group`, `species`, … |
+| `label` | name of the node (may be empty for unnamed groups) |
+| `parent_id` | `id` of the parent row — the recursive self join (empty for roots) |
+| `parent_code` | the parent's `code`, for convenience |
+| `depth` | 0 for roots |
+| `path` | ids from root to node, `/`-separated — a prefix match selects a subtree with no recursion |
+| `mineral_name_uri` | link to `mineral-names.data.name_uri`, when known |
+
+Scheme-specific columns follow (Dana: `class`, `subclass`, `group`, `species`,
+`ideal_formula`; Strunz: `class`, `division`, `family`, `group`, `mindat_uri`) and
+are documented in each dataset's dictionary as extensions. The dictionary declares
+`parent_id` with `references = self.id`, so validation fails if any parent is missing.
+
+To add a classification system, export it with columns `<scheme>_number, rank,
+label, parent_number, …extras` and run:
+
+```bash
+python scripts/prepare_classification.py export.csv datasets/heys-classification/data.csv \
+    --code-column heys_number --scheme heys            # add --id-column if the source has stable ids
+```
+
+Then copy the nine base rows of `datasets/dana-classification/dictionary.csv` into
+the new dictionary, add rows for the extra columns, and continue as for any dataset.
+
+Walking the tree, e.g. in SQLite/DuckDB/Postgres:
+
+```sql
+-- ancestors of a node
+WITH RECURSIVE up AS (
+  SELECT * FROM data WHERE id = :id
+  UNION ALL
+  SELECT d.* FROM data d JOIN up ON d.id = up.parent_id
+) SELECT * FROM up;
+
+-- or the whole subtree without recursion
+SELECT * FROM data WHERE path LIKE (SELECT path FROM data WHERE id = :id) || '/%';
+```
+
+`mineral-names` is **not** a hierarchy: it's one row per name record, with the
+columns and dictionary carried over verbatim from the registry export.
+`rock-classifications` is not one either, despite its name: it's one row per entry,
+with the entries of four schemes (BGS, Mindat, IUGS metamorphic, USGS volcanic) side by
+side — filter on `classification_system` to work with one scheme.
+
+## Scripts
+
+| script | does |
+|---|---|
+| `scripts/new_dataset.py` | scaffold a dataset folder |
+| `scripts/build_schema.py` | `dictionary.csv` → `schema.json` (and inlines the dictionary schema into `datapackage.json`) |
+| `scripts/validate.py` | all checks; `--strict` also requires hashes to be current |
+| `scripts/stamp.py` | set version/modified and file hashes; `--bump` picks today's date; `--check` verifies |
+| `scripts/check_versions.py` | the rule: changed datasets must have a later version than their last tag |
+| `scripts/release.sh` | build schema → stamp → validate → check → commit → push |
+| `scripts/hooks/pre-commit` | stamps today's version + hashes on any committed dataset change (`git config core.hooksPath scripts/hooks`) |
+| `scripts/build_registry.py` | regenerate `registry.json`, `registry.csv`, `docs/index.md` from tags |
+| `scripts/prepare_classification.py` | normalize a classification export into the shared structure |
+| `scripts/build_dataset_metadata_schema.py` | regenerate the Swiss portal DCAT 3 dataset metadata schema in `schemas/dcat/` |
+
+## Swiss portal dataset metadata schema (DCAT 3)
+
+`schemas/dcat/` holds the metadata schema for describing *collection* datasets
+(specimen and occurrence data held by Swiss institutions) in the Swiss Geological
+Collections Portal, modelled on W3C DCAT 3. It came over with `ch-portal-dataset-registry`
+and is kept as a reference schema; it does not apply to the datasets in `datasets/`,
+which are described by their `datapackage.json`. See [schemas/dcat/README.md](schemas/dcat/README.md).
+
+## Conventions
+
+- Dataset ids: lowercase kebab-case, equal to the folder name and `datapackage.json.name`.
+- Versions: `YYYY-MM-DD` (UTC), optional `.n` for a same-day re-release.
+- Files: UTF-8, LF line endings, comma-separated, header row.
+- Large tables (tens of MB+): track with Git LFS (`git lfs track "datasets/<id>/data.csv"`).
+- DOIs: enable the Zenodo–GitHub integration on this repo; every release then gets a versioned DOI.
+- License: [CC-BY-4.0](LICENSE) for the repository; new datasets default to it too (`new_dataset.py --license` to choose another).

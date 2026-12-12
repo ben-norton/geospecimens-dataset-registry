@@ -1,0 +1,304 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "uuid",
+      "type": "string",
+      "title": "UUID",
+      "description": "Universally unique identifier (UUID version 1, 36 characters) assigned by the GeoSpecimens data registry to this rock classification entry. Stable across exports and loads; the row key of this file.",
+      "example": "ee675789-85ec-11f0-8657-52f8e1bb0628",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Dataset-scoped identifier of the entry. Its resolvable form is name_uri."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "name_uri",
+      "type": "string",
+      "title": "Name URI",
+      "description": "Resolvable HTTPS URI of this entry in the GeoSpecimens catalog API, formed from the rock-classification resource path (https://geospecimens.org/api/v1/catalog/resource/rock-classification/) plus the uuid. Called endpoint in the registry export.",
+      "format": "uri",
+      "example": "https://geospecimens.org/api/v1/catalog/resource/rock-classification/ee675789-85ec-11f0-8657-52f8e1bb0628",
+      "mapping": {
+        "term": "dwc:geologicMaterialNameID",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicMaterialNameID",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "Identifier of the rock-name record, of the same form as mineral-names.name_uri."
+      },
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "description": "The rock name in English as given by the source classification scheme. Names recur: the same name can be held by more than one scheme (for example by both BGS and Mindat), each as its own row. BGS names may carry a qualifier in square brackets, such as [UDCS] (Unconsolidated Deposit Classification Scheme) or [subordinate]. A few values end in a space, as exported.",
+      "example": "Absarokite",
+      "mapping": {
+        "term": "dwc:geologicalMaterialNames",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicalMaterialNames",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "One name per row, so this is a single value of the (possibly list-valued) Darwin Core term."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "label_de",
+      "type": "string",
+      "title": "Label (German)",
+      "description": "German label of the entry: the translation of name. Scheme tags carried in the English name, such as [UDCS], are kept untranslated. Empty where no translation was made, including every IUGS Metamorphic Classification entry; label_de, label_fr and label_it are always filled or empty together. Fall back to name when empty. translation_sources records where the label came from.",
+      "example": "A-Typ-Granit",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Language tag de."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "label_fr",
+      "type": "string",
+      "title": "Label (French)",
+      "description": "French label of the entry: the translation of name. Scheme tags carried in the English name, such as [UDCS], are kept untranslated. Empty where no translation was made, including every IUGS Metamorphic Classification entry; label_de, label_fr and label_it are always filled or empty together. Fall back to name when empty. translation_sources records where the label came from.",
+      "example": "Granite de type A",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Language tag fr."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "label_it",
+      "type": "string",
+      "title": "Label (Italian)",
+      "description": "Italian label of the entry: the translation of name. Scheme tags carried in the English name, such as [UDCS], are kept untranslated. Generated on 2026-10-27 with the German and French labels given as context. Empty where no translation was made, including every IUGS Metamorphic Classification entry; label_de, label_fr and label_it are always filled or empty together. Fall back to name when empty. translation_sources records where the label came from.",
+      "example": "Granito di tipo A",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Language tag it."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "name_type",
+      "type": "string",
+      "title": "Name Type",
+      "description": "Type of the entry as the source scheme defines it. BGS entries: Rock Name (RN) or Rock Composite (RC), the source tables of the BGS rock dictionary (https://webapps.bgs.ac.uk/data/vocabularies/dictionary.cfm?name=DIC_ROCK_ALL_SOURCE). IUGS Metamorphic Classification entries: Classification or Material where the glossary sets one. Empty for Mindat and USGS entries and for most IUGS entries.",
+      "example": "Rock Name (RN)",
+      "mapping": {
+        "term": "dwc:geologicalMaterialNameTypes",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicalMaterialNameTypes",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "approximate",
+        "note": "The values are the source schemes' own entry types, not concepts of the Geological Specimen Name Type vocabulary that Darwin Core recommends for this term."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "Classification",
+          "Material",
+          "Rock Composite (RC)",
+          "Rock Name (RN)"
+        ]
+      }
+    },
+    {
+      "name": "classification_code",
+      "type": "string",
+      "title": "Classification Code",
+      "description": "Code of the entry in its classification scheme; the syntax is specific to the scheme. Filled for BGS entries only, where it is the BGS rock dictionary code (for example AGATE or AGG), unique within the scheme and normally the last segment of source_uri. Empty for Mindat, IUGS and USGS entries.",
+      "example": "AGATE",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Notation in the BGS Rock Classification Scheme."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "title": "Description",
+      "description": "Definition or description of the rock name from the source scheme or glossary. Free text, up to several thousand characters; some values carry leading or trailing spaces, as exported. Empty for many BGS entries and a few Mindat entries.",
+      "example": "A metamorphosed melilitite.",
+      "mapping": {
+        "term": "dcterms:description",
+        "iri": "http://purl.org/dc/terms/description",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "title": "Source",
+      "description": "Short name of the source the entry was taken from: BGS Rock Classification Scheme (version 3), IUGS Metamorphic Glossary or USGS Volcanic Materials. Empty for Mindat entries; classification_system names the scheme for every row.",
+      "example": "BGS Rock Classification Scheme (version 3)",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "BGS Rock Classification Scheme (version 3)",
+          "IUGS Metamorphic Glossary",
+          "USGS Volcanic Materials"
+        ]
+      }
+    },
+    {
+      "name": "source_uri",
+      "type": "string",
+      "title": "Source URI",
+      "description": "URI of the entry in its source: the BGS vocabulary service term (http://webservices.bgs.ac.uk/data/services/vocabulary/1.0/vocabularies/DIC_ROCK_ALL/terms/<code>), the Mindat page (https://www.mindat.org/min-<id>.html), or, for USGS entries, the report PDF shared by all of them. Empty for IUGS entries.",
+      "format": "uri",
+      "example": "https://www.mindat.org/min-48128.html",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "IRI of the source record; for USGS entries it identifies the whole document rather than the entry."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "translation_notes",
+      "type": "string",
+      "title": "Translation Notes",
+      "description": "Free-text remarks on the translation of this entry. Model remarks are prefixed 'Gemini note:' and typically name the scheme the term belongs to (UDCS, Dunham, IUGS root term), flag an obsolete or local name, or explain a term kept untranslated; other remarks record manual corrections made after the translations were merged. Sparsely filled.",
+      "example": "Gemini note: Obsolete local name.",
+      "mapping": {
+        "term": "skos:editorialNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Editorial context only; not for display. Read alongside translation_sources."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "translation_sources",
+      "type": "string",
+      "title": "Translation Sources",
+      "description": "Provenance of the English name and of each translated label, one short statement per language keyed by ISO 639-1 code: 'en:' names the source list of the English name (BGS rock classification list, IUGS igneous or metamorphic glossary list); 'de:', 'fr:' and 'it:' name the translator (Gemini with its confidence, the Gemini model and date for Italian, or a source such as the Naturhistorisches Museum Bern collection database); 'Context:' lists the languages the Italian translation was given as context. Filled exactly where the labels are filled. Machine-parseable by splitting on the keys 'en:', 'de:', 'fr:', 'it:' and 'Context:'; use the confidence to decide whether a label needs review.",
+      "example": "en: BGS rock classification list. de: Gemini (high confidence). fr: Gemini (high confidence). it: Gemini gemini-3.6-flash (high confidence), 2026-10-27. Context: de, fr.",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Provenance of the labels rather than of the entry itself."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classification_system",
+      "type": "string",
+      "title": "Classification System",
+      "description": "Title of the classification scheme the entry belongs to: BGS Rock Classification, Mindat Rock Classification, IUGS Metamorphic Classification or USGS Volcanic Materials Classification Scheme. Filter on this column to work with one scheme.",
+      "example": "BGS Rock Classification",
+      "mapping": {
+        "term": "dcterms:title",
+        "iri": "http://purl.org/dc/terms/title",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Title of the scheme (the registry's classification_systems record), not of this entry."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "BGS Rock Classification",
+          "IUGS Metamorphic Classification",
+          "Mindat Rock Classification",
+          "USGS Volcanic Materials Classification Scheme"
+        ]
+      }
+    },
+    {
+      "name": "classification_system_citation",
+      "type": "string",
+      "title": "Classification System Citation",
+      "description": "Bibliographic citation of the classification scheme; one value per scheme, repeated on each of its rows. The USGS citation contains line breaks.",
+      "example": "Fettes D, Desmons J (2011) Metamorphic Rocks: A Classification and Glossary of Terms. Cambridge University Press.",
+      "mapping": {
+        "term": "dcterms:bibliographicCitation",
+        "iri": "http://purl.org/dc/terms/bibliographicCitation",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Citation of the scheme, not of the entry."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "classification_system_version",
+      "type": "string",
+      "title": "Classification System Version",
+      "description": "Version of the classification scheme as recorded in the registry: 3 for BGS, 2011 for IUGS, 2004 for USGS. Empty for Mindat.",
+      "example": "3",
+      "mapping": {
+        "term": "dcat:version",
+        "iri": "http://www.w3.org/ns/dcat#version",
+        "standard": "Data Catalog Vocabulary (DCAT) Version 3 (W3C)",
+        "match": "close",
+        "note": "Version of the scheme, not of the entry."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "year_published",
+      "type": "integer",
+      "title": "Year Published",
+      "description": "Year in which the classification scheme, in the version used, was published, for example 2021 for the BGS scheme version 3.",
+      "example": "2021",
+      "mapping": {
+        "term": "dcterms:issued",
+        "iri": "http://purl.org/dc/terms/issued",
+        "standard": "DCMI Metadata Terms",
+        "match": "approximate",
+        "note": "Publication year of the scheme, not of the entry."
+      },
+      "xsdType": "xsd:gYear",
+      "constraints": {
+        "required": true
+      }
+    }
+  ],
+  "primaryKey": [
+    "uuid"
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "adms": "http://www.w3.org/ns/adms#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "locn": "http://www.w3.org/ns/locn#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "reg": "https://geospecimens.org/ns/registry#",
+    "@version": 1.1,
+    "id": "@id",
+    "identifiers": {
+      "@id": "adms:identifier",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "dataset_type": {
+      "@id": "dct:type"
+    },
+    "title": {
+      "@id": "dct:title",
+      "@container": "@language"
+    },
+    "description": {
+      "@id": "dct:description",
+      "@container": "@language"
+    },
+    "alternative_titles": {
+      "@id": "dct:alternative",
+      "@container": "@set"
+    },
+    "keywords": {
+      "@id": "dcat:keyword",
+      "@container": "@set"
+    },
+    "themes": {
+      "@id": "dcat:theme",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "subjects": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "geologic_age_coverage": {
+      "@id": "dct:coverage",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "publisher": {
+      "@id": "dct:publisher",
+      "@type": "@id"
+    },
+    "creators": {
+      "@id": "dct:creator",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "contact_points": {
+      "@id": "dcat:contactPoint",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "qualified_attributions": {
+      "@id": "prov:qualifiedAttribution",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "issued": {
+      "@id": "dct:issued",
+      "@type": "xsd:date"
+    },
+    "modified": {
+      "@id": "dct:modified",
+      "@type": "xsd:dateTime"
+    },
+    "accrual_periodicity": {
+      "@id": "dct:accrualPeriodicity",
+      "@type": "@id"
+    },
+    "status": {
+      "@id": "adms:status",
+      "@type": "@id"
+    },
+    "languages": {
+      "@id": "dct:language",
+      "@container": "@set"
+    },
+    "spatial_coverage": {
+      "@id": "dct:spatial",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "spatial_resolution_in_meters": {
+      "@id": "dcat:spatialResolutionInMeters",
+      "@type": "xsd:decimal"
+    },
+    "temporal_coverage": {
+      "@id": "dct:temporal",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "temporal_resolution": {
+      "@id": "dcat:temporalResolution"
+    },
+    "license": {
+      "@id": "dct:license",
+      "@type": "@id"
+    },
+    "access_rights": {
+      "@id": "dct:accessRights",
+      "@type": "@id"
+    },
+    "rights": {
+      "@id": "dct:rights",
+      "@container": "@language"
+    },
+    "rights_holder": {
+      "@id": "dct:rightsHolder",
+      "@type": "@id"
+    },
+    "conforms_to": {
+      "@id": "dct:conformsTo",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "provenance": {
+      "@id": "dct:provenance",
+      "@container": "@language"
+    },
+    "was_generated_by": {
+      "@id": "prov:wasGeneratedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "sources": {
+      "@id": "dct:source",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "version": {
+      "@id": "dcat:version"
+    },
+    "version_notes": {
+      "@id": "adms:versionNotes",
+      "@container": "@language"
+    },
+    "is_version_of": {
+      "@id": "dcat:isVersionOf",
+      "@type": "@id"
+    },
+    "has_version": {
+      "@id": "dcat:hasVersion",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "previous_version": {
+      "@id": "dcat:previousVersion",
+      "@type": "@id"
+    },
+    "has_current_version": {
+      "@id": "dcat:hasCurrentVersion",
+      "@type": "@id"
+    },
+    "replaces": {
+      "@id": "dct:replaces",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "in_series": {
+      "@id": "dcat:inSeries",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "has_part": {
+      "@id": "dct:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "is_referenced_by": {
+      "@id": "dct:isReferencedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "relations": {
+      "@id": "dct:relation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "qualified_relations": {
+      "@id": "dcat:qualifiedRelation",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "landing_page": {
+      "@id": "dcat:landingPage",
+      "@type": "@id"
+    },
+    "documentation": {
+      "@id": "foaf:page",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "distributions": {
+      "@id": "dcat:distribution",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "record_count": {
+      "@id": "reg:recordCount",
+      "@type": "xsd:nonNegativeInteger"
+    },
+    "record_count_date": {
+      "@id": "reg:recordCountDate",
+      "@type": "xsd:date"
+    },
+    "gbif_publishing_organization_key": {
+      "@id": "reg:gbifPublishingOrganizationKey"
+    },
+    "ipt_resource_url": {
+      "@id": "reg:iptResourceUrl",
+      "@type": "@id"
+    },
+    "sensitivity_flag": {
+      "@id": "reg:hasSensitiveContent",
+      "@type": "xsd:boolean"
+    },
+    "catalog_record": {
+      "@id": "dcat:record",
+      "@type": "@id"
+    },
+    "scheme": {
+      "@id": "adms:schemeAgency"
+    },
+    "value": {
+      "@id": "skos:notation"
+    },
+    "uri": {
+      "@id": "dct:identifier",
+      "@type": "@id"
+    },
+    "name": {
+      "@id": "foaf:name"
+    },
+    "type": {
+      "@id": "dct:type"
+    },
+    "identifier": {
+      "@id": "dct:identifier",
+      "@type": "@id"
+    },
+    "grscicoll_key": {
+      "@id": "reg:grscicollKey"
+    },
+    "homepage": {
+      "@id": "foaf:homepage",
+      "@type": "@id"
+    },
+    "email": {
+      "@id": "foaf:mbox"
+    },
+    "organization": {
+      "@id": "vcard:organization-name"
+    },
+    "url": {
+      "@id": "vcard:hasURL",
+      "@type": "@id"
+    },
+    "telephone": {
+      "@id": "vcard:hasTelephone"
+    },
+    "agent": {
+      "@id": "prov:agent",
+      "@type": "@id"
+    },
+    "role": {
+      "@id": "dcat:hadRole"
+    },
+    "start_date": {
+      "@id": "dcat:startDate",
+      "@type": "xsd:date"
+    },
+    "end_date": {
+      "@id": "dcat:endDate",
+      "@type": "xsd:date"
+    },
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "geometry": {
+      "@id": "locn:geometry"
+    },
+    "bbox": {
+      "@id": "dcat:bbox"
+    },
+    "centroid": {
+      "@id": "dcat:centroid"
+    },
+    "started_at": {
+      "@id": "prov:startedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "ended_at": {
+      "@id": "prov:endedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "used": {
+      "@id": "prov:used",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "associated_with": {
+      "@id": "prov:wasAssociatedWith",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "relation": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    },
+    "algorithm": {
+      "@id": "spdx:algorithm"
+    },
+    "endpoint_url": {
+      "@id": "dcat:endpointURL",
+      "@type": "@id"
+    },
+    "endpoint_description": {
+      "@id": "dcat:endpointDescription",
+      "@type": "@id"
+    },
+    "access_url": {
+      "@id": "dcat:accessURL",
+      "@type": "@id"
+    },
+    "download_url": {
+      "@id": "dcat:downloadURL",
+      "@type": "@id"
+    },
+    "access_service": {
+      "@id": "dcat:accessService",
+      "@type": "@id"
+    },
+    "media_type": {
+      "@id": "dcat:mediaType"
+    },
+    "format": {
+      "@id": "dct:format"
+    },
+    "compress_format": {
+      "@id": "dcat:compressFormat"
+    },
+    "package_format": {
+      "@id": "dcat:packageFormat"
+    },
+    "byte_size": {
+      "@id": "dcat:byteSize",
+      "@type": "xsd:nonNegativeInteger"
+    },
+    "checksum": {
+      "@id": "spdx:checksum",
+      "@type": "@id"
+    },
+    "listed": {
+      "@id": "dct:issued",
+      "@type": "xsd:date"
+    },
+    "updated": {
+      "@id": "dct:modified",
+      "@type": "xsd:dateTime"
+    },
+    "maintainer": {
+      "@id": "reg:maintainer"
+    },
+    "source_metadata_url": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    }
+  }
+}

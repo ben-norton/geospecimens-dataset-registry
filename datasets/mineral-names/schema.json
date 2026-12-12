@@ -1,0 +1,527 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "uuid",
+      "type": "string",
+      "title": "UUID",
+      "description": "Universally unique identifier (UUID version 1, 36 characters) assigned by the GeoSpecimens data registry to this mineral name record. Stable across exports and loads; the row key of this file.",
+      "example": "ba673236-7228-11f0-a057-52f8e1bb0628",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Dataset-scoped identifier of the name record. Its resolvable form is name_uri."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "name_uri",
+      "type": "string",
+      "title": "Name URI",
+      "description": "Resolvable HTTPS URI of this mineral name record in the GeoSpecimens catalog API, formed from the mineral-name resource path plus the uuid.",
+      "format": "uri",
+      "example": "https://geospecimens.org/api/v1/catalog/resource/mineral-name/ba673236-7228-11f0-a057-52f8e1bb0628",
+      "mapping": {
+        "term": "dwc:geologicMaterialNameID",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicMaterialNameID",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "Darwin Core's own example for this term is a GeoSpecimens mineral-name URI of this form."
+      },
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "description": "The mineral name as recorded: a species, group, series or variety name. Names recur when the same name is held at more than one rank or by more than one grouping scheme (for example a Dana group and a structural group of the same name).",
+      "example": "Hilgardite",
+      "mapping": {
+        "term": "dwc:geologicalMaterialNames",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicalMaterialNames",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "One name per row, so this is a single value of the (possibly list-valued) Darwin Core term."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "label_en",
+      "type": "string",
+      "title": "Label (English)",
+      "description": "Preferred English display label for the name. Present for species, group and series names; empty for most varieties.",
+      "example": "Hilgardite",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Language tag en."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "label_de",
+      "type": "string",
+      "title": "Label (German)",
+      "description": "Preferred German label for the name, taken from published sources (NMBE database, Geosphere Austria, Wiktionary) or produced by a translation run; see translation_remarks for the origin.",
+      "example": "Hilgardit",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Language tag de."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "label_fr",
+      "type": "string",
+      "title": "Label (French)",
+      "description": "Preferred French label for the name, taken from published sources or produced by a translation run; see translation_remarks for the origin.",
+      "example": "Hilgardite",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Language tag fr."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "name_variant_type",
+      "type": "string",
+      "title": "Name Variant Type",
+      "description": "Top-level category of the name, the rank-like level at which the name applies: species, group, series or variety.",
+      "example": "species",
+      "mapping": {
+        "term": "dwc:taxonRank",
+        "iri": "http://rs.tdwg.org/dwc/terms/taxonRank",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "analogous",
+        "note": "Mineral nomenclature has no Darwin Core rank term; these values play the role taxonRank plays for biological names (species, group, series, variety)."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "group",
+          "series",
+          "species",
+          "variety"
+        ]
+      }
+    },
+    {
+      "name": "name_variant",
+      "type": "string",
+      "title": "Name Variant",
+      "description": "Finer category of the name within its name_variant_type, naming the scheme that defines it: Species, Structural Group, Dana Group, MinDat Group or Fleischers Group. Empty for varieties and series.",
+      "example": "Species",
+      "mapping": {
+        "term": "dwc:verbatimTaxonRank",
+        "iri": "http://rs.tdwg.org/dwc/terms/verbatimTaxonRank",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "analogous",
+        "note": "The rank as the source scheme states it (for example Dana Group), as verbatimTaxonRank records a rank as given in the original record."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "Dana Group",
+          "Fleischers Group",
+          "MinDat Group",
+          "Species",
+          "Structural Group"
+        ]
+      }
+    },
+    {
+      "name": "name_variant_label",
+      "type": "string",
+      "title": "Name Variant Label",
+      "description": "Human-readable label of the name variant category: Mineral Species, Variety, Structural Group, Dana Group, MinDat Group, Fleischers Group or Series.",
+      "example": "Mineral Species",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema (W3C)",
+        "match": "exact",
+        "note": "Label of the category in name_variant / name_variant_type, not of the mineral itself."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Dana Group",
+          "Fleischers Group",
+          "MinDat Group",
+          "Mineral Species",
+          "Series",
+          "Structural Group",
+          "Variety"
+        ]
+      }
+    },
+    {
+      "name": "name_type",
+      "type": "string",
+      "title": "Name Type",
+      "description": "Type of name from the GeoSpecimens Geological Specimen Name Type vocabulary: Classification (a formal species name), Group, Structural Group, Series or Variety.",
+      "example": "Classification",
+      "mapping": {
+        "term": "dwc:geologicalMaterialNameTypes",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicalMaterialNameTypes",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "Darwin Core recommends this column's vocabulary (https://kos.geospecimens.org/def/geological-specimen-name-type) for the term. One type per row."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Classification",
+          "Group",
+          "Series",
+          "Structural Group",
+          "Variety"
+        ]
+      }
+    },
+    {
+      "name": "name_type_uri",
+      "type": "string",
+      "title": "Name Type URI",
+      "description": "URI of the name_type concept in the Geological Specimen Name Type vocabulary at kos.geospecimens.org.",
+      "example": "https://kos.geospecimens.org/def/geological-specimen-name-type/classification",
+      "mapping": {
+        "term": "dwc:geologicalMaterialNameTypes",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicalMaterialNameTypes",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "IRI form of name_type; Darwin Core publishes no dwciri: twin for this term."
+      },
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "https://kos.geospecimens.org/def/geological-specimen-name-type/classification",
+          "https://kos.geospecimens.org/def/geological-specimen-name-type/group",
+          "https://kos.geospecimens.org/def/geological-specimen-name-type/series",
+          "https://kos.geospecimens.org/def/geological-specimen-name-type/structural-group",
+          "https://kos.geospecimens.org/def/geological-specimen-name-type/variety"
+        ]
+      }
+    },
+    {
+      "name": "variety_of_name",
+      "type": "string",
+      "title": "Variety Of Name",
+      "description": "For a variety, the name of the mineral (species, group or alternate name) of which it is a variety, for example Quartz for Chalcedony. Empty for all other name types.",
+      "example": "Opal",
+      "mapping": {
+        "term": "dwc:parentNameUsage",
+        "iri": "http://rs.tdwg.org/dwc/terms/parentNameUsage",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "analogous",
+        "note": "The parent name of the variety, the role parentNameUsage plays for a biological name."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "variety_of_name_type",
+      "type": "string",
+      "title": "Variety Of Name Type",
+      "description": "Name type of the mineral named in variety_of_name: Classification (a formal species name) or Alternate (an informal or synonymous name). Empty when variety_of_name is empty.",
+      "example": "Classification",
+      "mapping": {
+        "term": "dwc:geologicalMaterialNameTypes",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicalMaterialNameTypes",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "Applies to the related name in variety_of_name, not to this row's name."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "Alternate",
+          "Classification"
+        ]
+      }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "title": "Description",
+      "description": "Free-text description of the name compiled from the cited sources (RRUFF, MinDat, classification systems): chemistry, structure, relationships and remarks. May contain HTML markup (sub, sup, strong) and run to several thousand characters. Structural groups share one standard description.",
+      "example": "Alum Group.",
+      "mapping": {
+        "term": "dcterms:description",
+        "iri": "http://purl.org/dc/terms/description",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "sources",
+      "type": "string",
+      "title": "Sources",
+      "description": "Citation of the sources the record was compiled from: the RRUFF Project and MinDat for species, MinDat for varieties and MinDat groups, the Dana Classification 8th edition for Dana groups.",
+      "example": "Dana Classification 8th Ed.",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "remarks",
+      "type": "string",
+      "title": "Remarks",
+      "description": "Editorial remarks about the record, mostly noting that a name is a Group-rank name in the Dana Classification System. Rarely filled.",
+      "example": "Names belonging to the Group rank in the Dana Classification System",
+      "mapping": {
+        "term": "skos:note",
+        "iri": "http://www.w3.org/2004/02/skos/core#note",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "chemical_formula",
+      "type": "string",
+      "title": "Chemical Formula",
+      "description": "Ideal (end-member) chemical formula of the mineral species, as plain text without markup, for example NaPb2(CO3)2(OH). Empty for groups, series and most varieties.",
+      "example": "SiO2",
+      "mapping": {
+        "term": "schema:molecularFormula",
+        "iri": "https://schema.org/molecularFormula",
+        "standard": "schema.org",
+        "match": "close",
+        "note": "schema.org defines the term as an empirical formula; a mineral's ideal formula is the same kind of elemental-ratio statement. Property of schema:MolecularEntity."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "heys_number",
+      "type": "string",
+      "title": "Hey's Number",
+      "description": "Classification code of the species in Hey's Chemical Index of Minerals (3rd edition, Clark 1993): two or three dot-separated integers, for example 32.15 or 16.24.16.",
+      "example": "1.31",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Notation in the Hey's Chemical Index classification scheme."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "dana_number",
+      "type": "string",
+      "title": "Dana Number",
+      "description": "Classification code of the species in the Dana classification system (New Dana, 8th edition): class.type.group.member, for example 50.04.09.01, with occasional letter suffixes (40.02a.09.01).",
+      "example": "50.04.09.01",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Notation in the Dana classification scheme (registry slug dana)."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "strunz_mindat_number",
+      "type": "string",
+      "title": "Strunz-Mindat Number",
+      "description": "Classification code of the species in the Nickel-Strunz classification as maintained by MinDat (10th edition): class.division-subdivision.group, for example 9.DE.25 or 5.BE.X. Shared by the species of one group.",
+      "example": "9.DE.25",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Notation in the Nickel-Strunz 10th edition scheme (registry slug strunz-mindat)."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "ima_number",
+      "type": "string",
+      "title": "IMA Number",
+      "description": "Number assigned to the species by the IMA Commission on New Minerals, Nomenclature and Classification: a proposal number such as IMA2014-111 (optionally suffixed a or b), or IMA<year> s.p. for a species approved by special procedure, or a comma-separated list of both.",
+      "example": "IMA1967 s.p.",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Identifier of the name as approved by the IMA-CNMNC, distinct from the registry's own identifier (uuid)."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "ima_status",
+      "type": "string",
+      "title": "IMA Status",
+      "description": "Nomenclatural status of the species according to the IMA-CNMNC: a comma-separated combination of Approved, Grandfathered, Redefined, Renamed, Pending publication, Questionable mineral species and Discredited. Empty for groups, series and varieties.",
+      "example": "Approved",
+      "mapping": {
+        "term": "dwc:nomenclaturalStatus",
+        "iri": "http://rs.tdwg.org/dwc/terms/nomenclaturalStatus",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "close",
+        "note": "Status of the name under the IMA-CNMNC nomenclature rules, the mineralogical equivalent of a nomenclatural code."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "chemistry_elements",
+      "type": "string",
+      "title": "Chemistry Elements",
+      "description": "Space-separated list of the chemical element symbols in the ideal formula, in formula order, for example Na Pb C O H.",
+      "example": "Fe P O H",
+      "mapping": {
+        "term": "schema:chemicalComposition",
+        "iri": "https://schema.org/chemicalComposition",
+        "standard": "schema.org",
+        "match": "close",
+        "note": "Identity of the constituent elements without their ratio. Property of schema:ChemicalSubstance."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "crystal_systems",
+      "type": "string",
+      "title": "Crystal Systems",
+      "description": "Crystal system of the species: cubic, hexagonal, tetragonal, orthorhombic, monoclinic or triclinic, with rhombohedral, amorphous and unknown also used. Multiple systems (polytypes, or sources that disagree) are separated by a vertical bar, or by a comma within one source's value.",
+      "example": "monoclinic",
+      "mapping": {
+        "term": "dwc:dynamicProperties",
+        "iri": "http://rs.tdwg.org/dwc/terms/dynamicProperties",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "approximate",
+        "note": "No Darwin Core or Dublin Core term expresses crystal system; carry it as a key:value pair (crystalSystem) in dynamicProperties."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "paragenetic_modes",
+      "type": "string",
+      "title": "Paragenetic Modes",
+      "description": "Paragenetic modes of the species after Hazen and Morrison (2022): a biotic/abiotic and primary/secondary flag followed by one or more evolutionary stages with their numbered mode (for example Stage 7: Great Oxidation Event, PM47 - Low-T subaerial oxidative hydration/weathering), stages separated by commas.",
+      "example": "Biotic, Secondary; Stage 7: Great Oxidation Event, PM47 - Low-T subaerial oxidative hydration/weathering",
+      "mapping": {
+        "term": "dwc:dynamicProperties",
+        "iri": "http://rs.tdwg.org/dwc/terms/dynamicProperties",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "approximate",
+        "note": "No standard term exists for paragenetic mode; carry it as a key:value pair (parageneticModes) in dynamicProperties."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "oldest_known_age",
+      "type": "integer",
+      "title": "Oldest Known Age",
+      "description": "Oldest known age of the species in millions of years (Ma), as an integer, after Hazen and Morrison (2022); for example 370. Stored as text in the registry.",
+      "example": "413",
+      "mapping": {
+        "term": "chrono:earliestChronometricAge",
+        "iri": "http://rs.tdwg.org/chrono/terms/earliestChronometricAge",
+        "standard": "TDWG Chronometric Age vocabulary",
+        "match": "close",
+        "note": "The vocabulary defines the term for a dated specimen and expects years; here it is the earliest known occurrence of the mineral kind and the unit is Ma (multiply by 1,000,000 for years)."
+      },
+      "xsdType": "xsd:integer"
+    },
+    {
+      "name": "type_locality",
+      "type": "string",
+      "title": "Type Locality",
+      "description": "Country (or territory) of the type locality of the species, for example Spain or USA. Country level only; no locality name or coordinates.",
+      "example": "USA",
+      "mapping": {
+        "term": "dwc:country",
+        "iri": "http://rs.tdwg.org/dwc/terms/country",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "close",
+        "note": "Country of the type locality, not of an occurrence; the value form matches dwc:country."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "translation_remarks",
+      "type": "string",
+      "title": "Translation Remarks",
+      "description": "Record of how label_de and label_fr were obtained: the source (NMBE Database, Geosphere Austria, Wiktionary, a bilingual mineral-name dictionary) or the translation run (Gemini) with its confidence, and any qualifier kept untranslated.",
+      "example": "fr: sources (Wiktionary).",
+      "mapping": {
+        "term": "skos:editorialNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "standard": "SKOS Simple Knowledge Organization System (W3C)",
+        "match": "exact",
+        "note": "Housekeeping note about the labels, intended for editors."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "mindat_resource_url",
+      "type": "string",
+      "title": "MinDat Resource URL",
+      "description": "URL of the MinDat page for the mineral, of the form https://www.mindat.org/min-<id>.html.",
+      "format": "uri",
+      "example": "https://www.mindat.org/min-47008.html",
+      "mapping": {
+        "term": "rdfs:seeAlso",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+        "standard": "RDF Schema (W3C)",
+        "match": "exact",
+        "note": "External page describing the same mineral."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "parent_id",
+      "type": "integer",
+      "title": "Parent ID",
+      "description": "Registry primary-key id of the parent name record (the group a species or variety belongs to). An integer referring to the id column of mineral_names, which this export omits, so it cannot be resolved within the file.",
+      "example": "113688",
+      "mapping": {
+        "term": "dwc:parentNameUsageID",
+        "iri": "http://rs.tdwg.org/dwc/terms/parentNameUsageID",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "close",
+        "note": "Identifier of the parent name's record. Registry ids are not portable; a parent_uuid is preferred for load files."
+      },
+      "xsdType": "xsd:integer"
+    }
+  ],
+  "primaryKey": [
+    "uuid"
+  ]
+}

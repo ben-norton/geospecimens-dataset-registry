@@ -1,0 +1,206 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "title": "Identifier",
+      "description": "Stable identifier of the node (UUID5 derived from scheme, code, rank and label; deterministic across re-exports).",
+      "example": "d41a98fb-6574-11ee-9b4e-047c167f4514",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Row key; the target of parent_id."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "title": "Strunz number",
+      "description": "Nickel-Strunz classification number (10th ed., as maintained by MinDat): class.division-family.group, e.g. 9.DE.25. Shared by the species of one group, so not unique.",
+      "example": "1.AA.05",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Notation in the scheme. Not unique on its own: species rows may share their group's code."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "rank",
+      "type": "string",
+      "title": "Rank",
+      "description": "Level of the node in the classification hierarchy.",
+      "example": "species",
+      "mapping": {
+        "term": "dwc:taxonRank",
+        "iri": "http://rs.tdwg.org/dwc/terms/taxonRank",
+        "standard": "Darwin Core",
+        "match": "analogous",
+        "note": "Classification level, playing the role taxonRank plays for biological names."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "class",
+          "division",
+          "family",
+          "group",
+          "species"
+        ]
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "title": "Label",
+      "description": "Name of the class, group or species. Empty for unnamed groups.",
+      "example": "Gold",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "parent_id",
+      "type": "string",
+      "title": "Parent identifier",
+      "description": "id of the parent node. Empty for roots. Recursive self join: parent_id -> id.",
+      "example": "d41540df-6574-11ee-9b4e-047c167f4514",
+      "mapping": {
+        "term": "skos:broader",
+        "iri": "http://www.w3.org/2004/02/skos/core#broader",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Walk upward by joining parent_id to id; downward by joining id to parent_id."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "parent_code",
+      "type": "string",
+      "title": "Parent number",
+      "description": "code of the parent node (convenience copy; parent_id is authoritative).",
+      "example": "01.01.01",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "depth",
+      "type": "integer",
+      "title": "Depth",
+      "description": "0 for root nodes, parent depth + 1 otherwise.",
+      "example": "3",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "title": "Path",
+      "description": "Materialized path: ids from the root to this node, separated by '/'. Prefix match on path selects a whole subtree without recursion.",
+      "example": "d4150d55-.../d419f2da-.../d41540df-.../d41a98fb-...",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "mineral_name_uri",
+      "type": "string",
+      "title": "Mineral name URI",
+      "description": "URI of the matching record in the mineral-names dataset (name_uri). Empty when no match is known.",
+      "format": "uri",
+      "example": "https://geospecimens.org/api/v1/catalog/resource/mineral-name/ba70ae95-7228-11f0-a057-52f8e1bb0628",
+      "mapping": {
+        "term": "dwc:geologicMaterialNameID",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicMaterialNameID",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "Cross-dataset link to mineral-names.data.name_uri."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "title": "Class position",
+      "description": "Strunz class digit (1-10).",
+      "example": "1",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "division",
+      "type": "string",
+      "title": "Division letter",
+      "description": "Division letter within the class; empty for class rows.",
+      "example": "A"
+    },
+    {
+      "name": "family",
+      "type": "string",
+      "title": "Family letter",
+      "description": "Family letter within the division; empty above family rank.",
+      "example": "A"
+    },
+    {
+      "name": "group",
+      "type": "string",
+      "title": "Group number",
+      "description": "Group number within the family, with optional letter suffix (05, 10a).",
+      "example": "05"
+    },
+    {
+      "name": "mindat_uri",
+      "type": "string",
+      "title": "MinDat URI",
+      "description": "URL of the MinDat page for the species.",
+      "format": "uri",
+      "example": "https://www.mindat.org/min-1720",
+      "mapping": {
+        "term": "rdfs:seeAlso",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+        "standard": "RDF Schema",
+        "match": "exact"
+      },
+      "xsdType": "xsd:anyURI"
+    }
+  ],
+  "primaryKey": [
+    "id"
+  ],
+  "foreignKeys": [
+    {
+      "fields": [
+        "parent_id"
+      ],
+      "reference": {
+        "resource": "",
+        "fields": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

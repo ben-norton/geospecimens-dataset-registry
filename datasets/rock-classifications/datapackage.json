@@ -1,0 +1,235 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "rock-classifications",
+  "title": "Rock Classifications",
+  "description": "Rock names from four classification schemes held by the GeoSpecimens registry: the BGS Rock Classification Scheme (version 3), the Mindat rock classification, the IUGS metamorphic rock classification and glossary (Fettes & Desmons 2011) and the USGS volcanic materials science language (2004). Each entry has its English name, German, French and Italian labels with their provenance, the BGS code and entry type where the scheme has them, a definition, and a link to the source entry. Prepared for the Swiss Geological Collections Portal. One row per entry; a flat table, not a hierarchy: the same name can appear once per scheme.",
+  "version": "2026-12-11",
+  "created": "2026-12-11T23:22:15Z",
+  "modified": "2026-12-11T23:23:55Z",
+  "homepage": "https://github.com/geospecimens/geospecimens-dataset-registry",
+  "keywords": [
+    "rock names",
+    "rock classification",
+    "petrology",
+    "translations",
+    "BGS",
+    "Mindat",
+    "IUGS",
+    "geospecimens",
+    "Swiss Geological Collections Portal"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Ben Norton",
+      "roles": [
+        "creator",
+        "publisher"
+      ],
+      "organization": "geospecimens.org"
+    }
+  ],
+  "sources": [
+    {
+      "title": "British Geological Survey. 2020. The BGS Rock Classification Scheme",
+      "path": "https://www.bgs.ac.uk/technologies/bgs-rock-classification-scheme/"
+    },
+    {
+      "title": "Mindat.org (Ralph et al. 2025)",
+      "path": "https://www.mindat.org/"
+    },
+    {
+      "title": "Fettes D, Desmons J (2011) Metamorphic Rocks: A Classification and Glossary of Terms. Cambridge University Press."
+    },
+    {
+      "title": "USGS Open-File Report 2004-1451, Appendix D: Volcanic materials",
+      "path": "https://pubs.usgs.gov/of/2004/1451/sltt/appendixD/"
+    }
+  ],
+  "citation": "Norton, B. (2026). Rock Classifications (version 2026-12-11) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry",
+  "resources": [
+    {
+      "name": "data",
+      "path": "data.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ","
+      },
+      "schema": "schema.json",
+      "bytes": 5511997,
+      "hash": "sha256:6d08a342044b4662a9653d27a95e788e223651540eb9e453ae2d69b21275a8d5"
+    },
+    {
+      "name": "dictionary",
+      "path": "dictionary.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Data dictionary for data.csv; schema.json is generated from it by scripts/build_schema.py.",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "field",
+            "type": "string",
+            "title": "Field name",
+            "description": "Column name exactly as it appears in the data file header.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "title": "Title",
+            "description": "Human-readable label."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": "Description",
+            "description": "What the field means, units, how it was derived.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "title": "Type",
+            "description": "Table Schema type.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "date",
+                "datetime",
+                "time",
+                "year",
+                "yearmonth",
+                "duration",
+                "geopoint",
+                "geojson",
+                "array",
+                "object",
+                "any"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "title": "Format",
+            "description": "Table Schema format for the type (e.g. 'default', 'uri', 'email', or a strptime pattern for dates)."
+          },
+          {
+            "name": "constraints_required",
+            "type": "boolean",
+            "title": "Required",
+            "description": "true if every row must have a value."
+          },
+          {
+            "name": "constraints_unique",
+            "type": "boolean",
+            "title": "Unique",
+            "description": "true if values must be unique across rows."
+          },
+          {
+            "name": "constraints_enum",
+            "type": "string",
+            "title": "Allowed values",
+            "description": "Pipe-separated list of allowed values."
+          },
+          {
+            "name": "constraints_minimum",
+            "type": "string",
+            "title": "Minimum",
+            "description": "Minimum value (numbers, dates)."
+          },
+          {
+            "name": "constraints_maximum",
+            "type": "string",
+            "title": "Maximum",
+            "description": "Maximum value (numbers, dates)."
+          },
+          {
+            "name": "example",
+            "type": "string",
+            "title": "Example",
+            "description": "An example value."
+          },
+          {
+            "name": "references",
+            "type": "string",
+            "title": "References",
+            "description": "Foreign key target as <resource>.<field>. Use self.id for a recursive self join (parent_id -> id)."
+          },
+          {
+            "name": "xsd_datatype",
+            "type": "string",
+            "title": "XSD datatype",
+            "description": "XSD datatype to use when the field is serialized as RDF (e.g. xsd:string, xsd:anyURI, xsd:integer)."
+          },
+          {
+            "name": "qualified_term",
+            "type": "string",
+            "title": "Qualified term",
+            "description": "Prefixed name of the standard term this field maps to (e.g. dwc:taxonRank, skos:prefLabel)."
+          },
+          {
+            "name": "qualified_term_iri",
+            "type": "string",
+            "title": "Term IRI",
+            "description": "Full IRI of the mapped term.",
+            "format": "uri"
+          },
+          {
+            "name": "qualified_term_standard",
+            "type": "string",
+            "title": "Term standard",
+            "description": "Name and version of the standard that defines the mapped term."
+          },
+          {
+            "name": "mapping_match",
+            "type": "string",
+            "title": "Mapping match",
+            "description": "Strength of the mapping (SKOS-style).",
+            "constraints": {
+              "enum": [
+                "exact",
+                "close",
+                "analogous",
+                "approximate",
+                "none"
+              ]
+            }
+          },
+          {
+            "name": "mapping_note",
+            "type": "string",
+            "title": "Mapping note",
+            "description": "How the mapping should be read, and any caveats."
+          }
+        ],
+        "primaryKey": [
+          "field"
+        ]
+      },
+      "bytes": 10024,
+      "hash": "sha256:c311f12bafce0cdef6dc4bfaf414dc24efb64f4e63a727f7efdcb518875360ff"
+    }
+  ]
+}

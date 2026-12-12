@@ -4,10 +4,10 @@
 
 | Dataset | Current version | Latest release | Modified | Versions |
 |---|---|---|---|---|
-| [Dana Classification (8th edition)](https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/dana-classification/datapackage.json) (`dana-classification`) | 2026-12-11 | — | 2026-12-11T14:47:44Z | 1 |
-| [Mineral Names](https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/mineral-names/datapackage.json) (`mineral-names`) | 2026-12-11 | — | 2026-12-11T14:47:44Z | 1 |
-| [Rock Classifications](https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/rock-classifications/datapackage.json) (`rock-classifications`) | 2026-12-11 | — | 2026-12-11T23:23:55Z | 1 |
-| [Nickel-Strunz Classification (10th edition, MinDat)](https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/strunz-classification/datapackage.json) (`strunz-classification`) | 2026-12-11 | — | 2026-12-11T14:47:44Z | 1 |
+| [Dana Classification (8th edition)](https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/dana-classification/datapackage.json) (`dana-classification`) | 2026-12-11 | [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/dana-classification/2026-12-11) | 2026-12-11T14:47:44Z | 1 |
+| [Mineral Names](https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/mineral-names/datapackage.json) (`mineral-names`) | 2026-12-11 | [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/mineral-names/2026-12-11) | 2026-12-11T14:47:44Z | 1 |
+| [Rock Classifications](https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/rock-classifications/datapackage.json) (`rock-classifications`) | 2026-12-11 | [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11) | 2026-12-11T23:23:55Z | 1 |
+| [Nickel-Strunz Classification (10th edition, MinDat)](https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/strunz-classification/datapackage.json) (`strunz-classification`) | 2026-12-11 | [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/strunz-classification/2026-12-11) | 2026-12-11T14:47:44Z | 1 |
 
 ## Dana Classification (8th edition) (`dana-classification`)
 
@@ -17,7 +17,7 @@ Hierarchy of the New Dana mineral classification, 8th edition: classes, subclass
 
 | Version | Status | Modified | Release | data.csv sha256 |
 |---|---|---|---|---|
-| [2026-12-11](https://github.com/geospecimens/geospecimens-dataset-registry/tree/dana-classification/2026-12-11/datasets/dana-classification) | unreleased | 2026-12-11T14:47:44Z | [release](https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/dana-classification/2026-12-11) | `bc668784b4f0…` |
+| [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/tree/dana-classification/2026-12-11/datasets/dana-classification) | current | 2026-12-11T14:47:44Z | [release](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/dana-classification/2026-12-11) | `bc668784b4f0…` |
 
 ## Mineral Names (`mineral-names`)
 
@@ -27,7 +27,7 @@ Mineral names held by the GeoSpecimens registry: species, varieties, groups and 
 
 | Version | Status | Modified | Release | data.csv sha256 |
 |---|---|---|---|---|
-| [2026-12-11](https://github.com/geospecimens/geospecimens-dataset-registry/tree/mineral-names/2026-12-11/datasets/mineral-names) | unreleased | 2026-12-11T14:47:44Z | [release](https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/mineral-names/2026-12-11) | `89a5a271e3e4…` |
+| [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/tree/mineral-names/2026-12-11/datasets/mineral-names) | current | 2026-12-11T14:47:44Z | [release](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/mineral-names/2026-12-11) | `89a5a271e3e4…` |
 
 ## Rock Classifications (`rock-classifications`)
 
@@ -37,7 +37,7 @@ Rock names from four classification schemes held by the GeoSpecimens registry: t
 
 | Version | Status | Modified | Release | data.csv sha256 |
 |---|---|---|---|---|
-| [2026-12-11](https://github.com/geospecimens/geospecimens-dataset-registry/tree/rock-classifications/2026-12-11/datasets/rock-classifications) | unreleased | 2026-12-11T23:23:55Z | [release](https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11) | `6d08a342044b…` |
+| [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/tree/rock-classifications/2026-12-11/datasets/rock-classifications) | current | 2026-12-11T23:23:55Z | [release](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11) | `6d08a342044b…` |
 
 ## Nickel-Strunz Classification (10th edition, MinDat) (`strunz-classification`)
 
@@ -47,4 +47,4 @@ Hierarchy of the Nickel-Strunz mineral classification, 10th edition as maintaine
 
 | Version | Status | Modified | Release | data.csv sha256 |
 |---|---|---|---|---|
-| [2026-12-11](https://github.com/geospecimens/geospecimens-dataset-registry/tree/strunz-classification/2026-12-11/datasets/strunz-classification) | unreleased | 2026-12-11T14:47:44Z | [release](https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/strunz-classification/2026-12-11) | `b543db3dd24f…` |
+| [2026-12-11](https://github.com/ben-norton/geospecimens-dataset-registry/tree/strunz-classification/2026-12-11/datasets/strunz-classification) | current | 2026-12-11T14:47:44Z | [release](https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/strunz-classification/2026-12-11) | `b543db3dd24f…` |

@@ -3,17 +3,406 @@
   "fields": [
     {
       "name": "id",
-      "type": "integer",
+      "type": "string",
       "title": "Identifier",
-      "description": "Stable identifier for the row.",
-      "example": "1",
+      "description": "Stable identifier of the node: UUID5 of 'geospecimens:meteorite:' + code (URL namespace), so rebuilding from the same tree gives the same ids.",
+      "example": "d0d3b25c-7391-57f0-8f08-6bf0cf9a27a7",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Row key; the target of parent_id."
+      },
+      "xsdType": "xsd:string",
       "constraints": {
         "required": true,
         "unique": true
       }
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "title": "Node key",
+      "description": "Node key from the source tree: lowercase slugs of the labels from the root to the node, separated by '/'. Unique.",
+      "example": "chondrites/carbonaceous/ci",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "The scheme has no numeric notation; the source node key stands in for one. Use metbull_label for the Meteoritical Bulletin abbreviation."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "rank",
+      "type": "string",
+      "title": "Rank",
+      "description": "Level of the node in the Weisberg et al. (2006) hierarchy, lower-cased. Levels a branch does not use are skipped, so rank and depth do not always agree (e.g. R and K are groups directly under Chondrites).",
+      "example": "group",
+      "mapping": {
+        "term": "dwc:taxonRank",
+        "iri": "http://rs.tdwg.org/dwc/terms/taxonRank",
+        "standard": "Darwin Core",
+        "match": "analogous",
+        "note": "Classification level, playing the role taxonRank plays for biological names."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "division",
+          "class",
+          "clan",
+          "group",
+          "subgroup"
+        ]
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "title": "Label",
+      "description": "Name of the division, class, clan, group or subgroup.",
+      "example": "CI",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Not unique: a single-group clan shares its group's label (CI clan, CI group)."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "parent_id",
+      "type": "string",
+      "title": "Parent identifier",
+      "description": "id of the parent node. Empty for roots. Recursive self join: parent_id -> id.",
+      "example": "8fe7e648-351a-5eea-a7d0-781270c68f09",
+      "mapping": {
+        "term": "skos:broader",
+        "iri": "http://www.w3.org/2004/02/skos/core#broader",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Walk upward by joining parent_id to id; downward by joining id to parent_id."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "parent_code",
+      "type": "string",
+      "title": "Parent node key",
+      "description": "code of the parent node (convenience copy; parent_id is authoritative).",
+      "example": "chondrites/carbonaceous",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "depth",
+      "type": "integer",
+      "title": "Depth",
+      "description": "0 for root nodes (the three divisions), parent depth + 1 otherwise.",
+      "example": "2",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "title": "Path",
+      "description": "Materialized path: ids from the root to this node, separated by '/'. Prefix match on path selects a whole subtree without recursion.",
+      "example": "6f701278-.../8fe7e648-.../d0d3b25c-...",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "mineral_name_uri",
+      "type": "string",
+      "title": "Mineral name URI",
+      "description": "Link to the mineral-names dataset, part of the shared classification structure. Always empty here: meteorite classes are rock classes, not mineral species.",
+      "format": "uri",
+      "mapping": {
+        "term": "dwc:geologicMaterialNameID",
+        "iri": "http://rs.tdwg.org/dwc/terms/geologicMaterialNameID",
+        "standard": "Darwin Core (TDWG, 2026-10-13)",
+        "match": "exact",
+        "note": "Kept so all classification datasets share the same base columns."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "node_kind",
+      "type": "string",
+      "title": "Node kind",
+      "description": "taxon: a defined class, clan, group or subgroup. ungrouped: residual bin for members of the parent that fit no defined child (e.g. C-ung, Ungrouped iron). intermediate: classification between two groups of one clan, placed under the clan (H/L, L/LL).",
+      "example": "taxon",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "taxon",
+          "ungrouped",
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "name": "tree_path",
+      "type": "string",
+      "title": "Label path",
+      "description": "Labels from the root to the node, separated by ' > '.",
+      "example": "Chondrites > Carbonaceous > CI",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "title": "Source",
+      "description": "Where the node comes from. weisberg2006: Weisberg, McCoy & Krot (2006), including 9 documented label corrections. metsocbulletin: extension from the Meteoritical Bulletin Database (subgroups, lithologies, post-2006 groups, ungrouped bins, intermediates).",
+      "example": "weisberg2006",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "The description of each node comes from the same source."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "weisberg2006",
+          "metsocbulletin"
+        ]
+      }
+    },
+    {
+      "name": "source_note",
+      "type": "string",
+      "title": "Source note",
+      "description": "Change made to the source, or the curator resolution the node was adopted from. Empty when the node is taken as published.",
+      "example": "Baseline label 'CB a' corrected to 'CBa'.",
+      "mapping": {
+        "term": "skos:editorialNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "standard": "SKOS",
+        "match": "close"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "metbull_label",
+      "type": "string",
+      "title": "MetBull label",
+      "description": "The Meteoritical Bulletin's own label for the node (recommended classification without petrologic type or qualifiers). Empty for nodes MetBull does not name, such as clans.",
+      "example": "CBa",
+      "mapping": {
+        "term": "skos:altLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Label in the MetBull classification vocabulary."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "title": "Description",
+      "description": "Short definition written for this tree: a summary of Weisberg et al. (2006) for weisberg2006 nodes, of the MetBull classification for metsocbulletin nodes. Not a verbatim quotation.",
+      "example": "CI clan: the single CI group, treated as its own clan.",
+      "mapping": {
+        "term": "skos:definition",
+        "iri": "http://www.w3.org/2004/02/skos/core#definition",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "metbull_classifications",
+      "type": "integer",
+      "title": "MetBull classifications",
+      "description": "Number of distinct MetBull recommended classifications (e.g. H5, H4/5, H-melt breccia) mapped to this node itself. Petrologic type and qualifiers are facets, not nodes.",
+      "example": "8",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "records_official",
+      "type": "integer",
+      "title": "Official records",
+      "description": "Number of MetBull records with status Official whose classification maps to this node itself (MetBull export of 2026-09-10).",
+      "example": "787",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "records_official_incl_descendants",
+      "type": "integer",
+      "title": "Official records incl. descendants",
+      "description": "Official MetBull records mapped to this node or any node below it (export of 2026-09-10).",
+      "example": "71567",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "records_all_incl_descendants",
+      "type": "integer",
+      "title": "All records incl. descendants",
+      "description": "MetBull records of any status (Official, Provisional, Relict, ...) mapped to this node or any node below it (export of 2026-09-10).",
+      "example": "71788",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "metbull_examples",
+      "type": "string",
+      "title": "MetBull classifications (examples)",
+      "description": "Up to six of the MetBull recommended classifications mapped to this node itself, separated by '; '. The full mapping is in the source crosswalk.",
+      "example": "CM2; CM; CM1; CM1/2; CM2-an; CM-an",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "wikidata_qid",
+      "type": "string",
+      "title": "Wikidata QID",
+      "description": "Wikidata item matched to the node. Empty when Wikidata has no item for it; fall back to wikidata_nearest_exact_ancestor_qid.",
+      "example": "Q1023686",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "wikidata_uri",
+      "type": "string",
+      "title": "Wikidata URI",
+      "description": "URI of the matched Wikidata item.",
+      "format": "uri",
+      "example": "https://www.wikidata.org/wiki/Q1023686",
+      "mapping": {
+        "term": "skos:mappingRelation",
+        "iri": "http://www.w3.org/2004/02/skos/core#mappingRelation",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "The specific SKOS predicate is given in wikidata_match."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "wikidata_label",
+      "type": "string",
+      "title": "Wikidata label",
+      "description": "English label of the Wikidata item (retrieved 2026-10-18).",
+      "example": "CI chondrite",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "wikidata_match",
+      "type": "string",
+      "title": "Wikidata match",
+      "description": "SKOS predicate linking the node to the Wikidata item. exactMatch: same concept. closeMatch: same membership at a different rank (e.g. a clan matched to its class or group item). relatedMatch: usable with a known defect, see wikidata_review and wikidata_note. Empty when there is no item.",
+      "example": "skos:exactMatch",
+      "mapping": {
+        "note": "Emit wikidata_uri as an equivalent only for skos:exactMatch, or skos:closeMatch when rank-level precision is not required."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "skos:exactMatch",
+          "skos:closeMatch",
+          "skos:relatedMatch"
+        ]
+      }
+    },
+    {
+      "name": "wikidata_review",
+      "type": "boolean",
+      "title": "Wikidata needs review",
+      "description": "true when the Wikidata link has a known defect that needs curator review.",
+      "example": "false",
+      "xsdType": "xsd:boolean",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "wikidata_note",
+      "type": "string",
+      "title": "Wikidata note",
+      "description": "Why the match was chosen, and any caveat.",
+      "example": "Wikidata has the CI group only; the CI clan holds just that group.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "wikidata_nearest_exact_ancestor_qid",
+      "type": "string",
+      "title": "Nearest exactMatch QID",
+      "description": "QID of the node itself or of its nearest ancestor that has a skos:exactMatch Wikidata item. Use it to link nodes that have no item of their own.",
+      "example": "Q1062169",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "wikidata_related",
+      "type": "string",
+      "title": "Related Wikidata items",
+      "description": "Other Wikidata items linked to the node but not equivalent to it, as 'QID (relation)' separated by '; '. Relations: type_specimen, sole_member, lithology, possible_duplicate, overlap.",
+      "example": "Q816732 (possible_duplicate); Q107074869 (type_specimen)",
+      "mapping": {
+        "term": "skos:relatedMatch",
+        "iri": "http://www.w3.org/2004/02/skos/core#relatedMatch",
+        "standard": "SKOS",
+        "match": "approximate",
+        "note": "The relation in parentheses says how each item relates; none is an equivalence."
+      },
+      "xsdType": "xsd:string"
     }
   ],
   "primaryKey": [
     "id"
+  ],
+  "foreignKeys": [
+    {
+      "fields": [
+        "parent_id"
+      ],
+      "reference": {
+        "resource": "",
+        "fields": [
+          "id"
+        ]
+      }
+    }
   ]
 }

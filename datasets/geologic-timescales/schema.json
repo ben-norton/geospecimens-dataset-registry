@@ -1,0 +1,19 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "integer",
+      "title": "Identifier",
+      "description": "Stable identifier for the row.",
+      "example": "1",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    }
+  ],
+  "primaryKey": [
+    "id"
+  ]
+}

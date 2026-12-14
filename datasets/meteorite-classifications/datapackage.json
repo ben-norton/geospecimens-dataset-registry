@@ -1,13 +1,23 @@
 {
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "meteorite-classifications",
-  "title": "Meteorite Classifications",
-  "description": "Meteorites classification according to eisberg et al. (2005):",
+  "title": "Meteorite Classifications (Weisberg et al. 2006, extended with the Meteoritical Bulletin)",
+  "description": "Hierarchical classification of meteorites: Weisberg, McCoy & Krot (2006) as the foundation, extended to finer levels with the Meteoritical Bulletin Database (MetBull). 118 nodes over the ranks division > class > clan > group > subgroup (70 from Weisberg et al. 2006, 48 MetBull extensions such as subgroups, lunar lithologies, post-2006 groups, ungrouped bins and intermediates). Each node has a description, its source, its MetBull label, MetBull record counts and a hand-checked SKOS mapping to Wikidata. Petrologic type (H5, CO3.05) and qualifiers (-an, -melt breccia) are facets of a MetBull classification, not ranks, so H5 and H4/5 both belong to the H node. Shared classification structure: base columns id, code, rank, label, parent_id, parent_code, depth, path, mineral_name_uri, followed by scheme-specific extension columns. The hierarchy is a recursive self join parent_id -> id; path gives the materialized root-to-node path for subtree queries without recursion.",
   "version": "2026-12-14",
   "created": "2026-12-14T18:29:16Z",
-  "modified": "2026-12-14T18:29:16Z",
+  "modified": "2026-12-14T18:59:47Z",
   "homepage": "https://github.com/geospecimens/geospecimens-dataset-registry",
-  "keywords": [],
+  "keywords": [
+    "meteorite classification",
+    "meteorites",
+    "chondrites",
+    "achondrites",
+    "Weisberg 2006",
+    "Meteoritical Bulletin",
+    "Wikidata",
+    "planetary science",
+    "geospecimens"
+  ],
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -17,14 +27,28 @@
   ],
   "contributors": [
     {
-      "title": "TODO",
+      "title": "Ben Norton",
       "roles": [
-        "creator"
-      ]
+        "creator",
+        "publisher"
+      ],
+      "organization": "geospecimens.org"
     }
   ],
-  "sources": [],
-  "citation": "TODO (2026). Meteorite Classifications (version 2026-12-14) [Data set]. geospecimens.org.",
+  "sources": [
+    {
+      "title": "Weisberg, M. K., McCoy, T. J., & Krot, A. N. (2006). Systematics and evaluation of meteorite classification. In D. S. Lauretta & H. Y. McSween Jr. (Eds.), Meteorites and the Early Solar System II (pp. 19-52). University of Arizona Press."
+    },
+    {
+      "title": "Meteoritical Bulletin Database, The Meteoritical Society (export of 2026-09-10: 86,885 records, 592 recommended classifications)",
+      "path": "https://www.lpi.usra.edu/meteor/"
+    },
+    {
+      "title": "Wikidata (items verified 2026-10-18)",
+      "path": "https://www.wikidata.org/"
+    }
+  ],
+  "citation": "Norton, B. (2026). Meteorite Classifications (Weisberg et al. 2006, extended with the Meteoritical Bulletin) (version 2026-12-14) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry",
   "resources": [
     {
       "name": "data",
@@ -35,7 +59,9 @@
       "dialect": {
         "delimiter": ","
       },
-      "schema": "schema.json"
+      "schema": "schema.json",
+      "bytes": 79819,
+      "hash": "sha256:7f9806233db7ece0974a1c8b14cce9fbfe1e797e5b1f150d329fd6e20d82f05e"
     },
     {
       "name": "dictionary",
@@ -197,7 +223,10 @@
         "primaryKey": [
           "field"
         ]
-      }
+      },
+      "bytes": 8207,
+      "hash": "sha256:ebb8b1cf8e8c7ed6a3cec7456162003f19a721c22477994c7354968b2fe0fa76"
     }
-  ]
+  ],
+  "classificationProfile": "geospecimens-classification/1.0"
 }

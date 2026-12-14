@@ -1,0 +1,211 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "integer",
+      "title": "Row number",
+      "description": "Sequential number of the polygon record in the GeoSpecimens registry export (1-23216). Not a swisstopo feature id.",
+      "example": "1",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "minimum": 1
+      }
+    },
+    {
+      "name": "uuid",
+      "type": "string",
+      "title": "UUID",
+      "description": "Universally unique identifier (UUID version 1) assigned by the GeoSpecimens data registry to this polygon record. Stable across exports; the row key of this file.",
+      "example": "dd80e01a-778d-11f0-a25b-52f8e1bb0628",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Dataset-scoped identifier of the record."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "formation_name",
+      "type": "string",
+      "title": "Legend unit",
+      "description": "Legend unit of the Geological Map of Switzerland 1:500 000 (GK500) assigned to the polygon: a lithostratigraphic, chronostratigraphic or lithological unit, in German. Umlauts are written as ae/oe/ue (Moraene, Tertiaer). 138 distinct units.",
+      "example": "Burdigalien (im Allgaeu inkl. Helvetien) (OMM)",
+      "mapping": {
+        "term": "dwc:lithostratigraphicTerms",
+        "iri": "http://rs.tdwg.org/dwc/terms/lithostratigraphicTerms",
+        "standard": "Darwin Core",
+        "match": "close",
+        "note": "GK500 legend text (swisstopo layer ch.swisstopo.geologie-geologische_karte, attribute leg_geol_d)."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "lithology",
+      "type": "string",
+      "title": "Lithology",
+      "description": "Lithology of the legend unit, in German (e.g. Gneise und Glimmerschiefer, Alluvionen). Many sedimentary units carry only the generic value Sedimentgesteine.",
+      "example": "Sedimentgesteine",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "title": "Period",
+      "description": "Chronostratigraphic period (system) of the unit, in German, umlauts as ae/oe/ue. Ranges are written 'A - B' (Perm - Kreide). Empty for 2,381 polygons, almost all metamorphic or magmatic basement units.",
+      "example": "Tertiaer",
+      "mapping": {
+        "term": "dwc:earliestPeriodOrLowestSystem",
+        "iri": "http://rs.tdwg.org/dwc/terms/earliestPeriodOrLowestSystem",
+        "standard": "Darwin Core",
+        "match": "approximate",
+        "note": "German period name; a range value spans earliest and latest period."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "Devon",
+          "Jura",
+          "Karbon",
+          "Kreide",
+          "Perm",
+          "Perm - Kreide",
+          "Praekambrium - Unteres Palaeozoikum",
+          "Quartaer",
+          "Tertiaer",
+          "Trias"
+        ]
+      }
+    },
+    {
+      "name": "epoch",
+      "type": "string",
+      "title": "Epoch",
+      "description": "Chronostratigraphic epoch (series) of the unit, in German, umlauts as ae/oe/ue. Includes traditional regional names (Lias, Dogger, Malm; Buntsandstein, Muschelkalk, Keuper). The value 'Obertrias (Keuper' is missing its closing parenthesis in the source.",
+      "example": "Miozaen",
+      "mapping": {
+        "term": "dwc:earliestEpochOrLowestSeries",
+        "iri": "http://rs.tdwg.org/dwc/terms/earliestEpochOrLowestSeries",
+        "standard": "Darwin Core",
+        "match": "approximate",
+        "note": "German epoch name."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "stage",
+      "type": "string",
+      "title": "Stage",
+      "description": "Chronostratigraphic stage, or a finer age statement (e.g. Jung- und Mittelpleistozaen, praealpines Grundgebirge), in German. Empty for most units.",
+      "example": "Burdigalien",
+      "mapping": {
+        "term": "dwc:earliestAgeOrLowestStage",
+        "iri": "http://rs.tdwg.org/dwc/terms/earliestAgeOrLowestStage",
+        "standard": "Darwin Core",
+        "match": "approximate",
+        "note": "German stage name, or an age statement that is not a stage."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "domain",
+      "type": "string",
+      "title": "Tectonic domain",
+      "description": "Tectonic domain of the polygon in the GK500 legend (e.g. Molassebecken, Helvetische Sedimentdecken s.str., Suedalpin), in German.",
+      "example": "Molassebecken",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "subdomain",
+      "type": "string",
+      "title": "Tectonic subdomain",
+      "description": "Tectonic subdomain or nappe within the domain, in German.",
+      "example": "Mittellaendische Molasse",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "title": "Tectonic unit",
+      "description": "Tectonic unit within the subdomain, in German. Empty where the subdomain is not subdivided.",
+      "example": "Flachliegende mittellaendische Molasse",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "formation_petrology",
+      "type": "string",
+      "title": "Petrography",
+      "description": "Petrographic description of the polygon from the Lithological Map of Switzerland 1:500 000, in German with umlauts.",
+      "example": "Vorwiegend kalkhaltige, porenreiche Sandsteine mit Mergellagen",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "origin",
+      "type": "string",
+      "title": "Lithological group",
+      "description": "Lithological group by origin from the Lithological Map of Switzerland 1:500 000, in German.",
+      "example": "Klastische Sedimentgesteine",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Biogene Sedimentgesteine und Evaporite",
+          "Biogene und klastische Sedimentgesteine, teils mit Evaporiten",
+          "Gewässer, Seen",
+          "Gletscher, Firn",
+          "Klastische Sedimentgesteine",
+          "Magmatische Gesteine, Plutonite",
+          "Magmatische Gesteine, Vulkanite",
+          "Metamorphe Gesteine, meist Metamagmatite",
+          "Metamorphe Gesteine, meist Metasedimente",
+          "Quartäre Lockergesteine"
+        ]
+      }
+    },
+    {
+      "name": "dominant_rock_type",
+      "type": "string",
+      "title": "Main rock group",
+      "description": "Main rock group of the polygon (Lithological Map of Switzerland 1:500 000), in German. Lakes and glaciers are their own groups.",
+      "example": "Sedimentgesteine",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Gewässer, Seen",
+          "Gletscher, Firn",
+          "Lockergesteine",
+          "Magmatische Gesteine",
+          "Metamorphe Gesteine",
+          "Sedimentgesteine"
+        ]
+      }
+    }
+  ],
+  "primaryKey": [
+    "id"
+  ]
+}

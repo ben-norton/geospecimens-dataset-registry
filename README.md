@@ -13,6 +13,9 @@ transformed to this registry's layout and rules.
 |---|---|
 | `datasets/dana-classification` | New Dana classification, 8th ed. — a hierarchy (classification structure) |
 | `datasets/strunz-classification` | Nickel-Strunz classification, 10th ed. (MinDat) — a hierarchy (classification structure) |
+| `datasets/gk500` | Geological Map of Switzerland 1:500 000 (swisstopo) with lithological attributes — one row per map polygon, German values |
+| `datasets/tk500` | Tectonic Map of Switzerland 1:500 000, 4th ed. 2024 (swisstopo) — one row per map polygon, domain > subdomain > unit > subunit |
+| `datasets/meteorite-classifications` | Meteorite classification, Weisberg et al. (2006) extended with the Meteoritical Bulletin, with Wikidata mappings — a hierarchy (classification structure) |
 | `datasets/mineral-names` | Mineral species, varieties, groups and series with en/de/fr labels — a flat table |
 | `datasets/rock-classifications` | Rock names from the BGS, Mindat, IUGS metamorphic and USGS volcanic schemes with de/fr/it labels — a flat table |
 

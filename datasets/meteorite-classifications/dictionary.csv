@@ -1,0 +1,2 @@
+field,title,description,type,format,constraints_required,constraints_unique,constraints_enum,constraints_minimum,constraints_maximum,example,references,xsd_datatype,qualified_term,qualified_term_iri,qualified_term_standard,mapping_match,mapping_note
+id,Identifier,Stable identifier for the row.,integer,,true,true,,,,1,,,,,,,

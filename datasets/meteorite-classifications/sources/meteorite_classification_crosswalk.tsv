@@ -1,0 +1,574 @@
+metbull_classification	node_id	tree_path	rank	base_label	petrologic_type	type_notation	qualifiers	uncertain	records_all	records_official	statuses	mapped_by
+Chondrite-fusion crust	chondrites	Chondrites	Division	Chondrite			fusion crust		4	0	Relict 4	Meteorites.Weisberg2006.MetBull.xlsx
+Chondrite-uncl	chondrites	Chondrites	Division	Chondrite			uncl		74	0	Provisional 74	Meteorites.Weisberg2006.MetBull.xlsx
+C	chondrites/carbonaceous	Chondrites > Carbonaceous	Class	C					7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+C2	chondrites/carbonaceous	Chondrites > Carbonaceous	Class	C	2	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+C3	chondrites/carbonaceous	Chondrites > Carbonaceous	Class	C	3	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+C4	chondrites/carbonaceous	Chondrites > Carbonaceous	Class	C	4	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+C6	chondrites/carbonaceous	Chondrites > Carbonaceous	Class	C	6	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CI1	chondrites/carbonaceous/ci/ci	Chondrites > Carbonaceous > CI > CI	Group	CI	1	single			10	10	Official 10	Meteorites.Weisberg2006.MetBull.xlsx
+CM2	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM	2	single			674	674	Official 674	Meteorites.Weisberg2006.MetBull.xlsx
+CM	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM					33	33	Official 33	Meteorites.Weisberg2006.MetBull.xlsx
+CM1	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM	1	single			32	32	Official 32	Meteorites.Weisberg2006.MetBull.xlsx
+CM1/2	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM	1/2	intermediate			25	25	Official 25	Meteorites.Weisberg2006.MetBull.xlsx
+CM2-an	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM	2	single	an		11	11	Official 11	Meteorites.Weisberg2006.MetBull.xlsx
+CM-an	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM			an		9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+CM2.0	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM	2.0	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CM1-2	chondrites/carbonaceous/cm-co/cm	Chondrites > Carbonaceous > CM-CO > CM	Group	CM	1-2	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CO3	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3	single			684	682	Official 682; Discredited 2	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.0	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.0	subtype			24	24	Official 24	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.1	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.1	subtype			16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.2	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.2	subtype			15	15	Official 15	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.5	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.5	subtype			12	12	Official 12	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.05	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.05	subtype			10	10	Official 10	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.6	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.6	subtype			8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.3	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.3	subtype			7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.4	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.4	subtype			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+CO	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO					4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+CO3-an	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3	single	an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.8	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.8	subtype			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CO3-melt breccia	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3	single	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.1-an	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.1	subtype	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.15	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.15	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CO3.7	chondrites/carbonaceous/cm-co/co	Chondrites > Carbonaceous > CM-CO > CO	Group	CO	3.7	subtype			2	1	Official 1; Provisional 1	Meteorites.Weisberg2006.MetBull.xlsx
+CH/CBb	chondrites/carbonaceous/cr	Chondrites > Carbonaceous > CR	Clan	CH/CBb					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CB	chondrites/carbonaceous/cr/cb	Chondrites > Carbonaceous > CR > CB	Group	CB					9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+CB-an	chondrites/carbonaceous/cr/cb	Chondrites > Carbonaceous > CR > CB	Group	CB			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CBa	chondrites/carbonaceous/cr/cb/cba	Chondrites > Carbonaceous > CR > CB > CBa	Subgroup	CBa					10	10	Official 10	Meteorites.Weisberg2006.MetBull.xlsx
+CBb	chondrites/carbonaceous/cr/cb/cbb	Chondrites > Carbonaceous > CR > CB > CBb	Subgroup	CBb					7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+CH3	chondrites/carbonaceous/cr/ch	Chondrites > Carbonaceous > CR > CH	Group	CH	3	single			28	28	Official 28	Meteorites.Weisberg2006.MetBull.xlsx
+CR2	chondrites/carbonaceous/cr/cr	Chondrites > Carbonaceous > CR > CR	Group	CR	2	single			199	199	Official 199	Meteorites.Weisberg2006.MetBull.xlsx
+CR	chondrites/carbonaceous/cr/cr	Chondrites > Carbonaceous > CR > CR	Group	CR					14	14	Official 14	Meteorites.Weisberg2006.MetBull.xlsx
+CR6	chondrites/carbonaceous/cr/cr	Chondrites > Carbonaceous > CR > CR	Group	CR	6	single			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CR2-an	chondrites/carbonaceous/cr/cr	Chondrites > Carbonaceous > CR > CR	Group	CR	2	single	an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CR7	chondrites/carbonaceous/cr/cr	Chondrites > Carbonaceous > CR > CR	Group	CR	7	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CR1	chondrites/carbonaceous/cr/cr	Chondrites > Carbonaceous > CR > CR	Group	CR	1	single			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CV3	chondrites/carbonaceous/cv-ck/cv	Chondrites > Carbonaceous > CV-CK > CV	Group	CV	3	single			524	522	Official 522; Discredited 2	Meteorites.Weisberg2006.MetBull.xlsx
+CV3-an	chondrites/carbonaceous/cv-ck/cv	Chondrites > Carbonaceous > CV-CK > CV	Group	CV	3	single	an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+CV7	chondrites/carbonaceous/cv-ck/cv	Chondrites > Carbonaceous > CV-CK > CV	Group	CV	7	single			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CV2	chondrites/carbonaceous/cv-ck/cv	Chondrites > Carbonaceous > CV-CK > CV	Group	CV	2	single			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVox3	chondrites/carbonaceous/cv-ck/cv/cvox	Chondrites > Carbonaceous > CV-CK > CV > CVox	Subgroup	CVox	3	single			64	64	Official 64	Meteorites.Weisberg2006.MetBull.xlsx
+CVox3.4	chondrites/carbonaceous/cv-ck/cv/cvox	Chondrites > Carbonaceous > CV-CK > CV > CVox	Subgroup	CVox	3.4	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxA3.7	chondrites/carbonaceous/cv-ck/cv/cvoxa	Chondrites > Carbonaceous > CV-CK > CV > CVoxA	Subgroup	CVoxA	3.7	subtype			54	54	Official 54	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxA3	chondrites/carbonaceous/cv-ck/cv/cvoxa	Chondrites > Carbonaceous > CV-CK > CV > CVoxA	Subgroup	CVoxA	3	single			11	11	Official 11	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxA3.5	chondrites/carbonaceous/cv-ck/cv/cvoxa	Chondrites > Carbonaceous > CV-CK > CV > CVoxA	Subgroup	CVoxA	3.5	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxB3.6	chondrites/carbonaceous/cv-ck/cv/cvoxb	Chondrites > Carbonaceous > CV-CK > CV > CVoxB	Subgroup	CVoxB	3.6	subtype			15	15	Official 15	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxB3	chondrites/carbonaceous/cv-ck/cv/cvoxb	Chondrites > Carbonaceous > CV-CK > CV > CVoxB	Subgroup	CVoxB	3	single			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxB3.1	chondrites/carbonaceous/cv-ck/cv/cvoxb	Chondrites > Carbonaceous > CV-CK > CV > CVoxB	Subgroup	CVoxB	3.1	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CVoxB3.5	chondrites/carbonaceous/cv-ck/cv/cvoxb	Chondrites > Carbonaceous > CV-CK > CV > CVoxB	Subgroup	CVoxB	3.5	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3	single			59	59	Official 59	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3.6	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3.6	subtype			39	39	Official 39	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3.7	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3.7	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+CVred4	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	4	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3.05	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3.05	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3.1	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3.1	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3.1-3.6	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3.1-3.6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CVred3.5	chondrites/carbonaceous/cv-ck/cv/cvred	Chondrites > Carbonaceous > CV-CK > CV > CVred	Subgroup	CVred	3.5	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CK5	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	5	single			236	236	Official 236	Meteorites.Weisberg2006.MetBull.xlsx
+CK4	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	4	single			138	138	Official 138	Meteorites.Weisberg2006.MetBull.xlsx
+CK6	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	6	single			108	108	Official 108	Meteorites.Weisberg2006.MetBull.xlsx
+CK3	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	3	single			102	102	Official 102	Meteorites.Weisberg2006.MetBull.xlsx
+CK4/5	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	4/5	intermediate			15	15	Official 15	Meteorites.Weisberg2006.MetBull.xlsx
+CK5/6	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	5/6	intermediate			7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+CK	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CK3-6	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	3-6	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CK3-an	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	3	single	an		3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CK3/4	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	3/4	intermediate			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CK4-an	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	4	single	an		3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CK4-6	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	4-6	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CK5-6	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	5-6	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CK5-an	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	5	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CK6-an	chondrites/carbonaceous/cv-ck/ck	Chondrites > Carbonaceous > CV-CK > CK	Group	CK	6	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+CL4	chondrites/carbonaceous/cl	Chondrites > Carbonaceous > CL	Group	CL	4	single			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+CL3	chondrites/carbonaceous/cl	Chondrites > Carbonaceous > CL	Group	CL	3	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+CL3.9	chondrites/carbonaceous/cl	Chondrites > Carbonaceous > CL	Group	CL	3.9	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+C3-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	3	single			43	43	Official 43	Meteorites.Weisberg2006.MetBull.xlsx
+C2-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	2	single			31	31	Official 31	Meteorites.Weisberg2006.MetBull.xlsx
+C-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C-ung					5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+C3.00-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	3.00	subtype			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+C1-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	1	single			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+C1/2-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	1/2	intermediate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+C3/4-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	3/4	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+C4-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	4	single			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+C5/6-ung	chondrites/carbonaceous/c-ung	Chondrites > Carbonaceous > C-ung	Group	C	5/6	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+E3	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E	3	single			205	205	Official 205	Meteorites.Weisberg2006.MetBull.xlsx
+E6	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E	6	single			10	10	Official 10	Meteorites.Weisberg2006.MetBull.xlsx
+E5	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E	5	single			7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+E3-an	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E	3	single	an		6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+E4	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E	4	single			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+E	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E					5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+E-an	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E			an		5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+E-melt breccia	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E			melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+E5-an	chondrites/enstatite/eh-el	Chondrites > Enstatite > EH-EL	Clan	E	5	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EH3	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	3	single			148	148	Official 148	Meteorites.Weisberg2006.MetBull.xlsx
+EH4	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	4	single			24	24	Official 24	Meteorites.Weisberg2006.MetBull.xlsx
+EH6	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	6	single			13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+EH5	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	5	single			12	12	Official 12	Meteorites.Weisberg2006.MetBull.xlsx
+EH4/5	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	4/5	intermediate			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+EH-melt rock	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH			melt rock		8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+EH-imp melt	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH			imp melt		6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+EH	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH					2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+EH3/4-an	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	3/4	intermediate	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EH6-an	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	6	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EH6-melt breccia	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	6	single	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EH7	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	7	single			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EH7-an	chondrites/enstatite/eh-el/eh	Chondrites > Enstatite > EH-EL > EH	Group	EH	7	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EL6	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	6	single			144	144	Official 144	Meteorites.Weisberg2006.MetBull.xlsx
+EL-melt rock	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL			melt rock		28	28	Official 28	Meteorites.Weisberg2006.MetBull.xlsx
+EL3	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	3	single			28	28	Official 28	Meteorites.Weisberg2006.MetBull.xlsx
+EL4	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	4	single			24	24	Official 24	Meteorites.Weisberg2006.MetBull.xlsx
+EL5	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	5	single			12	12	Official 12	Meteorites.Weisberg2006.MetBull.xlsx
+EL7	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	7	single			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+EL3-6	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	3-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EL3/4	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	3/4	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EL4-an	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	4	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EL4/5	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	4/5	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EL5-melt breccia	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	5	single	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+EL6/7	chondrites/enstatite/eh-el/el	Chondrites > Enstatite > EH-EL > EL	Group	EL	6/7	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+OC	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC					76	74	Official 74; Undocumented 1; Provisional 1	Meteorites.Weisberg2006.MetBull.xlsx
+OC3	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC	3	single			12	12	Official 12	Meteorites.Weisberg2006.MetBull.xlsx
+OC4-melt breccia	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC	4	single	melt breccia		7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+OC4	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC	4	single			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+OC4-an	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC	4	single	an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+OC5-an	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC	5	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Relict OC	chondrites/ordinary/h-l-ll	Chondrites > Ordinary > H-L-LL	Clan	OC			relict		67	0	Relict 67	Meteorites.Weisberg2006.MetBull.xlsx
+H5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5	single			12904	12881	Official 12,881; Discredited 12; Provisional 8; Undocumented 2; Alternative 1	Meteorites.Weisberg2006.MetBull.xlsx
+H6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	6	single			7458	7451	Official 7,451; Discredited 4; Provisional 3	Meteorites.Weisberg2006.MetBull.xlsx
+H4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4	single			6722	6720	Official 6,720; Provisional 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3	single			786	784	Official 784; Provisional 1; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+H4/5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4/5	intermediate			391	391	Official 391	Meteorites.Weisberg2006.MetBull.xlsx
+H~5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	~5	approximate			263	263	Official 263	Meteorites.Weisberg2006.MetBull.xlsx
+H5/6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5/6	intermediate			257	257	Official 257	Meteorites.Weisberg2006.MetBull.xlsx
+H5-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5-6	range			161	161	Official 161	Meteorites.Weisberg2006.MetBull.xlsx
+H4-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4-6	range			119	119	Official 119	Meteorites.Weisberg2006.MetBull.xlsx
+H	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H					116	114	Official 114; Provisional 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3-5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3-5	range			91	91	Official 91	Meteorites.Weisberg2006.MetBull.xlsx
+H4-5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4-5	range			88	87	Official 87; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+H~6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	~6	approximate			86	86	Official 86	Meteorites.Weisberg2006.MetBull.xlsx
+H3-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3-6	range			84	84	Official 84	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8	subtype			78	78	Official 78	Meteorites.Weisberg2006.MetBull.xlsx
+H3.7	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.7	subtype			75	75	Official 75	Meteorites.Weisberg2006.MetBull.xlsx
+H~4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	~4	approximate			62	62	Official 62	Meteorites.Weisberg2006.MetBull.xlsx
+H5-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5	single	melt breccia		50	50	Official 50	Meteorites.Weisberg2006.MetBull.xlsx
+H3.9	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.9	subtype			44	44	Official 44	Meteorites.Weisberg2006.MetBull.xlsx
+H3.6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.6	subtype			43	43	Official 43	Meteorites.Weisberg2006.MetBull.xlsx
+H3/4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3/4	intermediate			38	38	Official 38	Meteorites.Weisberg2006.MetBull.xlsx
+H7	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	7	single			33	33	Official 33	Meteorites.Weisberg2006.MetBull.xlsx
+H-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H			melt breccia		26	26	Official 26	Meteorites.Weisberg2006.MetBull.xlsx
+H4-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4	single	an		25	25	Official 25	Meteorites.Weisberg2006.MetBull.xlsx
+H3-4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3-4	range			22	22	Official 22	Meteorites.Weisberg2006.MetBull.xlsx
+H3.5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.5	subtype			21	21	Official 21	Meteorites.Weisberg2006.MetBull.xlsx
+H3.4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.4	subtype			17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+H-melt rock	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H			melt rock		16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+H6-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	6	single	melt breccia		16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+H-imp melt	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H			imp melt		13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+H4-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4	single	melt breccia		14	13	Official 13; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+H-metal	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H			metal		8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+H3.3	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.3	subtype			7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+H3.10	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.10	subtype			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+H4/6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4/6	intermediate			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+H5-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5	single	an		6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+H3-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3	single	melt breccia		5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+H3.9/4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.9/4	intermediate			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+H-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H			an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+H3.15	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.15	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+H3.9-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.9-6	range			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+H(L)3	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3	single	affinity:L		3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+H3.0	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.0	subtype			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+H3.05	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.05	subtype			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+H3.2-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.2	subtype	an		3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+H~4/5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	~4/5	approximate			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+H(5?)	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5	single		Yes	2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.1	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.1	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.2	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.2	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.6-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.6-6	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.7-5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.7-5	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8-6	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8	subtype	an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8/4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8/4	intermediate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H3.9-5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.9-5	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H6-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	6	single	an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H6/7	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	6/7	intermediate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H?	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H				Yes	2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H~3	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	~3	approximate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H~4-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	~4-6	approximate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H(?)4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4	single		Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H(L)3-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3	single	affinity:L; an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H(L)3.1	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.1	subtype	affinity:L		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H(L)6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	6	single	affinity:L		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3-7	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3-7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3-an	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.0-3.4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.0-3.4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.2-3.7	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.2-3.7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.2-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.2-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.4-5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.4-5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.4/3.5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.4/3.5	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.5-4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.5-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.6-4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.6-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.7-6	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.7-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.7/3.8	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.7/3.8	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8-4	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8-5	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8-5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H3.8/3.9	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	3.8/3.9	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H4(?)	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4	single		Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H4-6-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	4-6	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H5-7	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	5-7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H7-melt breccia	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H	7	single	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Relict H	chondrites/ordinary/h-l-ll/h	Chondrites > Ordinary > H-L-LL > H	Group	H			relict		1	0	Relict 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L4	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	4	single			17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+H/L6	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	6	single			11	11	Official 11	Meteorites.Weisberg2006.MetBull.xlsx
+H/L3	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	3	single			10	10	Official 10	Meteorites.Weisberg2006.MetBull.xlsx
+H/L5	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	5	single			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+H/L4-5	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	4-5	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+H/L-melt rock	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L			melt rock		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L3-4	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	3-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L3.5	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	3.5	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L3.6	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	3.6	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L3.7	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	3.7	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L3.9	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	3.9	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L4/5	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	4/5	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L6-melt rock	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	6	single	melt rock		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+H/L~4	chondrites/ordinary/h-l-ll/h-l	Chondrites > Ordinary > H-L-LL > H/L	Group	H/L	~4	approximate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	6	single			13640	13629	Official 13,629; Discredited 8; Provisional 3	Meteorites.Weisberg2006.MetBull.xlsx
+L5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5	single			9377	9372	Official 9,372; Discredited 4; Undocumented 1	Meteorites.Weisberg2006.MetBull.xlsx
+L4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4	single			2196	2191	Official 2,191; Provisional 2; Undocumented 2; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3	single			941	939	Official 939; Discredited 2	Meteorites.Weisberg2006.MetBull.xlsx
+L~6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~6	approximate			207	207	Official 207	Meteorites.Weisberg2006.MetBull.xlsx
+L5/6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5/6	intermediate			193	193	Official 193	Meteorites.Weisberg2006.MetBull.xlsx
+L~5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~5	approximate			101	101	Official 101	Meteorites.Weisberg2006.MetBull.xlsx
+L3.5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.5	subtype			98	98	Official 98	Meteorites.Weisberg2006.MetBull.xlsx
+L6-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	6	single	melt breccia		98	98	Official 98	Meteorites.Weisberg2006.MetBull.xlsx
+L	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L					93	93	Official 93	Meteorites.Weisberg2006.MetBull.xlsx
+L4/5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4/5	intermediate			84	83	Official 83; Undocumented 1	Meteorites.Weisberg2006.MetBull.xlsx
+L5-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5-6	range			72	72	Official 72	Meteorites.Weisberg2006.MetBull.xlsx
+L3.8	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.8	subtype			69	69	Official 69	Meteorites.Weisberg2006.MetBull.xlsx
+L-melt rock	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L			melt rock		67	67	Official 67	Meteorites.Weisberg2006.MetBull.xlsx
+L3-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3-6	range			65	65	Official 65	Meteorites.Weisberg2006.MetBull.xlsx
+L3.6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.6	subtype			62	62	Official 62	Meteorites.Weisberg2006.MetBull.xlsx
+L4-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4-6	range			58	57	Official 57; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+L5-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5	single	melt breccia		57	57	Official 57	Meteorites.Weisberg2006.MetBull.xlsx
+L3.4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.4	subtype			52	52	Official 52	Meteorites.Weisberg2006.MetBull.xlsx
+L3.7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.7	subtype			51	51	Official 51	Meteorites.Weisberg2006.MetBull.xlsx
+L~4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~4	approximate			49	49	Official 49	Meteorites.Weisberg2006.MetBull.xlsx
+L7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	7	single			36	36	Official 36	Meteorites.Weisberg2006.MetBull.xlsx
+L4-5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4-5	range			32	32	Official 32	Meteorites.Weisberg2006.MetBull.xlsx
+L-imp melt	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L			imp melt		31	31	Official 31	Meteorites.Weisberg2006.MetBull.xlsx
+L-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L			melt breccia		31	31	Official 31	Meteorites.Weisberg2006.MetBull.xlsx
+L3.9	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.9	subtype			29	29	Official 29	Meteorites.Weisberg2006.MetBull.xlsx
+L3-5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3-5	range			25	24	Official 24; Undocumented 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.1	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.1	subtype			18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+L3.3	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.3	subtype			18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)3	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3	single	affinity:LL		17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+L3.2	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.2	subtype			17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+L4-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4	single	melt breccia		17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+L3.15	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.15	subtype			14	14	Official 14	Meteorites.Weisberg2006.MetBull.xlsx
+L3/4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3/4	intermediate			14	14	Official 14	Meteorites.Weisberg2006.MetBull.xlsx
+L3.10	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.10	subtype			10	10	Official 10	Meteorites.Weisberg2006.MetBull.xlsx
+L3.8-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.8-6	range			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+L6/7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	6/7	intermediate			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+L3-4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3-4	range			8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+L-metal	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L			metal		5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+L3-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3	single	melt breccia		5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+L~3	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~3	approximate			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+L(H)3	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3	single	affinity:H		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+L3.05	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.05	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+L3-7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3-7	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+L5-7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5-7	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+L(?)3	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3	single		Yes	2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)3.05	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.05	subtype	affinity:LL		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)3.10	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.10	subtype	affinity:LL		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5	single	affinity:LL		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	6	single	affinity:LL		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L3.0	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.0	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L3.00	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.00	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L3.8-5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.8-5	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L3.9-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.9-6	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L6-an	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	6	single	an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L6-melt rock	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	6	single	melt rock		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L7-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	7	single	melt breccia		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)3.5-3.7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.5-3.7	range	affinity:LL		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L(LL)~4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~4	approximate	affinity:LL		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3-5-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3-5	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.0-3.7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.0-3.7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.0-3.9	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.0-3.9	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.2-3.5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.2-3.5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.2-3.6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.2-3.6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.3-3.5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.3-3.5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.3-3.6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.3-3.6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.3-3.7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.3-3.7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.4-3.7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.4-3.7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.5-3.7	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.5-3.7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.5-3.8	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.5-3.8	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.5-3.9	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.5-3.9	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.5-5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.5-5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.6-4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.6-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.7-3.9	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.7-3.9	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.7-4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.7-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.7-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.7-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.7/3.8	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.7/3.8	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.8-an	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.8	subtype	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.9-5	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.9-5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L3.9/4	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	3.9/4	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L4-6-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4-6	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L4-an	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L4-melt rock	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4	single	melt rock		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L4/5-melt breccia	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	4/5	intermediate	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L5-an	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	5	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L~3-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~3-6	approximate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L~4-6	chondrites/ordinary/h-l-ll/l	Chondrites > Ordinary > H-L-LL > L	Group	L	~4-6	approximate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3	single			30	30	Official 30	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL6	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	6	single			29	29	Official 29	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL4	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	4	single			23	23	Official 23	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL5	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	5	single			19	19	Official 19	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL5/6	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	5/6	intermediate			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3.4	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3.4	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3-5	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3-5	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL~6	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	~6	approximate			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3.2	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3.2	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL~5	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	~5	approximate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL(?)3	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3	single		Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL-melt rock	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL			melt rock		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3-6	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3.10	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3.10	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3.5	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3.5	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL3.6/3.7	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	3.6/3.7	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL4-6	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	4-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL4/5	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	4/5	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL5-6	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	5-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL6-an	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	6	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+L/LL~4	chondrites/ordinary/h-l-ll/l-ll	Chondrites > Ordinary > H-L-LL > L/LL	Group	L/LL	~4	approximate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5	single			3349	3348	Official 3,348; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6	single			2976	2974	Official 2,974; Discredited 2	Meteorites.Weisberg2006.MetBull.xlsx
+LL3	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3	single			579	579	Official 579	Meteorites.Weisberg2006.MetBull.xlsx
+LL4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4	single			428	428	Official 428	Meteorites.Weisberg2006.MetBull.xlsx
+LL	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL					247	247	Official 247	Meteorites.Weisberg2006.MetBull.xlsx
+LL7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	7	single			119	119	Official 119	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4-6	range			98	98	Official 98	Meteorites.Weisberg2006.MetBull.xlsx
+LL5-6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5-6	range			70	70	Official 70	Meteorites.Weisberg2006.MetBull.xlsx
+LL5/6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5/6	intermediate			66	66	Official 66	Meteorites.Weisberg2006.MetBull.xlsx
+LL-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL			melt breccia		55	55	Official 55	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3-6	range			41	41	Official 41	Meteorites.Weisberg2006.MetBull.xlsx
+LL~5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	~5	approximate			38	38	Official 38	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.8	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.8	subtype			33	33	Official 33	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.7	subtype			29	29	Official 29	Meteorites.Weisberg2006.MetBull.xlsx
+LL6-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6	single	melt breccia		29	29	Official 29	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.15	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.15	subtype			27	27	Official 27	Meteorites.Weisberg2006.MetBull.xlsx
+LL(L)3	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3	single	affinity:L		26	26	Official 26	Meteorites.Weisberg2006.MetBull.xlsx
+LL~6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	~6	approximate			26	26	Official 26	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.4	subtype			24	24	Official 24	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.5	subtype			22	22	Official 22	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.2	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.2	subtype			21	21	Official 21	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.6	subtype			21	21	Official 21	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.10	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.10	subtype			18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3-5	range			17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4-5	range			17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.3	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.3	subtype			16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.9	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.9	subtype			16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+LL-melt rock	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL			melt rock		15	15	Official 15	Meteorites.Weisberg2006.MetBull.xlsx
+LL~4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	~4	approximate			13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4-7	range			12	12	Official 12	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.1	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.1	subtype			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+LL4/5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4/5	intermediate			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+LL5-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5	single	melt breccia		8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3-4	range			7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.05	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.05	subtype			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+LL6-an	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6	single	an		6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+LL6/7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6/7	intermediate			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+LL~3	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	~3	approximate			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+LL-imp melt	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL			imp melt		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.0	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.0	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.00	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.00	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3-7	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.8-6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.8-6	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4	single	melt breccia		3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+LL5-7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5-7	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+LL(L)3.2	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.2	subtype	affinity:L		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3	single	melt breccia		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-6-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4-6	range	melt breccia		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+LL(L)3.1	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.1	subtype	affinity:L		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL(L)5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5	single	affinity:L		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-6 melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3-6	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3-7-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3-7	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.1-3.5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.1-3.5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.10-3.5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.10-3.5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.10-5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.10-5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.6/3.7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.6/3.7	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.7-6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.7-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.8-4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.8-4	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3.9/4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3.9/4	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL3/4	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	3/4	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-5 melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4-5	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-7 melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4-7	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL4-an	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL4/6	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	4/6	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL5-an	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	5	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL6(?)	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6	single		Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL6-7	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6-7	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL6-7-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	6-7	range	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL7(?)	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	7	single		Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL7-melt breccia	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	7	single	melt breccia		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL<3.5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	<3.5	upper bound			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL~4/5	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL	~4/5	approximate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+LL?	chondrites/ordinary/h-l-ll/ll	Chondrites > Ordinary > H-L-LL > LL	Group	LL				Yes	1	0	Undocumented 1	Meteorites.Weisberg2006.MetBull.xlsx
+R3	chondrites/r	Chondrites > R	Group	R	3	single			90	90	Official 90	Meteorites.Weisberg2006.MetBull.xlsx
+R4	chondrites/r	Chondrites > R	Group	R	4	single			73	73	Official 73	Meteorites.Weisberg2006.MetBull.xlsx
+R5	chondrites/r	Chondrites > R	Group	R	5	single			42	42	Official 42	Meteorites.Weisberg2006.MetBull.xlsx
+R3-6	chondrites/r	Chondrites > R	Group	R	3-6	range			38	38	Official 38	Meteorites.Weisberg2006.MetBull.xlsx
+R3-5	chondrites/r	Chondrites > R	Group	R	3-5	range			30	30	Official 30	Meteorites.Weisberg2006.MetBull.xlsx
+R6	chondrites/r	Chondrites > R	Group	R	6	single			15	15	Official 15	Meteorites.Weisberg2006.MetBull.xlsx
+R3-4	chondrites/r	Chondrites > R	Group	R	3-4	range			14	14	Official 14	Meteorites.Weisberg2006.MetBull.xlsx
+R3.8	chondrites/r	Chondrites > R	Group	R	3.8	subtype			9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+R4-5	chondrites/r	Chondrites > R	Group	R	4-5	range			8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+R3.6	chondrites/r	Chondrites > R	Group	R	3.6	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+R3.8-6	chondrites/r	Chondrites > R	Group	R	3.8-6	range			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+R3.9	chondrites/r	Chondrites > R	Group	R	3.9	subtype			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+R	chondrites/r	Chondrites > R	Group	R					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+R4-6	chondrites/r	Chondrites > R	Group	R	4-6	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+R5-6	chondrites/r	Chondrites > R	Group	R	5-6	range			3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+R3.5-4	chondrites/r	Chondrites > R	Group	R	3.5-4	range			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+R3.7	chondrites/r	Chondrites > R	Group	R	3.7	subtype			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+R3/4	chondrites/r	Chondrites > R	Group	R	3/4	intermediate			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+R3.4	chondrites/r	Chondrites > R	Group	R	3.4	subtype			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+R3.5-6	chondrites/r	Chondrites > R	Group	R	3.5-6	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+R3.8-5	chondrites/r	Chondrites > R	Group	R	3.8-5	range			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+R4-an	chondrites/r	Chondrites > R	Group	R	4	single	an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+R4/5	chondrites/r	Chondrites > R	Group	R	4/5	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+K3	chondrites/k	Chondrites > K	Group	K	3	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+K	chondrites/k	Chondrites > K	Group	K					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+K4	chondrites/k	Chondrites > K	Group	K	4	single			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Chondrite-ung	chondrites/chondrite-ung	Chondrites > Chondrite-ung	Group	Chondrite-ung					23	23	Official 23	Meteorites.Weisberg2006.MetBull.xlsx
+Achondrite-prim	primitive-achondrites	Primitive Achondrites	Division	Achondrite-prim					16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+Acapulcoite/lodranite	primitive-achondrites/aca-lod	Primitive Achondrites > ACA-LOD	Clan	Acapulcoite/lodranite					12	12	Official 12	Meteorites.Weisberg2006.MetBull.xlsx
+Acapulcoite	primitive-achondrites/aca-lod/acapulcoite	Primitive Achondrites > ACA-LOD > Acapulcoite	Group	Acapulcoite					97	97	Official 97	Meteorites.Weisberg2006.MetBull.xlsx
+Lodranite	primitive-achondrites/aca-lod/lodranite	Primitive Achondrites > ACA-LOD > Lodranite	Group	Lodranite					101	101	Official 101	Meteorites.Weisberg2006.MetBull.xlsx
+Lodranite-an	primitive-achondrites/aca-lod/lodranite	Primitive Achondrites > ACA-LOD > Lodranite	Group	Lodranite			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Brachinite	primitive-achondrites/brachinite	Primitive Achondrites > Brachinite	Group	Brachinite					68	68	Official 68	Meteorites.Weisberg2006.MetBull.xlsx
+Brachinite-an	primitive-achondrites/brachinite	Primitive Achondrites > Brachinite	Group	Brachinite			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Ureilite	primitive-achondrites/ureilite	Primitive Achondrites > Ureilite	Group	Ureilite					728	728	Official 728	Meteorites.Weisberg2006.MetBull.xlsx
+Ureilite-pmict	primitive-achondrites/ureilite	Primitive Achondrites > Ureilite	Group	Ureilite			pmict		35	35	Official 35	Meteorites.Weisberg2006.MetBull.xlsx
+Ureilite-an	primitive-achondrites/ureilite	Primitive Achondrites > Ureilite	Group	Ureilite			an		8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+Ureilite-mmict	primitive-achondrites/ureilite	Primitive Achondrites > Ureilite	Group	Ureilite			mmict		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Relict ureilite	primitive-achondrites/ureilite	Primitive Achondrites > Ureilite	Group	Ureilite			relict		1	0	Relict 1	Meteorites.Weisberg2006.MetBull.xlsx
+Winonaite	primitive-achondrites/win-iab-iiicd/winonaite	Primitive Achondrites > WIN-IAB-IIICD > Winonaite	Group	Winonaite					107	107	Official 107	Meteorites.Weisberg2006.MetBull.xlsx
+Winonaite-an	primitive-achondrites/win-iab-iiicd/winonaite	Primitive Achondrites > WIN-IAB-IIICD > Winonaite	Group	Winonaite			an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB complex	primitive-achondrites/win-iab-iiicd/iab	Primitive Achondrites > WIN-IAB-IIICD > IAB	Group	Iron, IAB complex					84	83	Official 83; Provisional 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-an	primitive-achondrites/win-iab-iiicd/iab	Primitive Achondrites > WIN-IAB-IIICD > IAB	Group	Iron, IAB			an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB?	primitive-achondrites/win-iab-iiicd/iab	Primitive Achondrites > WIN-IAB-IIICD > IAB	Group	Iron, IAB				Yes	4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-MG	primitive-achondrites/win-iab-iiicd/iab/iab-mg	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-MG	Subgroup	Iron, IAB-MG					139	139	Official 139	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sLL	primitive-achondrites/win-iab-iiicd/iab/iab-sll	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sLL	Subgroup	Iron, IAB-sLL					36	36	Official 36	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sLL-an	primitive-achondrites/win-iab-iiicd/iab/iab-sll	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sLL	Subgroup	Iron, IAB-sLL			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sLM	primitive-achondrites/win-iab-iiicd/iab/iab-slm	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sLM	Subgroup	Iron, IAB-sLM					13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sLM-an	primitive-achondrites/win-iab-iiicd/iab/iab-slm	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sLM	Subgroup	Iron, IAB-sLM			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sLH	primitive-achondrites/win-iab-iiicd/iab/iab-slh	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sLH	Subgroup	Iron, IAB-sLH					15	15	Official 15	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sLH-an	primitive-achondrites/win-iab-iiicd/iab/iab-slh	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sLH	Subgroup	Iron, IAB-sLH			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sHL	primitive-achondrites/win-iab-iiicd/iab/iab-shl	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sHL	Subgroup	Iron, IAB-sHL					20	20	Official 20	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sHL-an	primitive-achondrites/win-iab-iiicd/iab/iab-shl	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sHL	Subgroup	Iron, IAB-sHL			an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-sHH	primitive-achondrites/win-iab-iiicd/iab/iab-shh	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-sHH	Subgroup	Iron, IAB-sHH					6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IAB-ung	primitive-achondrites/win-iab-iiicd/iab/iab-ung	Primitive Achondrites > WIN-IAB-IIICD > IAB > IAB-ung	Subgroup	Iron, IAB-ung					71	71	Official 71	Meteorites.Weisberg2006.MetBull.xlsx
+Enst achon	primitive-achondrites/enstatite-achondrite	Primitive Achondrites > Enstatite achondrite	Group	Enst achon					13	13	Official 13	resolved_metsoc_nodes.md
+Enst achon-ung	primitive-achondrites/enstatite-achondrite/enstatite-achondrite-ung	Primitive Achondrites > Enstatite achondrite > Enstatite achondrite-ung	Subgroup	Enst achon			ung		9	9	Official 9	resolved_metsoc_nodes.md
+Achondrite-prim-ung	primitive-achondrites/achondrite-prim-ung	Primitive Achondrites > Achondrite-prim-ung	Group	Achondrite-prim-ung					13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+Angrite	differentiated-achondrites/angrite	Differentiated Achondrites > Angrite	Group	Angrite					67	67	Official 67	Meteorites.Weisberg2006.MetBull.xlsx
+Angrite-an	differentiated-achondrites/angrite	Differentiated Achondrites > Angrite	Group	Angrite			an		1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Aubrite	differentiated-achondrites/aubrite	Differentiated Achondrites > Aubrite	Group	Aubrite					90	90	Official 90	Meteorites.Weisberg2006.MetBull.xlsx
+Aubrite-an	differentiated-achondrites/aubrite	Differentiated Achondrites > Aubrite	Group	Aubrite			an		6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+Diogenite	differentiated-achondrites/hed/diogenite	Differentiated Achondrites > HED > Diogenite	Group	Diogenite					594	594	Official 594	Meteorites.Weisberg2006.MetBull.xlsx
+Diogenite-pm	differentiated-achondrites/hed/diogenite	Differentiated Achondrites > HED > Diogenite	Group	Diogenite			pm		76	76	Official 76	Meteorites.Weisberg2006.MetBull.xlsx
+Diogenite-an	differentiated-achondrites/hed/diogenite	Differentiated Achondrites > HED > Diogenite	Group	Diogenite			an		13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+Diogenite-melt breccia	differentiated-achondrites/hed/diogenite	Differentiated Achondrites > HED > Diogenite	Group	Diogenite			melt breccia		13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+Diogenite-melt rock	differentiated-achondrites/hed/diogenite	Differentiated Achondrites > HED > Diogenite	Group	Diogenite			melt rock		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Diogenite-olivine	differentiated-achondrites/hed/diogenite/olivine-diogenite	Differentiated Achondrites > HED > Diogenite > Olivine diogenite	Subgroup	Diogenite-olivine					35	35	Official 35	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite					677	676	Official 676; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-pmict	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			pmict		448	448	Official 448	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-mmict	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			mmict		306	306	Official 306	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-br	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			br		273	273	Official 273	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-melt breccia	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			melt breccia		165	165	Official 165	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-unbr	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			unbr		154	154	Official 154	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-an	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			an		18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-melt breccia-an	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			melt breccia; an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-mmict-an	differentiated-achondrites/hed/eucrite	Differentiated Achondrites > HED > Eucrite	Group	Eucrite			mmict; an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-cm	differentiated-achondrites/hed/eucrite/cumulate-eucrite	Differentiated Achondrites > HED > Eucrite > Cumulate eucrite	Subgroup	Eucrite-cm					61	61	Official 61	Meteorites.Weisberg2006.MetBull.xlsx
+Eucrite-Mg rich	differentiated-achondrites/hed/eucrite/mg-rich-eucrite	Differentiated Achondrites > HED > Eucrite > Mg-rich eucrite	Subgroup	Eucrite-Mg rich					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Howardite	differentiated-achondrites/hed/howardite	Differentiated Achondrites > HED > Howardite	Group	Howardite					495	495	Official 495	Meteorites.Weisberg2006.MetBull.xlsx
+Howardite-melt breccia	differentiated-achondrites/hed/howardite	Differentiated Achondrites > HED > Howardite	Group	Howardite			melt breccia		13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+Howardite-an	differentiated-achondrites/hed/howardite	Differentiated Achondrites > HED > Howardite	Group	Howardite			an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Iron	differentiated-achondrites/iron	Differentiated Achondrites > Iron	Clan	Iron					107	102	Official 102; Artifact 2; Undocumented 2; Provisional 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron?	differentiated-achondrites/iron	Differentiated Achondrites > Iron	Clan	Iron				Yes	2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Relict iron	differentiated-achondrites/iron	Differentiated Achondrites > Iron	Clan	Iron			relict		21	0	Relict 21	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IC	differentiated-achondrites/iron/ic	Differentiated Achondrites > Iron > IC	Group	Iron, IC					13	12	Official 12; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IC-an	differentiated-achondrites/iron/ic	Differentiated Achondrites > Iron > IC	Group	Iron, IC			an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIAB	differentiated-achondrites/iron/iiab	Differentiated Achondrites > Iron > IIAB	Group	Iron, IIAB					155	155	Official 155	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIAB-an	differentiated-achondrites/iron/iiab	Differentiated Achondrites > Iron > IIAB	Group	Iron, IIAB			an		2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIC	differentiated-achondrites/iron/iic	Differentiated Achondrites > Iron > IIC	Group	Iron, IIC					8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IID	differentiated-achondrites/iron/iid	Differentiated Achondrites > Iron > IID	Group	Iron, IID					28	28	Official 28	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IID-an	differentiated-achondrites/iron/iid	Differentiated Achondrites > Iron > IID	Group	Iron, IID			an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIE	differentiated-achondrites/iron/iie	Differentiated Achondrites > Iron > IIE	Group	Iron, IIE					18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIE-an	differentiated-achondrites/iron/iie	Differentiated Achondrites > Iron > IIE	Group	Iron, IIE			an		8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIE?	differentiated-achondrites/iron/iie	Differentiated Achondrites > Iron > IIE	Group	Iron, IIE				Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIF	differentiated-achondrites/iron/iif	Differentiated Achondrites > Iron > IIF	Group	Iron, IIF					8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIG	differentiated-achondrites/iron/iig	Differentiated Achondrites > Iron > IIG	Group	Iron, IIG					6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIIAB	differentiated-achondrites/iron/iiiab	Differentiated Achondrites > Iron > IIIAB	Group	Iron, IIIAB					366	366	Official 366	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIIAB-an	differentiated-achondrites/iron/iiiab	Differentiated Achondrites > Iron > IIIAB	Group	Iron, IIIAB			an		4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIIAB?	differentiated-achondrites/iron/iiiab	Differentiated Achondrites > Iron > IIIAB	Group	Iron, IIIAB				Yes	4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIIE	differentiated-achondrites/iron/iiie	Differentiated Achondrites > Iron > IIIE	Group	Iron, IIIE					19	18	Official 18; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIIE-an	differentiated-achondrites/iron/iiie	Differentiated Achondrites > Iron > IIIE	Group	Iron, IIIE			an		3	2	Official 2; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IIIF	differentiated-achondrites/iron/iiif	Differentiated Achondrites > Iron > IIIF	Group	Iron, IIIF					9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IVA	differentiated-achondrites/iron/iva	Differentiated Achondrites > Iron > IVA	Group	Iron, IVA					88	87	Official 87; Undocumented 1	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IVA-an	differentiated-achondrites/iron/iva	Differentiated Achondrites > Iron > IVA	Group	Iron, IVA			an		7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, IVB	differentiated-achondrites/iron/ivb	Differentiated Achondrites > Iron > IVB	Group	Iron, IVB					18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+Iron, ungrouped	differentiated-achondrites/iron/ungrouped-iron	Differentiated Achondrites > Iron > Ungrouped iron	Group	Iron, ungrouped					163	162	Official 162; Undocumented 1	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar	differentiated-achondrites/lunar	Differentiated Achondrites > Lunar	Group	Lunar					119	119	Official 119	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (anorth)	differentiated-achondrites/lunar/anorthosite	Differentiated Achondrites > Lunar > Anorthosite	Subgroup	Lunar (anorth)					85	85	Official 85	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (basalt)	differentiated-achondrites/lunar/basalt	Differentiated Achondrites > Lunar > Basalt	Subgroup	Lunar (basalt)					33	33	Official 33	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (bas. breccia)	differentiated-achondrites/lunar/basaltic-breccia	Differentiated Achondrites > Lunar > Basaltic breccia	Subgroup	Lunar (bas. breccia)					23	23	Official 23	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (bas/anor)	differentiated-achondrites/lunar/basalt-anorthosite-breccia	Differentiated Achondrites > Lunar > Basalt/anorthosite breccia	Subgroup	Lunar (bas/anor)					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (bas/gab brec)	differentiated-achondrites/lunar/basalt-gabbro-breccia	Differentiated Achondrites > Lunar > Basalt/gabbro breccia	Subgroup	Lunar (bas/gab brec)					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (feldsp. breccia)	differentiated-achondrites/lunar/feldspathic-breccia	Differentiated Achondrites > Lunar > Feldspathic breccia	Subgroup	Lunar (feldsp. breccia)					370	370	Official 370	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (feldsp. melt breccia)	differentiated-achondrites/lunar/feldspathic-melt-breccia	Differentiated Achondrites > Lunar > Feldspathic melt breccia	Subgroup	Lunar (feldsp. melt breccia)					7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (feldsp. melt rock)	differentiated-achondrites/lunar/feldspathic-melt-rock	Differentiated Achondrites > Lunar > Feldspathic melt rock	Subgroup	Lunar (feldsp. melt rock)					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (frag. breccia)	differentiated-achondrites/lunar/fragmental-breccia	Differentiated Achondrites > Lunar > Fragmental breccia	Subgroup	Lunar (frag. breccia)					53	53	Official 53	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (gabbro)	differentiated-achondrites/lunar/gabbro	Differentiated Achondrites > Lunar > Gabbro	Subgroup	Lunar (gabbro)					16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (melt breccia)	differentiated-achondrites/lunar/melt-breccia	Differentiated Achondrites > Lunar > Melt breccia	Subgroup	Lunar (melt breccia)					60	60	Official 60	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (norite)	differentiated-achondrites/lunar/norite	Differentiated Achondrites > Lunar > Norite	Subgroup	Lunar (norite)					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (olivine gabbro)	differentiated-achondrites/lunar/olivine-gabbro	Differentiated Achondrites > Lunar > Olivine gabbro	Subgroup	Lunar (olivine gabbro)					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (olivine gabbronorite)	differentiated-achondrites/lunar/olivine-gabbronorite	Differentiated Achondrites > Lunar > Olivine gabbronorite	Subgroup	Lunar (olivine gabbronorite)					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (troct)	differentiated-achondrites/lunar/troctolite	Differentiated Achondrites > Lunar > Troctolite	Subgroup	Lunar (troct)					4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (troct. anorth.)	differentiated-achondrites/lunar/troctolitic-anorthosite	Differentiated Achondrites > Lunar > Troctolitic anorthosite	Subgroup	Lunar (troct. anorth.)					17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (troct. anorth. melt breccia)	differentiated-achondrites/lunar/troctolitic-anorthosite-melt-breccia	Differentiated Achondrites > Lunar > Troctolitic anorthosite melt breccia	Subgroup	Lunar (troct. anorth. melt breccia)					5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (troct. melt breccia)	differentiated-achondrites/lunar/troctolitic-melt-breccia	Differentiated Achondrites > Lunar > Troctolitic melt breccia	Subgroup	Lunar (troct. melt breccia)					13	13	Official 13	Meteorites.Weisberg2006.MetBull.xlsx
+Lunar (troct. melt rock)	differentiated-achondrites/lunar/troctolitic-melt-rock	Differentiated Achondrites > Lunar > Troctolitic melt rock	Subgroup	Lunar (troct. melt rock)					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Martian	differentiated-achondrites/martian	Differentiated Achondrites > Martian	Clan	Martian					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (chassignite)	differentiated-achondrites/martian/chassignite	Differentiated Achondrites > Martian > Chassignite	Group	Martian (chassignite)					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (nakhlite)	differentiated-achondrites/martian/nakhlite	Differentiated Achondrites > Martian > Nakhlite	Group	Martian (nakhlite)					34	34	Official 34	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (OPX)	differentiated-achondrites/martian/orthopyroxenite	Differentiated Achondrites > Martian > Orthopyroxenite	Group	Martian (OPX)					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (shergottite)	differentiated-achondrites/martian/shergottite	Differentiated Achondrites > Martian > Shergottite	Group	Martian (shergottite)					363	361	Official 361; Undocumented 1; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (polymict breccia)	differentiated-achondrites/martian/polymict-breccia	Differentiated Achondrites > Martian > Polymict breccia	Group	Martian (polymict breccia)					18	18	Official 18	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (augite basalt)	differentiated-achondrites/martian/augite-basalt	Differentiated Achondrites > Martian > Augite basalt	Group	Martian (augite basalt)					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Martian (vesicular basalt)	differentiated-achondrites/martian/vesicular-basalt	Differentiated Achondrites > Martian > Vesicular basalt	Group	Martian (vesicular basalt)					1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite	differentiated-achondrites/mesosiderite	Differentiated Achondrites > Mesosiderite	Group	Mesosiderite					300	300	Official 300	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-an	differentiated-achondrites/mesosiderite	Differentiated Achondrites > Mesosiderite	Group	Mesosiderite			an		7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite?	differentiated-achondrites/mesosiderite	Differentiated Achondrites > Mesosiderite	Group	Mesosiderite				Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A3	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A	3	single			22	22	Official 22	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A1	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A	1	single			7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A2	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A	2	single			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A4	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A	4	single			6	6	Official 6	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A					3	3	Official 3	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A2/3	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A	2/3	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-A3/4	differentiated-achondrites/mesosiderite/mesosiderite-a	Differentiated Achondrites > Mesosiderite > Mesosiderite-A	Subgroup	Mesosiderite-A	3/4	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-B2	differentiated-achondrites/mesosiderite/mesosiderite-b	Differentiated Achondrites > Mesosiderite > Mesosiderite-B	Subgroup	Mesosiderite-B	2	single			11	11	Official 11	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-B	differentiated-achondrites/mesosiderite/mesosiderite-b	Differentiated Achondrites > Mesosiderite > Mesosiderite-B	Subgroup	Mesosiderite-B					7	7	Official 7	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-B1	differentiated-achondrites/mesosiderite/mesosiderite-b	Differentiated Achondrites > Mesosiderite > Mesosiderite-B	Subgroup	Mesosiderite-B	1	single			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-B4	differentiated-achondrites/mesosiderite/mesosiderite-b	Differentiated Achondrites > Mesosiderite > Mesosiderite-B	Subgroup	Mesosiderite-B	4	single			4	4	Official 4	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-B2/3	differentiated-achondrites/mesosiderite/mesosiderite-b	Differentiated Achondrites > Mesosiderite > Mesosiderite-B	Subgroup	Mesosiderite-B	2/3	intermediate			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-B3	differentiated-achondrites/mesosiderite/mesosiderite-b	Differentiated Achondrites > Mesosiderite > Mesosiderite-B	Subgroup	Mesosiderite-B	3	single			1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-C	differentiated-achondrites/mesosiderite/mesosiderite-c	Differentiated Achondrites > Mesosiderite > Mesosiderite-C	Subgroup	Mesosiderite-C					9	9	Official 9	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-C2	differentiated-achondrites/mesosiderite/mesosiderite-c	Differentiated Achondrites > Mesosiderite > Mesosiderite-C	Subgroup	Mesosiderite-C	2	single			5	5	Official 5	Meteorites.Weisberg2006.MetBull.xlsx
+Mesosiderite-C3	differentiated-achondrites/mesosiderite/mesosiderite-c	Differentiated Achondrites > Mesosiderite > Mesosiderite-C	Subgroup	Mesosiderite-C	3	single			2	2	Official 2	Meteorites.Weisberg2006.MetBull.xlsx
+Pallasite	differentiated-achondrites/pallasite	Differentiated Achondrites > Pallasite	Clan	Pallasite					99	99	Official 99	Meteorites.Weisberg2006.MetBull.xlsx
+Pallasite?	differentiated-achondrites/pallasite	Differentiated Achondrites > Pallasite	Clan	Pallasite				Yes	1	1	Official 1	Meteorites.Weisberg2006.MetBull.xlsx
+Pallasite, PMG	differentiated-achondrites/pallasite/main-group-pallasite	Differentiated Achondrites > Pallasite > Main Group Pallasite	Group	Pallasite, PMG					78	77	Official 77; Discredited 1	Meteorites.Weisberg2006.MetBull.xlsx
+Pallasite, PMG-an	differentiated-achondrites/pallasite/main-group-pallasite	Differentiated Achondrites > Pallasite > Main Group Pallasite	Group	Pallasite, PMG			an		16	16	Official 16	Meteorites.Weisberg2006.MetBull.xlsx
+Pallasite, PES	differentiated-achondrites/pallasite/eagle-station-pallasite	Differentiated Achondrites > Pallasite > Eagle Station Pallasite	Group	Pallasite, PES					8	8	Official 8	Meteorites.Weisberg2006.MetBull.xlsx
+Pallasite, ungrouped	differentiated-achondrites/pallasite/ungrouped-pallasite	Differentiated Achondrites > Pallasite > Ungrouped pallasite	Group	Pallasite, ungrouped					17	17	Official 17	Meteorites.Weisberg2006.MetBull.xlsx
+Achondrite-ung	differentiated-achondrites/achondrite-ung	Differentiated Achondrites > Achondrite-ung	Group	Achondrite-ung					177	177	Official 177	resolved_metsoc_nodes.md

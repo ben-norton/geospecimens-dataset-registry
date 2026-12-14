@@ -1,0 +1,119 @@
+node_id,label,rank,metbull_label,wikidata_qid,wikidata_uri,wikidata_label,wikidata_match,wikidata_review,nearest_exact_ancestor_qid,related_qids,wikidata_note
+chondrites,Chondrites,Division,Chondrite,Q48361,https://www.wikidata.org/wiki/Q48361,chondrite,skos:exactMatch,false,Q48361,,
+chondrites/carbonaceous,Carbonaceous,Class,C,Q1062169,https://www.wikidata.org/wiki/Q1062169,carbonaceous chondrite,skos:exactMatch,false,Q1062169,,
+chondrites/carbonaceous/ci,CI,Clan,,Q1023686,https://www.wikidata.org/wiki/Q1023686,CI chondrite,skos:closeMatch,false,Q1062169,,Wikidata has the CI group only; the CI clan holds just that group.
+chondrites/carbonaceous/ci/ci,CI,Group,CI,Q1023686,https://www.wikidata.org/wiki/Q1023686,CI chondrite,skos:exactMatch,false,Q1023686,Q19934076 (type_specimen),
+chondrites/carbonaceous/cm-co,CM-CO,Clan,,,,,,false,Q1062169,,No Wikidata item for this concept (checked 2026-10-18). No clan-level item.
+chondrites/carbonaceous/cm-co/cm,CM,Group,CM,Q85749906,https://www.wikidata.org/wiki/Q85749906,CM chondrite,skos:exactMatch,false,Q85749906,Q4292728 (type_specimen),
+chondrites/carbonaceous/cm-co/co,CO,Group,CO,Q7103521,https://www.wikidata.org/wiki/Q7103521,Ornans,skos:relatedMatch,true,Q1062169,Q4045987 (type_specimen),"Q7103521 is a conflated item: its English label and enwiki article are the Ornans meteorite, its German label and dewiki article are the CO-Chondrit group. No clean CO group item exists."
+chondrites/carbonaceous/cr,CR,Clan,,,,,,false,Q1062169,,"No Wikidata item for this concept (checked 2026-10-18). Q104530641 is the CR group, not the clan."
+chondrites/carbonaceous/cr/cb,CB,Group,CB,Q104532912,https://www.wikidata.org/wiki/Q104532912,CB chondrite,skos:exactMatch,false,Q104532912,Q816732 (possible_duplicate); Q107074869 (type_specimen),
+chondrites/carbonaceous/cr/cb/cba,CBa,Subgroup,CBa,,,,,false,Q104532912,Q107074869 (type_specimen); Q104744385 (type_specimen),No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cr/cb/cbb,CBb,Subgroup,CBb,,,,,false,Q104532912,Q104524247 (type_specimen),No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cr/ch,CH,Group,CH,,,,,false,Q1062169,Q24113698 (type_specimen),No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cr/cr,CR,Group,CR,Q104530641,https://www.wikidata.org/wiki/Q104530641,CR chondrite,skos:exactMatch,false,Q104530641,Q104530451 (type_specimen),
+chondrites/carbonaceous/cv-ck,CV-CK,Clan,,,,,,false,Q1062169,,No Wikidata item for this concept (checked 2026-10-18). No clan-level item.
+chondrites/carbonaceous/cv-ck/cv,CV,Group,CV,Q133570109,https://www.wikidata.org/wiki/Q133570109,CV chondrite,skos:exactMatch,false,Q133570109,Q24120927 (type_specimen),
+chondrites/carbonaceous/cv-ck/cv/cvox,CVox,Subgroup,CVox,,,,,false,Q133570109,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cv-ck/cv/cvoxa,CVoxA,Subgroup,CVoxA,,,,,false,Q133570109,Q1930079 (type_specimen),No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cv-ck/cv/cvoxb,CVoxB,Subgroup,CVoxB,,,,,false,Q133570109,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cv-ck/cv/cvred,CVred,Subgroup,CVred,,,,,false,Q133570109,Q24120927 (type_specimen),No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/cv-ck/ck,CK,Group,CK,Q104530711,https://www.wikidata.org/wiki/Q104530711,CK chondrite,skos:exactMatch,false,Q104530711,,
+chondrites/carbonaceous/cl,CL,Group,CL,,,,,false,Q1062169,Q107400048 (type_specimen),No Wikidata item for this concept (checked 2026-10-18).
+chondrites/carbonaceous/c-ung,C-ung,Group,C-ung,,,,,false,Q1062169,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/enstatite,Enstatite,Class,,Q1344401,https://www.wikidata.org/wiki/Q1344401,enstatite chondrite,skos:exactMatch,false,Q1344401,,
+chondrites/enstatite/eh-el,EH-EL,Clan,E,Q1344401,https://www.wikidata.org/wiki/Q1344401,enstatite chondrite,skos:closeMatch,false,Q1344401,,The EH-EL clan has the same membership as the enstatite chondrite class; Wikidata has one item for both.
+chondrites/enstatite/eh-el/eh,EH,Group,EH,,,,,false,Q1344401,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/enstatite/eh-el/el,EL,Group,EL,,,,,false,Q1344401,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/ordinary,Ordinary,Class,,Q1195475,https://www.wikidata.org/wiki/Q1195475,ordinary chondrite,skos:exactMatch,false,Q1195475,,
+chondrites/ordinary/h-l-ll,H-L-LL,Clan,OC,Q1195475,https://www.wikidata.org/wiki/Q1195475,ordinary chondrite,skos:closeMatch,false,Q1195475,,The H-L-LL clan has the same membership as the ordinary chondrite class; Wikidata has one item for both.
+chondrites/ordinary/h-l-ll/h,H,Group,H,Q2964436,https://www.wikidata.org/wiki/Q2964436,H chondrite,skos:exactMatch,false,Q2964436,,
+chondrites/ordinary/h-l-ll/h-l,H/L,Group,H/L,,,,,false,Q1195475,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/ordinary/h-l-ll/l,L,Group,L,Q2964429,https://www.wikidata.org/wiki/Q2964429,L chondrite,skos:exactMatch,false,Q2964429,,
+chondrites/ordinary/h-l-ll/l-ll,L/LL,Group,L/LL,,,,,false,Q1195475,,No Wikidata item for this concept (checked 2026-10-18).
+chondrites/ordinary/h-l-ll/ll,LL,Group,LL,Q2964430,https://www.wikidata.org/wiki/Q2964430,LL chondrite,skos:exactMatch,false,Q2964430,,
+chondrites/r,R,Group,R,Q2175717,https://www.wikidata.org/wiki/Q2175717,R chondrite,skos:exactMatch,false,Q2175717,Q104530393 (type_specimen),
+chondrites/k,K,Group,K,Q1721861,https://www.wikidata.org/wiki/Q1721861,K chondrite,skos:exactMatch,false,Q1721861,Q104742643 (type_specimen),
+chondrites/chondrite-ung,Chondrite-ung,Group,Chondrite-ung,,,,,false,Q48361,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites,Primitive Achondrites,Division,Achondrite-prim,Q13426235,https://www.wikidata.org/wiki/Q13426235,primitive achondrite,skos:exactMatch,false,Q13426235,,
+primitive-achondrites/aca-lod,ACA-LOD,Clan,Acapulcoite/lodranite,,,,,false,Q13426235,,No Wikidata item for this concept (checked 2026-10-18). Only the acapulcoite and lodranite groups have items.
+primitive-achondrites/aca-lod/acapulcoite,Acapulcoite,Group,Acapulcoite,Q4672098,https://www.wikidata.org/wiki/Q4672098,acapulcoite,skos:exactMatch,false,Q4672098,,
+primitive-achondrites/aca-lod/lodranite,Lodranite,Group,Lodranite,Q351051,https://www.wikidata.org/wiki/Q351051,lodranite,skos:exactMatch,false,Q351051,,
+primitive-achondrites/brachinite,Brachinite,Group,Brachinite,Q4953289,https://www.wikidata.org/wiki/Q4953289,brachinite,skos:exactMatch,false,Q4953289,Q4953288 (type_specimen),
+primitive-achondrites/ureilite,Ureilite,Group,Ureilite,Q840224,https://www.wikidata.org/wiki/Q840224,ureilite,skos:exactMatch,false,Q840224,,
+primitive-achondrites/win-iab-iiicd,WIN-IAB-IIICD,Clan,,,,,,false,Q13426235,,No Wikidata item for this concept (checked 2026-10-18). No clan-level item.
+primitive-achondrites/win-iab-iiicd/winonaite,Winonaite,Group,Winonaite,Q429213,https://www.wikidata.org/wiki/Q429213,winonaite,skos:exactMatch,false,Q429213,Q8025899 (type_specimen),
+primitive-achondrites/win-iab-iiicd/iab,IAB,Group,"Iron, IAB complex",Q5968272,https://www.wikidata.org/wiki/Q5968272,IAB meteorite,skos:exactMatch,false,Q5968272,,"Wikidata 'IAB meteorite' is a subclass of both iron meteorite and primitive achondrite, as here."
+primitive-achondrites/win-iab-iiicd/iab/iab-mg,IAB-MG,Subgroup,"Iron, IAB-MG",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iab/iab-sll,IAB-sLL,Subgroup,"Iron, IAB-sLL",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iab/iab-slm,IAB-sLM,Subgroup,"Iron, IAB-sLM",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iab/iab-slh,IAB-sLH,Subgroup,"Iron, IAB-sLH",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iab/iab-shl,IAB-sHL,Subgroup,"Iron, IAB-sHL",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iab/iab-shh,IAB-sHH,Subgroup,"Iron, IAB-sHH",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iab/iab-ung,IAB-ung,Subgroup,"Iron, IAB-ung",,,,,false,Q5968272,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/win-iab-iiicd/iiicd,IIICD,Group,,Q14565709,https://www.wikidata.org/wiki/Q14565709,IIICD meteorite,skos:exactMatch,false,Q14565709,,"Q14565709 has no subclass-of statement in Wikidata, so it does not surface in a meteorite-class sweep."
+primitive-achondrites/enstatite-achondrite,Enstatite achondrite,Group,Enst achon,,,,,false,Q13426235,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/enstatite-achondrite/enstatite-achondrite-ung,Enstatite achondrite-ung,Subgroup,,,,,,false,Q13426235,,No Wikidata item for this concept (checked 2026-10-18).
+primitive-achondrites/achondrite-prim-ung,Achondrite-prim-ung,Group,Achondrite-prim-ung,,,,,false,Q13426235,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites,Differentiated Achondrites,Division,,,,,,false,,Q340587 (overlap); Q39385124 (overlap),"No equivalent. Wikidata 'achondrite' (Q340587) also contains the primitive achondrites, and 'asteroidal achondrite' (Q39385124) leaves out lunar and martian meteorites; neither includes the irons and stony-irons that this division holds."
+differentiated-achondrites/angrite,Angrite,Group,Angrite,Q747347,https://www.wikidata.org/wiki/Q747347,angrite,skos:exactMatch,false,Q747347,Q4763888 (type_specimen),
+differentiated-achondrites/aubrite,Aubrite,Group,Aubrite,Q781004,https://www.wikidata.org/wiki/Q781004,aubrite,skos:exactMatch,false,Q781004,,
+differentiated-achondrites/hed,HED,Clan,,Q536491,https://www.wikidata.org/wiki/Q536491,HED meteorite,skos:exactMatch,false,Q536491,,
+differentiated-achondrites/hed/diogenite,Diogenite,Group,Diogenite,Q1826065,https://www.wikidata.org/wiki/Q1826065,diogenite,skos:exactMatch,false,Q1826065,,
+differentiated-achondrites/hed/diogenite/olivine-diogenite,Olivine diogenite,Subgroup,Diogenite-olivine,,,,,false,Q1826065,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/hed/eucrite,Eucrite,Group,Eucrite,Q3089004,https://www.wikidata.org/wiki/Q3089004,eucrite,skos:exactMatch,false,Q3089004,,
+differentiated-achondrites/hed/eucrite/cumulate-eucrite,Cumulate eucrite,Subgroup,Eucrite-cm,,,,,false,Q3089004,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/hed/eucrite/mg-rich-eucrite,Mg-rich eucrite,Subgroup,Eucrite-Mg rich,,,,,false,Q3089004,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/hed/howardite,Howardite,Group,Howardite,Q3133332,https://www.wikidata.org/wiki/Q3133332,Howardite,skos:exactMatch,false,Q3133332,,
+differentiated-achondrites/iron,Iron,Clan,Iron,Q827989,https://www.wikidata.org/wiki/Q827989,iron meteorite,skos:exactMatch,false,Q827989,,
+differentiated-achondrites/iron/ic,IC,Group,"Iron, IC",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/iiab,IIAB,Group,"Iron, IIAB",Q5971169,https://www.wikidata.org/wiki/Q5971169,IIAB meteorite,skos:exactMatch,false,Q5971169,,
+differentiated-achondrites/iron/iic,IIC,Group,"Iron, IIC",Q15075070,https://www.wikidata.org/wiki/Q15075070,IIC meteorite,skos:exactMatch,false,Q15075070,,
+differentiated-achondrites/iron/iid,IID,Group,"Iron, IID",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/iie,IIE,Group,"Iron, IIE",Q5971190,https://www.wikidata.org/wiki/Q5971190,IIE meteorite,skos:exactMatch,false,Q5971190,,
+differentiated-achondrites/iron/iif,IIF,Group,"Iron, IIF",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/iig,IIG,Group,"Iron, IIG",Q17029152,https://www.wikidata.org/wiki/Q17029152,IIG meteorite,skos:exactMatch,false,Q17029152,,
+differentiated-achondrites/iron/iiiab,IIIAB,Group,"Iron, IIIAB",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/iiie,IIIE,Group,"Iron, IIIE",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/iiif,IIIF,Group,"Iron, IIIF",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/iva,IVA,Group,"Iron, IVA",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/iron/ivb,IVB,Group,"Iron, IVB",Q5975464,https://www.wikidata.org/wiki/Q5975464,IVB meteorite,skos:exactMatch,false,Q5975464,,
+differentiated-achondrites/iron/ungrouped-iron,Ungrouped iron,Group,"Iron, ungrouped",,,,,false,Q827989,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/lunar,Lunar,Group,Lunar,Q952474,https://www.wikidata.org/wiki/Q952474,Lunar meteorite,skos:exactMatch,false,Q952474,,
+differentiated-achondrites/lunar/anorthosite,Anorthosite,Subgroup,Lunar (anorth),,,,,false,Q952474,Q567788 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/basalt,Basalt,Subgroup,Lunar (basalt),,,,,false,Q952474,Q43338 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/basaltic-breccia,Basaltic breccia,Subgroup,Lunar (bas. breccia),,,,,false,Q952474,Q191250 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/basalt-anorthosite-breccia,Basalt/anorthosite breccia,Subgroup,Lunar (bas/anor),,,,,false,Q952474,Q191250 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/basalt-gabbro-breccia,Basalt/gabbro breccia,Subgroup,Lunar (bas/gab brec),,,,,false,Q952474,Q191250 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/feldspathic-breccia,Feldspathic breccia,Subgroup,Lunar (feldsp. breccia),,,,,false,Q952474,Q191250 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/feldspathic-melt-breccia,Feldspathic melt breccia,Subgroup,Lunar (feldsp. melt breccia),,,,,false,Q952474,Q976105 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/feldspathic-melt-rock,Feldspathic melt rock,Subgroup,Lunar (feldsp. melt rock),,,,,false,Q952474,Q976105 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/fragmental-breccia,Fragmental breccia,Subgroup,Lunar (frag. breccia),,,,,false,Q952474,Q191250 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/gabbro,Gabbro,Subgroup,Lunar (gabbro),,,,,false,Q952474,Q46947 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/melt-breccia,Melt breccia,Subgroup,Lunar (melt breccia),,,,,false,Q952474,Q976105 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/norite,Norite,Subgroup,Lunar (norite),,,,,false,Q952474,Q1468713 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/olivine-gabbro,Olivine gabbro,Subgroup,Lunar (olivine gabbro),,,,,false,Q952474,Q46947 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/olivine-gabbronorite,Olivine gabbronorite,Subgroup,Lunar (olivine gabbronorite),,,,,false,Q952474,Q51879548 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/troctolite,Troctolite,Subgroup,Lunar (troct),,,,,false,Q952474,Q2095256 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/troctolitic-anorthosite,Troctolitic anorthosite,Subgroup,Lunar (troct. anorth.),,,,,false,Q952474,Q567788 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/troctolitic-anorthosite-melt-breccia,Troctolitic anorthosite melt breccia,Subgroup,Lunar (troct. anorth. melt breccia),,,,,false,Q952474,Q976105 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/troctolitic-melt-breccia,Troctolitic melt breccia,Subgroup,Lunar (troct. melt breccia),,,,,false,Q952474,Q976105 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/lunar/troctolitic-melt-rock,Troctolitic melt rock,Subgroup,Lunar (troct. melt rock),,,,,false,Q952474,Q976105 (lithology),"No Wikidata item for this concept (checked 2026-10-18). Linked to the generic rock type only (relation 'lithology'), which is not an equivalence."
+differentiated-achondrites/martian,Martian,Clan,Martian,Q913970,https://www.wikidata.org/wiki/Q913970,Martian meteorite,skos:exactMatch,false,Q913970,,
+differentiated-achondrites/martian/chassignite,Chassignite,Group,Martian (chassignite),Q39532350,https://www.wikidata.org/wiki/Q39532350,chassignite,skos:exactMatch,false,Q39532350,Q174066 (type_specimen),
+differentiated-achondrites/martian/nakhlite,Nakhlite,Group,Martian (nakhlite),Q6960589,https://www.wikidata.org/wiki/Q6960589,nakhlite,skos:exactMatch,false,Q6960589,Q1082769 (type_specimen),
+differentiated-achondrites/martian/orthopyroxenite,Orthopyroxenite,Group,Martian (OPX),,,,,false,Q913970,Q47580 (sole_member); Q7104903 (lithology),No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/martian/shergottite,Shergottite,Group,Martian (shergottite),Q9336003,https://www.wikidata.org/wiki/Q9336003,shergottite,skos:exactMatch,false,Q9336003,Q2975736 (type_specimen),
+differentiated-achondrites/martian/polymict-breccia,Polymict breccia,Group,Martian (polymict breccia),,,,,false,Q913970,Q2596468 (sole_member),No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/martian/augite-basalt,Augite basalt,Group,Martian (augite basalt),,,,,false,Q913970,Q104530266 (sole_member),No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/martian/vesicular-basalt,Vesicular basalt,Group,Martian (vesicular basalt),,,,,false,Q913970,,No Wikidata item for this concept (checked 2026-10-18). NWA 16272 has no item either.
+differentiated-achondrites/mesosiderite,Mesosiderite,Group,Mesosiderite,Q947207,https://www.wikidata.org/wiki/Q947207,mesosiderite,skos:exactMatch,false,Q947207,,
+differentiated-achondrites/mesosiderite/mesosiderite-a,Mesosiderite-A,Subgroup,Mesosiderite-A,,,,,false,Q947207,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/mesosiderite/mesosiderite-b,Mesosiderite-B,Subgroup,Mesosiderite-B,,,,,false,Q947207,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/mesosiderite/mesosiderite-c,Mesosiderite-C,Subgroup,Mesosiderite-C,,,,,false,Q947207,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/pallasite,Pallasite,Clan,Pallasite,Q1067440,https://www.wikidata.org/wiki/Q1067440,pallasite,skos:exactMatch,false,Q1067440,,
+differentiated-achondrites/pallasite/main-group-pallasite,Main Group Pallasite,Group,"Pallasite, PMG",Q7127751,https://www.wikidata.org/wiki/Q7127751,Pallasite main group,skos:exactMatch,false,Q7127751,,
+differentiated-achondrites/pallasite/eagle-station-pallasite,Eagle Station Pallasite,Group,"Pallasite, PES",Q5325263,https://www.wikidata.org/wiki/Q5325263,Eagle Station grouplet,skos:exactMatch,false,Q5325263,Q5325264 (type_specimen),
+differentiated-achondrites/pallasite/pyroxene-pallasite,Pyroxene Pallasite,Group,,Q7263730,https://www.wikidata.org/wiki/Q7263730,Pyroxene pallasite grouplet,skos:exactMatch,false,Q7263730,,
+differentiated-achondrites/pallasite/ungrouped-pallasite,Ungrouped pallasite,Group,"Pallasite, ungrouped",,,,,false,Q1067440,,No Wikidata item for this concept (checked 2026-10-18).
+differentiated-achondrites/achondrite-ung,Achondrite-ung,Group,,,,,,false,,,No Wikidata item for this concept (checked 2026-10-18).

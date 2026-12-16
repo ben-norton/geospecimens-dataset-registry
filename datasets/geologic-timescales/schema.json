@@ -4,12 +4,413 @@
     {
       "name": "id",
       "type": "integer",
-      "title": "Identifier",
-      "description": "Stable identifier for the row.",
+      "title": "Row number",
+      "description": "Sequential number of the row (1-3977), in the order of the GeoSpecimens registry export. One row per interval per timescale; the row key of this file.",
       "example": "1",
+      "xsdType": "xsd:integer",
       "constraints": {
         "required": true,
-        "unique": true
+        "unique": true,
+        "minimum": 1
+      }
+    },
+    {
+      "name": "uuid",
+      "type": "string",
+      "title": "Interval UUID",
+      "description": "UUID (version 4) of the geologic time interval in the GeoSpecimens data registry. Not unique in this file: the same interval appears once per timescale it belongs to (uuid + title is unique).",
+      "example": "575dc9a8-ef41-4e35-876b-cfb92b4533bf",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Identifier of the interval; the row is the interval's membership in a timescale."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "label_en",
+      "type": "string",
+      "title": "Label (English)",
+      "description": "Name of the interval in English.",
+      "example": "Naivashan",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Language en."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "label_de",
+      "type": "string",
+      "title": "Label (German)",
+      "description": "Name of the interval in German. Equal to label_en where no German form exists (e.g. magnetic chrons, biozones).",
+      "example": "Naivashium",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Language de."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "label_fr",
+      "type": "string",
+      "title": "Label (French)",
+      "description": "Name of the interval in French. Equal to label_en where no French form exists.",
+      "example": "Naivashien",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Language fr."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "label_it",
+      "type": "string",
+      "title": "Label (Italian)",
+      "description": "Name of the interval in Italian. Equal to label_en where no Italian form exists.",
+      "example": "Naivashiano",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Language it."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "interval_source",
+      "type": "string",
+      "title": "Interval source",
+      "description": "Database the interval record itself was taken from, where it differs from the timescale publisher. Only GeoWhen in this version; empty otherwise.",
+      "example": "GeoWhen",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "close"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "GeoWhen"
+        ]
+      }
+    },
+    {
+      "name": "interval_rank",
+      "type": "string",
+      "title": "Rank",
+      "description": "Hierarchical rank of the interval in its timescale. Chronostratigraphic (Eonothem, Erathem, System, Series, Stage) and geochronologic (Eon, Era, Period, Epoch, Age) ranks, plus magnetostratigraphic (Chron, Subchron), biostratigraphic (Zone, Subzone) and informal ranks (Subepoch, Subage, Supereon, Time). Case variants of the export (subage, subepoch, Sub-Epoch) were normalised.",
+      "example": "Age",
+      "mapping": {
+        "term": "gsoc:Rank",
+        "iri": "https://w3id.org/gso/geologictime/Rank",
+        "standard": "GeoScience Ontology",
+        "match": "close",
+        "note": "Values are rank names; the ontology models ranks as classes."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Supereon",
+          "Eon",
+          "Era",
+          "Period",
+          "Epoch",
+          "Subepoch",
+          "Age",
+          "Subage",
+          "Eonothem",
+          "Erathem",
+          "System",
+          "Series",
+          "Stage",
+          "Chron",
+          "Subchron",
+          "Zone",
+          "Subzone",
+          "Time"
+        ]
+      }
+    },
+    {
+      "name": "start_numeric",
+      "type": "number",
+      "title": "Start (Ma)",
+      "description": "Numeric age of the start (older boundary, base) of the interval in millions of years before present (Ma), parsed from start_verbatim.",
+      "example": "1.0",
+      "mapping": {
+        "term": "gstime:hasEndTimeInstant",
+        "iri": "https://w3id.org/gso/geologictime/hasEndTimeInstant",
+        "standard": "GeoScience Ontology",
+        "match": "approximate",
+        "note": "Older boundary of the interval as a numeric age."
+      },
+      "xsdType": "xsd:decimal",
+      "constraints": {
+        "required": true,
+        "minimum": 0.0
+      }
+    },
+    {
+      "name": "start_uncertainty",
+      "type": "string",
+      "title": "Start uncertainty (Ma)",
+      "description": "Uncertainty of the start age in Ma, as given by the source: usually a symmetric value (0.10), occasionally an asymmetric range (+5/-30). Empty when the source gives none.",
+      "example": "0.10",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "start_qualifier",
+      "type": "string",
+      "title": "Start qualifier",
+      "description": "Qualifier of the start age (e.g. approximately, older than). Empty for every row in this version.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "start_verbatim",
+      "type": "string",
+      "title": "Start (verbatim)",
+      "description": "Start age exactly as written by the source, including any uncertainty or qualifier text (e.g. 66.0 +/-0.10, ~56).",
+      "example": "1",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "end_numeric",
+      "type": "number",
+      "title": "End (Ma)",
+      "description": "Numeric age of the end (younger boundary, top) of the interval in Ma, parsed from end_verbatim. 0 for intervals reaching the present.",
+      "example": "0.0",
+      "mapping": {
+        "term": "gstime:hasBeginningTimeInstant",
+        "iri": "https://w3id.org/gso/geologictime/hasBeginningTimeInstant",
+        "standard": "GeoScience Ontology",
+        "match": "approximate",
+        "note": "Younger boundary of the interval as a numeric age."
+      },
+      "xsdType": "xsd:decimal",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "end_uncertainty",
+      "type": "string",
+      "title": "End uncertainty (Ma)",
+      "description": "Uncertainty of the end age in Ma, as given by the source: a symmetric value or an asymmetric range (+5/-30). Empty when the source gives none.",
+      "example": "0.10",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "end_qualifier",
+      "type": "string",
+      "title": "End qualifier",
+      "description": "Qualifier of the end age. Empty for every row in this version.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "end_verbatim",
+      "type": "string",
+      "title": "End (verbatim)",
+      "description": "End age exactly as written by the source. Empty for one row (Phanerozoic of the International Chronostratigraphic Timescale).",
+      "example": "0",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "temporal_coverage",
+      "type": "string",
+      "title": "Temporal coverage",
+      "description": "Start and end ages as a human-readable range, '<start> - <end> Ma'.",
+      "example": "1 - 0 Ma",
+      "mapping": {
+        "term": "dcterms:temporal",
+        "iri": "http://purl.org/dc/terms/temporal",
+        "standard": "DCMI Metadata Terms",
+        "match": "close"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "title": "Duration (Ma)",
+      "description": "Duration of the interval in Ma (start_numeric minus end_numeric). One source row has a negative value (Greenlandian, Geologic Time Scale 2020), kept as published.",
+      "example": "1.0",
+      "xsdType": "xsd:decimal",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "title": "Colour",
+      "description": "Fill colour of the interval in the source's chart as a hex RGB code (#rrggbb), where the source gives one. Chronostratigraphic colours follow the Commission for the Geological Map of the World (CGMW) scheme.",
+      "example": "#d73027",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "font_color",
+      "type": "string",
+      "title": "Font colour",
+      "description": "Text colour used on the interval's fill colour, as a hex RGB code (#000000 or #FFFFFF), where the source gives one.",
+      "example": "#FFFFFF",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "#000000",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "title": "Timescale title",
+      "description": "Title of the timescale (chart, zonation or regional scale) the interval belongs to, e.g. International Chronostratigraphic Timescale, African Land Mammal Ages. 119 timescales in this version.",
+      "example": "African Land Mammal Ages",
+      "mapping": {
+        "term": "dcterms:isPartOf",
+        "iri": "http://purl.org/dc/terms/isPartOf",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "The timescale is identified by its title."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "citation",
+      "type": "string",
+      "title": "Timescale citation",
+      "description": "Bibliographic citation of the timescale as published by the source.",
+      "example": "Van Couvering JA, Delson E (2020) African Land Mammal Ages. Journal of Vertebrate Paleontology e1803340. https://doi.org/10.1080/02724634.2020.1803340",
+      "mapping": {
+        "term": "dcterms:bibliographicCitation",
+        "iri": "http://purl.org/dc/terms/bibliographicCitation",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "geologic_timescale_spatial_coverage",
+      "type": "string",
+      "title": "Spatial coverage",
+      "description": "Region, continent or planetary body the timescale applies to (Global, Regional, Europe, Russia, Mars...). Empty for 76 rows.",
+      "example": "Africa",
+      "mapping": {
+        "term": "dcterms:spatial",
+        "iri": "http://purl.org/dc/terms/spatial",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Free-text place names."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geologic_timescale_publisher",
+      "type": "string",
+      "title": "Timescale publisher",
+      "description": "Database or organisation that published the timescale in the form used here: Paleobiology Database, Macrostrat, DeepTimeKB, GeoSpecimens.org, PaleoEarthLabs, GeoWhen, International Commission on Stratigraphy.",
+      "example": "GeoSpecimens.org (https://geospecimens.org)",
+      "mapping": {
+        "term": "dcterms:publisher",
+        "iri": "http://purl.org/dc/terms/publisher",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "title": "Timescale license",
+      "description": "URL of the license under which the publisher released the timescale: CC BY 4.0, CC BY-NC-SA 4.0 (Paleobiology Database) or MIT (DeepTimeKB). Empty for the 217 GeoWhen rows, whose license is not stated by the source.",
+      "format": "uri",
+      "example": "https://creativecommons.org/licenses/by/4.0/",
+      "mapping": {
+        "term": "dcterms:license",
+        "iri": "http://purl.org/dc/terms/license",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "title": "Timescale version",
+      "description": "Version or year of the timescale as given by the publisher (2019, 2023/09, 1.1.0). Empty where the publisher gives none.",
+      "example": "2020",
+      "mapping": {
+        "term": "dcat:version",
+        "iri": "http://www.w3.org/ns/dcat#version",
+        "standard": "DCAT 3",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "timescale_group_name",
+      "type": "string",
+      "title": "Timescale group",
+      "description": "Group the timescale belongs to in the GeoSpecimens registry: Global Chronostratigraphic Timescales, Global Geochronologic Timescales, Regional Timescales, Land Mammal Ages, Biostratigraphic Units, Magnetostratigraphic Units, Planetary Timescales, Obsolete Timescales. Empty for 18 rows.",
+      "example": "Land Mammal Ages",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "Global Chronostratigraphic Timescales",
+          "Global Geochronologic Timescales",
+          "Regional Timescales",
+          "Land Mammal Ages",
+          "Biostratigraphic Units",
+          "Magnetostratigraphic Units",
+          "Planetary Timescales",
+          "Obsolete Timescales"
+        ]
       }
     }
   ],

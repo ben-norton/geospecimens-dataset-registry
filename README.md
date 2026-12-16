@@ -18,6 +18,8 @@ transformed to this registry's layout and rules.
 | `datasets/meteorite-classifications` | Meteorite classification, Weisberg et al. (2006) extended with the Meteoritical Bulletin, with Wikidata mappings — a hierarchy (classification structure) |
 | `datasets/mineral-names` | Mineral species, varieties, groups and series with en/de/fr labels — a flat table |
 | `datasets/rock-classifications` | Rock names from the BGS, Mindat, IUGS metamorphic and USGS volcanic schemes with de/fr/it labels — a flat table |
+| `datasets/geologic-timescales` | Intervals of 119 international, regional, bio-, magnetostratigraphic and planetary timescales with en/de/fr/it labels, ages and per-timescale citation and license — one row per interval per timescale |
+| `datasets/geopolitical` | ISO 3166-1 countries, first-order divisions (states, provinces…) and US second-order divisions (counties…) in one table linked by `parent_id` |
 
 The live catalog of every dataset and version is `registry.json` / `registry.csv`
 (and `docs/index.md`, published to GitHub Pages). They are generated — never edit them.
@@ -52,7 +54,15 @@ datasets/<dataset-id>/
   CHANGELOG.md       one entry per version, newest first
   provenance/        optional: the export report and source data dictionary the data came
                      from (kept for the record; not part of a release, not versioned)
+  sources/           optional: the source export(s) data.csv was built from
+  metadata/dcat.csv  DCAT 3 metadata record generated from datapackage.json by
+                     scripts/build_dcat_metadata.py (do not edit)
 ```
+
+`datasets/dist/` is not a dataset: it is the staging folder where `scripts/build_dist.py`
+writes distribution bundles for all datasets. It is gitignored and skipped by `validate.py`
+and the other scripts, and holds no licensing of its own — each bundle carries its dataset's
+license record.
 
 The dictionary columns are defined in `schemas/dictionary.schema.json`. The first
 eleven are the ones you'll use most:
@@ -128,6 +138,25 @@ On `main`, CI tags `my-dataset/2026-12-11`, publishes the release (`data.csv`,
 rely on the hook, or want a specific date.
 
 To see what the next push would release: `python scripts/check_versions.py`.
+
+## Build a distribution bundle
+
+To hand a dataset to someone as plain CSV files rather than a data package:
+
+```bash
+python scripts/build_dist.py                      # every dataset
+python scripts/build_dist.py datasets/my-dataset  # one dataset; --clean empties datasets/dist/ first
+```
+
+This reads `datapackage.json` and writes to the shared staging folder `datasets/dist/`
+the data table as `my-dataset.csv`, the dictionary as `my-dataset-dictionary.csv`,
+and `my-dataset-<version>.zip`. The zip holds the two CSVs plus, under `my-dataset/`,
+a copy of the source data package (`datapackage.json`, `data.csv`, `dictionary.csv`,
+`schema.json`, `CHANGELOG.md`, the license text files and `metadata/`); raw exports in
+`sources/` and `provenance/` are not bundled. The CSVs are rewritten UTF-8/LF with a
+header row; if a dataset has no `dictionary.csv` the dictionary is derived from
+`schema.json`. `datasets/dist/` is gitignored build output; the published artifact
+remains the GitHub Release.
 
 ## Update a dataset
 
@@ -213,7 +242,11 @@ side — filter on `classification_system` to work with one scheme.
 | `scripts/release.sh` | build schema → stamp → validate → check → commit → push |
 | `scripts/hooks/pre-commit` | stamps today's version + hashes on any committed dataset change (`git config core.hooksPath scripts/hooks`) |
 | `scripts/build_registry.py` | regenerate `registry.json`, `registry.csv`, `docs/index.md` from tags |
+| `scripts/build_dist.py` | rebuild a package as two CSVs (data + dictionary) in `datasets/dist/` and zip them with a copy of the package for distribution |
 | `scripts/prepare_classification.py` | normalize a classification export into the shared structure |
+| `scripts/prepare_geologic_timescales.py` | `datasets/geologic-timescales/sources/*.csv` → `data.csv` (adds `id`, normalises rank case) |
+| `scripts/prepare_geopolitical.py` | the three `datasets/geopolitical/sources/*.csv` exports → one `data.csv` linked by `parent_id` |
+| `scripts/build_dcat_metadata.py` | `datapackage.json` → `datasets/<id>/metadata/dcat.csv`, a DCAT 3 record (one row per statement) |
 | `scripts/build_dataset_metadata_schema.py` | regenerate the Swiss portal DCAT 3 dataset metadata schema in `schemas/dcat/` |
 
 ## Swiss portal dataset metadata schema (DCAT 3)
@@ -223,6 +256,24 @@ side — filter on `classification_system` to work with one scheme.
 Collections Portal, modelled on W3C DCAT 3. It came over with `ch-portal-dataset-registry`
 and is kept as a reference schema; it does not apply to the datasets in `datasets/`,
 which are described by their `datapackage.json`. See [schemas/dcat/README.md](schemas/dcat/README.md).
+
+## Licensing
+
+Licensing is specified at two levels, and the more specific one wins:
+
+- **Dataset level.** Each dataset's license is given by the `licenses` entry in its
+  `datapackage.json` and by the license record kept in the dataset folder (the plain-text
+  license or terms-of-use file, e.g. `CC-BY-4.0.txt` or `swisstopo-OGD-terms-of-use.txt`;
+  canonical copies live in `licenses/`). This license applies to the compilation and to
+  every record that carries no license of its own.
+- **Record level.** Many datasets also carry licensing information per record, in a column
+  such as `license` (for example `geologic-timescales`, where each timescale has its own
+  license, or none). **Where a record states a license, that license takes precedence over
+  the dataset-level license for that record.** Reusers must check the record-level column
+  before redistributing a subset, and must respect any non-commercial or share-alike terms it
+  states, as well as any source-attribution requirement in the dataset's terms of use.
+
+The same statement is written into each generated `metadata/dcat.csv` as `dct:rights`.
 
 ## Conventions
 

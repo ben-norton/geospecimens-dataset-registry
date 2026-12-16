@@ -1,0 +1,5 @@
+outs:
+- md5: 03a2b18585329592fd551db44c9e5ba0
+  size: 7212669
+  hash: md5
+  path: gk500_lithostratigraphy.csv

@@ -1,0 +1,106 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,geologic-timescales,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,Geologic Timescales,
+Dataset,dct:description,http://purl.org/dc/terms/description,"Geologic time intervals of 119 international, regional, biostratigraphic, magnetostratigraphic, land-mammal-age and planetary timescales, aggregated by the GeoSpecimens registry. One row per interval per timescale (3,977 rows, 2,735 distinct intervals): labels in English, German, French and Italian; rank; start and end ages in Ma with the source's verbatim values and uncertainties; duration; chart colours; and, for the timescale the interval belongs to, its title, citation, publisher, spatial coverage, version and license. Sources include the International Commission on Stratigraphy chart, Geologic Time Scale 2020 (via the Paleobiology Database), Macrostrat, DeepTimeKB regional standards, GeoWhen, the geomagnetic polarity timescale of Gee & Kent (2007) and planetary timescales. Not a hierarchy: intervals carry no parent link in this version.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geologic time,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,chronostratigraphy,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geochronology,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,timescale,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,ICS,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,stages,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,biozones,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,magnetic polarity,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,land mammal ages,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,planetary timescales,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-16,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:02Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:language,http://purl.org/dc/terms/language,de,
+Dataset,dct:language,http://purl.org/dc/terms/language,fr,
+Dataset,dct:language,http://purl.org/dc/terms/language,it,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by-nc-sa/4.0/,"Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (rows whose license column says so: Paleobiology Database and PaleoEarthLabs timescales, 1,960 rows)"
+Dataset,dct:license,http://purl.org/dc/terms/license,https://mit-license.org/,"MIT License (DeepTimeKB regional timescales, 495 rows)"
+Dataset,dct:rights,http://purl.org/dc/terms/rights,"The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level. This dataset also carries record-level licensing in its 'license' column; where a record states a license, that license takes precedence over the dataset-level license for that record.",
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://stratigraphy.org/chart,"Cohen, K.M., Finney, S.C., Gibbard, P.L. & Fan, J.-X. (2013; updated): The ICS International Chronostratigraphic Chart, v2024/12. International Commission on Stratigraphy"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://doi.org/10.1016/C2020-1-02369-3,"Gradstein, F.M., Ogg, J.G., Schmitz, M.D. & Ogg, G.M. (2020): Geologic Time Scale 2020. Elsevier"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://paleobiodb.org,Paleobiology Database: timescales and intervals (CC BY-NC-SA 4.0)
+Dataset,dct:source,http://purl.org/dc/terms/source,https://macrostrat.org,"Peters, S.E. et al.: Macrostrat, a platform for geological data integration and deep-time research (CC BY 4.0, accessed 2025-11-20)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://github.com/xgmachina/DeepTimeKB,"Ma, C., Kale, A.S., Zhang, J. & Ma, X. (2023): A knowledge graph and service for regional geologic time standards. Geoscience Frontiers 14(5), 101453 (DeepTimeKB, MIT)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://timescalefoundation.org/resources/geowhen/,"Rohde, R.A. (2005): GeoWhen Database, version 1.1.0"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.paleoearthlabs.org,"Gee, J.S. & Kent, D.V. (2007): Source of oceanic magnetic anomalies and the geomagnetic polarity time scale. Treatise on Geophysics, Elsevier, 455-507 (via Christian Heine, PaleoEarthLabs.org)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://geospecimens.org,GeoSpecimens registry export geologic_timescale_intervals_202612141605.csv (kept in sources/)
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). Geologic Timescales (version 2026-12-16) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Compiled from the International Commission on Stratigraphy, Paleobiology Database, Macrostrat, DeepTimeKB, GeoWhen and PaleoEarthLabs; see the citation and license columns for each timescale.",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-16,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial release: 3,977 rows, one per interval per timescale; 2,735 distinct intervals (`uuid`) in 119 timescales (`title`) of 7 publishers, grouped into 8 timescale groups. Transformed from the GeoSpecimens registry export `geologic_timescale_intervals_202612141605.csv` (kept in `sources/`) by `scripts/prepare_geologic_timescales.py`: an integer `id` column was prepended as the row key, because `uuid` repeats for intervals that belong to several timescales; the case variants `subage`, `subepoch` and `Sub-Epoch` of `interval_rank` were normalised to `Subage` and `Subepoch` (82 rows). All other values are as exported. Licensing is per timescale: see the `license` column. 1,305 rows CC BY 4.0, 1,960 rows CC BY-NC-SA 4.0 (Paleobiology Database, PaleoEarthLabs), 495 rows MIT (DeepTimeKB); the 217 GeoWhen rows carry no license statement in the source. Known issues, kept as published: `start_qualifier` and `end_qualifier` are empty in every row; `duration` is negative for Greenlandian in Geologic Time Scale 2020 (-0.07); `end_verbatim` is empty for Phanerozoic in the International Chronostratigraphic Timescale; 3 timescales (18 rows) have no `timescale_group_name` and 4 (76 rows) no spatial coverage; `start_uncertainty`/`end_uncertainty` are strings because 5 values are asymmetric ranges (`+5/-30`).",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/geologic-timescales,geologic-timescales in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geologic-timescales/2026-12-16,release geologic-timescales 2026-12-16
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/geologic-timescales/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=geologic-timescales,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,geologic-timescales/2026-12-16/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geologic-timescales/2026-12-16,release geologic-timescales 2026-12-16
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geologic-timescales/2026-12-16/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,1799741,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,c1c70cc768c158c85472e95eb328cd17a35c0f76097e46f80cf5081d68c540ce,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:02Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,geologic-timescales/2026-12-16/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it by scripts/build_schema.py.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geologic-timescales/2026-12-16,release geologic-timescales 2026-12-16
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geologic-timescales/2026-12-16/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8231,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,f17103e0d868157e1da34cefe298fd5d99c19fe1bc4b6af4e9a87e13e2628f39,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:02Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,geologic-timescales/2026-12-16/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geologic-timescales/2026-12-16,release geologic-timescales 2026-12-16
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geologic-timescales/2026-12-16/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,15009,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:02Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,geologic-timescales/2026-12-16/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geologic-timescales/2026-12-16,release geologic-timescales 2026-12-16
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geologic-timescales/2026-12-16/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,10101,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:02Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-16,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:02Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/geologic-timescales/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by scripts/build_dcat_metadata.py from datapackage.json; do not edit.,

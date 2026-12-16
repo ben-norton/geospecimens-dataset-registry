@@ -112,7 +112,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--strict", action="store_true", help="Require stored hashes/bytes to match files")
     args = ap.parse_args(argv)
 
-    targets = [Path(args.dataset).resolve()] if args.dataset else sorted(p for p in DATASETS.iterdir() if p.is_dir())
+    # datasets/dist is build output (scripts/build_dist.py), not a dataset
+    targets = [Path(args.dataset).resolve()] if args.dataset else sorted(
+        p for p in DATASETS.iterdir() if p.is_dir() and p.name != "dist")
     failed = 0
     for d in targets:
         errs = validate_dataset(d, args.strict)

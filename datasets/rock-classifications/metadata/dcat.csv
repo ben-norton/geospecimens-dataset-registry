@@ -1,0 +1,98 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,rock-classifications,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,Rock Classifications,
+Dataset,dct:description,http://purl.org/dc/terms/description,"Rock names from four classification schemes held by the GeoSpecimens registry: the BGS Rock Classification Scheme (version 3), the Mindat rock classification, the IUGS metamorphic rock classification and glossary (Fettes & Desmons 2011) and the USGS volcanic materials science language (2004). Each entry has its English name, German, French and Italian labels with their provenance, the BGS code and entry type where the scheme has them, a definition, and a link to the source entry. Prepared for the Swiss Geological Collections Portal. One row per entry; a flat table, not a hierarchy: the same name can appear once per scheme.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,rock names,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,rock classification,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,petrology,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,translations,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,BGS,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Mindat,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,IUGS,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Swiss Geological Collections Portal,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-11,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-11T23:23:55Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:language,http://purl.org/dc/terms/language,de,
+Dataset,dct:language,http://purl.org/dc/terms/language,fr,
+Dataset,dct:language,http://purl.org/dc/terms/language,it,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.bgs.ac.uk/technologies/bgs-rock-classification-scheme/,British Geological Survey. 2020. The BGS Rock Classification Scheme
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.mindat.org/,Mindat.org (Ralph et al. 2025)
+Dataset,dct:provenance,http://purl.org/dc/terms/provenance,"Fettes D, Desmons J (2011) Metamorphic Rocks: A Classification and Glossary of Terms. Cambridge University Press.",
+Dataset,dct:source,http://purl.org/dc/terms/source,https://pubs.usgs.gov/of/2004/1451/sltt/appendixD/,"USGS Open-File Report 2004-1451, Appendix D: Volcanic materials"
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). Rock Classifications (version 2026-12-11) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-11,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial release: 6,070 rock classification entries from four schemes — BGS Rock Classification Scheme version 3 (3,445), Mindat rock classification (2,483), IUGS metamorphic classification (98) and USGS volcanic materials (44). Transformed from the GeoSpecimens registry export `rock_classifications_20261204.csv` (2026-12-04), previously held in `ch-portal-dataset-registry`. The export's `endpoint` column is renamed `name_uri` and placed after `uuid`, as in `mineral-names`; line endings are LF (including the line breaks inside the USGS citation). All other values are unchanged. Labels: label_de, label_fr, label_it, filled together for 5,740 entries; the 330 without labels include all 98 IUGS entries. Italian labels date from 2026-10-27. The export report and the registry's own data dictionary for this export are in `provenance/`.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/rock-classifications,rock-classifications in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11,release rock-classifications 2026-12-11
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/rock-classifications/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=rock-classifications,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,rock-classifications/2026-12-11/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11,release rock-classifications 2026-12-11
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/rock-classifications/2026-12-11/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,5511997,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,6d08a342044b4662a9653d27a95e788e223651540eb9e453ae2d69b21275a8d5,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-11T23:23:55Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,rock-classifications/2026-12-11/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it by scripts/build_schema.py.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11,release rock-classifications 2026-12-11
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/rock-classifications/2026-12-11/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,10024,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,c311f12bafce0cdef6dc4bfaf414dc24efb64f4e63a727f7efdcb518875360ff,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-11T23:23:55Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,rock-classifications/2026-12-11/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11,release rock-classifications 2026-12-11
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/rock-classifications/2026-12-11/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,14690,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-11T23:23:55Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,rock-classifications/2026-12-11/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/rock-classifications/2026-12-11,release rock-classifications 2026-12-11
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/rock-classifications/2026-12-11/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,7923,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-11T23:23:55Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-11,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-11T23:23:55Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/rock-classifications/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by scripts/build_dcat_metadata.py from datapackage.json; do not edit.,

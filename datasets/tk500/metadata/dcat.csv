@@ -1,0 +1,97 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,tk500,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,Tectonic Map of Switzerland (TK500),
+Dataset,dct:description,http://purl.org/dc/terms/description,"Attribute table of the Tectonic Map of Switzerland 1:500 000 (TK500, 4th edition, 2024, swisstopo) for Switzerland and neighbouring regions, one row per map polygon (1,555 rows, no geometry). Each polygon carries its place in the tectonic hierarchy (domain > subdomain > unit > subunit), its TK500 legend code (122 codes), its paleogeographic origin, lithology, age and rock type, and its perimeter and area. Tectonic units group rocks with a common geodynamic history and are separated from one another by tectonic discontinuities; units are grouped into structural domains separated by major discontinuities. The explanatory notes (documentation_url) define each unit. Values are in English. To work with map units rather than polygons, group by tk_id or by the unit columns. Transformed from the GeoSpecimens registry export tk500_tectonic_units.csv. Source data: Federal Office of Topography swisstopo.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,tectonic map,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,tectonics,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,tectonic units,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,nappes,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,paleogeography,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Switzerland,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Alps,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,TK500,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,swisstopo,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Swiss Geological Collections Portal,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-14,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T19:25:37Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Dataset,dct:license,http://purl.org/dc/terms/license,https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices,"Terms of use for free geodata and geoservices (OGD) from swisstopo, version 1.3.2021 (applies to the swisstopo source data; a swisstopo source reference is mandatory; text in licenses/swisstopo-OGD-terms-of-use.txt)"
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://opendata.swiss/en/dataset/tektonische-karte-der-schweiz-1-500000,"Federal Office of Topography swisstopo: Tectonic Map of Switzerland 1:500000, 4th edition, 2024 (issued 2005-12-31, modified 2024-05-01; geocat.ch a4cdef47-505e-41ab-b6a7-ad5b92d80e41; opendata.swiss terms of use: open use)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://data.geo.admin.ch/ch.swisstopo.geologie-tektonische_karte/pdf/Erl-TK500_2024.pdf,Federal Office of Topography swisstopo: Explanatory notes to the Tectonic Map of Switzerland 1:500 000 (2024)
+Dataset,dct:source,http://purl.org/dc/terms/source,https://geospecimens.org,GeoSpecimens registry export tk500_tectonic_units.csv
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). Tectonic Map of Switzerland (TK500) (version 2026-12-14) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: Federal Office of Topography swisstopo.",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-14,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial release: 1,555 polygon records of the Tectonic Map of Switzerland 1:500 000 (TK500, 4th edition, 2024): 9 domains, 122 legend codes. Transformed from the GeoSpecimens registry export `tk500_tectonic_units.csv` (kept in `sources/`). Rows and columns unchanged; line endings converted from CRLF to LF, and the trailing space removed from the origin value `Valaisan Basin` (63 rows). `-` in subdomain and unit means the polygon has no subdivision at that level, as in the source.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/tk500,tk500 in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/tk500/2026-12-14,release tk500 2026-12-14
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/tk500/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=tk500,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,tk500/2026-12-14/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/tk500/2026-12-14,release tk500 2026-12-14
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/tk500/2026-12-14/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,622310,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,011e2564395c45abc4bfd2a0c426ebef2e81cb0e5f0aefedef6ecabccb9b4b8d,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T19:25:37Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,tk500/2026-12-14/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/tk500/2026-12-14,release tk500 2026-12-14
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/tk500/2026-12-14/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,4352,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,5b417725e68482d85cfbc71a874ea6dd32612fb899f4a2262cf09656c99e5eae,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T19:25:37Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,tk500/2026-12-14/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/tk500/2026-12-14,release tk500 2026-12-14
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/tk500/2026-12-14/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8071,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T19:25:37Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,tk500/2026-12-14/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/tk500/2026-12-14,release tk500 2026-12-14
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/tk500/2026-12-14/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8772,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T19:25:37Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-14,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T19:25:37Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/tk500/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by scripts/build_dcat_metadata.py from datapackage.json; do not edit.,

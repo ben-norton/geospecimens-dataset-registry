@@ -1,0 +1,94 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,meteorite-classifications,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,"Meteorite Classifications (Weisberg et al. 2006, extended with the Meteoritical Bulletin)",
+Dataset,dct:description,http://purl.org/dc/terms/description,"Hierarchical classification of meteorites: Weisberg, McCoy & Krot (2006) as the foundation, extended to finer levels with the Meteoritical Bulletin Database (MetBull). 118 nodes over the ranks division > class > clan > group > subgroup (70 from Weisberg et al. 2006, 48 MetBull extensions such as subgroups, lunar lithologies, post-2006 groups, ungrouped bins and intermediates). Each node has a description, its source, its MetBull label, MetBull record counts and a hand-checked SKOS mapping to Wikidata. Petrologic type (H5, CO3.05) and qualifiers (-an, -melt breccia) are facets of a MetBull classification, not ranks, so H5 and H4/5 both belong to the H node. Shared classification structure: base columns id, code, rank, label, parent_id, parent_code, depth, path, mineral_name_uri, followed by scheme-specific extension columns. The hierarchy is a recursive self join parent_id -> id; path gives the materialized root-to-node path for subtree queries without recursion.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,meteorite classification,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,meteorites,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,chondrites,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,achondrites,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Weisberg 2006,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Meteoritical Bulletin,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Wikidata,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,planetary science,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-14,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T18:59:47Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:provenance,http://purl.org/dc/terms/provenance,"Weisberg, M. K., McCoy, T. J., & Krot, A. N. (2006). Systematics and evaluation of meteorite classification. In D. S. Lauretta & H. Y. McSween Jr. (Eds.), Meteorites and the Early Solar System II (pp. 19-52). University of Arizona Press.",
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.lpi.usra.edu/meteor/,"Meteoritical Bulletin Database, The Meteoritical Society (export of 2026-09-10: 86,885 records, 592 recommended classifications)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.wikidata.org/,Wikidata (items verified 2026-10-18)
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). Meteorite Classifications (Weisberg et al. 2006, extended with the Meteoritical Bulletin) (version 2026-12-14) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-14,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial release: 118 nodes (3 divisions, 3 classes, 12 clans, 61 groups, 39 subgroups), 70 from Weisberg et al. (2006) and 48 extensions from the Meteoritical Bulletin Database. Built from the meteorite classification tree of 2026-10-18 (`sources/meteorite_classification_tree.json`) and normalized to the shared classification structure (id, code, rank, label, parent_id, parent_code, depth, path, mineral_name_uri) with meteorite-specific extensions. `id` is a UUID5 of the source node key; `code` is the source node key (e.g. `chondrites/carbonaceous/ci`). Ranks are lower-cased and `depth` starts at 0 (the source counts from 1). `mineral_name_uri` is always empty. 9 Weisberg labels corrected (CBa, CBb, CVoxA, CVoxB, CVred, WIN-IAB-IIICD, IIICD, IIC, IIF), each stated in `source_note`. Record counts are from the MetBull export of 2026-09-10: 573 of 592 recommended classifications map to a node, covering 79,760 of 79,825 Official records. The 19 unresolved classifications are not in the tree (see `sources/docs/unresolved_nodes.tsv`). Wikidata: 45 exactMatch, 3 closeMatch, 1 relatedMatch (CO, flagged for review); 69 nodes have no item.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/meteorite-classifications,meteorite-classifications in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/meteorite-classifications/2026-12-14,release meteorite-classifications 2026-12-14
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/meteorite-classifications/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=meteorite-classifications,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,meteorite-classifications/2026-12-14/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/meteorite-classifications/2026-12-14,release meteorite-classifications 2026-12-14
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/meteorite-classifications/2026-12-14/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,79819,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,7f9806233db7ece0974a1c8b14cce9fbfe1e797e5b1f150d329fd6e20d82f05e,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T18:59:47Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,meteorite-classifications/2026-12-14/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/meteorite-classifications/2026-12-14,release meteorite-classifications 2026-12-14
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/meteorite-classifications/2026-12-14/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8207,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,ebb8b1cf8e8c7ed6a3cec7456162003f19a721c22477994c7354968b2fe0fa76,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T18:59:47Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,meteorite-classifications/2026-12-14/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/meteorite-classifications/2026-12-14,release meteorite-classifications 2026-12-14
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/meteorite-classifications/2026-12-14/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,14752,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T18:59:47Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,meteorite-classifications/2026-12-14/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/meteorite-classifications/2026-12-14,release meteorite-classifications 2026-12-14
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/meteorite-classifications/2026-12-14/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8689,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T18:59:47Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-14,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-14T18:59:47Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/meteorite-classifications/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by scripts/build_dcat_metadata.py from datapackage.json; do not edit.,

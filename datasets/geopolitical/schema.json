@@ -1,0 +1,179 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "integer",
+      "title": "Identifier",
+      "description": "Sequential integer identifying the geopolitical unit in this file: countries first (1-249), then first-order divisions, then second-order divisions, each in the order of the GeoSpecimens registry export. The row key of this file and the target of parent_id.",
+      "example": "1",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Dataset-scoped identifier."
+      },
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "minimum": 1
+      }
+    },
+    {
+      "name": "level",
+      "type": "string",
+      "title": "Level",
+      "description": "Administrative level of the unit: country (an ISO 3166-1 country or territory), first_order_division (state, province, region, canton... directly below the country) or second_order_division (county, parish, municipio... below a first-order division).",
+      "example": "first_order_division",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "country",
+          "first_order_division",
+          "second_order_division"
+        ]
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "description": "Name of the unit in English, as recorded in the registry. For countries the ISO 3166-1 English short name (e.g. 'Bolivia, Plurinational State of'). Not unique: the same name can occur in several countries, or with different unit types in one country.",
+      "example": "Badakhshan",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "unit_type",
+      "type": "string",
+      "title": "Unit type",
+      "description": "Kind of administrative unit, as recorded in the registry: 'Country' for every country row; for divisions the country-specific type (Province, State, Canton, County, Parish, Municipio, Voivodship...). 103 first-order and 8 second-order types in this version; spelling is the source's (including 'Perfecture' and 'Rerion').",
+      "example": "Province",
+      "mapping": {
+        "term": "dcterms:type",
+        "iri": "http://purl.org/dc/terms/type",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Free-text type names."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "parent_id",
+      "type": "integer",
+      "title": "Parent id",
+      "description": "id of the unit this one belongs to: the country for a first-order division, the first-order division for a second-order division. Empty for countries. The recursive self join of this file.",
+      "example": "1",
+      "mapping": {
+        "term": "skos:broader",
+        "iri": "http://www.w3.org/2004/02/skos/core#broader",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Containment of administrative units."
+      },
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "minimum": 1
+      }
+    },
+    {
+      "name": "iso3166_a2",
+      "type": "string",
+      "title": "ISO 3166-1 alpha-2",
+      "description": "Two-letter ISO 3166-1 code of the country the unit belongs to (the unit itself for country rows).",
+      "example": "AF",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "iso3166_a3",
+      "type": "string",
+      "title": "ISO 3166-1 alpha-3",
+      "description": "Three-letter ISO 3166-1 code of the country the unit belongs to.",
+      "example": "AFG",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "title": "Country name",
+      "description": "ISO 3166-1 English short name of the country the unit belongs to. Repeated on every row for filtering.",
+      "example": "Afghanistan",
+      "mapping": {
+        "term": "dwc:country",
+        "iri": "http://rs.tdwg.org/dwc/terms/country",
+        "standard": "Darwin Core",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "country_bgn_name",
+      "type": "string",
+      "title": "Country name (BGN)",
+      "description": "Conventional name of the country used by the United States Board on Geographic Names (e.g. 'Bahamas, The', 'Bolivia'). Empty for the United States Minor Outlying Islands.",
+      "example": "Afghanistan",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "first_order_division",
+      "type": "string",
+      "title": "First-order division",
+      "description": "Name of the first-order division the unit is or belongs to: the unit's own name for first-order rows, the parent's name for second-order rows. Empty for countries.",
+      "example": "Alabama",
+      "mapping": {
+        "term": "dwc:stateProvince",
+        "iri": "http://rs.tdwg.org/dwc/terms/stateProvince",
+        "standard": "Darwin Core",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "first_order_division_type",
+      "type": "string",
+      "title": "First-order division type",
+      "description": "Type of the first-order division named in first_order_division (State, Province, Region...). Empty for countries.",
+      "example": "State",
+      "xsdType": "xsd:string"
+    }
+  ],
+  "primaryKey": [
+    "id"
+  ],
+  "foreignKeys": [
+    {
+      "fields": [
+        "parent_id"
+      ],
+      "reference": {
+        "resource": "",
+        "fields": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,geopolitical,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,Geopolitical Units,
+Dataset,dct:description,http://purl.org/dc/terms/description,"Countries and their administrative divisions as recorded in the GeoSpecimens registry, in one table linked by parent_id: 249 ISO 3166-1 countries and territories (ISO English short name, United States Board on Geographic Names conventional name, alpha-2 and alpha-3 codes), 4,892 first-order divisions (states, provinces, regions, cantons... with their country-specific type) for 204 of them, and 3,221 second-order divisions (counties, parishes, municipios, independent cities...) for the United States and its outlying areas. Filter on `level` to work with one level; follow parent_id upwards for the containing unit. Intended as the reference list for the country and state/province fields of specimen records.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,countries,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,ISO 3166,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,administrative divisions,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,states,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,provinces,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,counties,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,gazetteer,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geopolitical,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/REGI,REGI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-16,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:03Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.iso.org/iso-3166-country-codes.html,ISO 3166 Country Codes (country names and alpha-2 / alpha-3 codes)
+Dataset,dct:source,http://purl.org/dc/terms/source,https://geonames.nga.mil/geonames/GNSHome/index.html,United States Board on Geographic Names: conventional country names and administrative divisions (GEOnet Names Server)
+Dataset,dct:source,http://purl.org/dc/terms/source,https://geospecimens.org,"GeoSpecimens registry exports countries_202612132111.csv, first_order_divisions_202612132119.csv and second_order_divisions_202612132118.csv (kept in sources/)"
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). Geopolitical Units (version 2026-12-16) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry.",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-16,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial release: 8,362 geopolitical units in one table: 249 countries (`level = country`), 4,892 first-order divisions in 204 countries, 3,221 second-order divisions of the United States (50 states, the District of Columbia and 6 outlying areas). 45 countries and territories have no first-order divisions in this version. Built from the three GeoSpecimens registry exports in `sources/` by `scripts/prepare_geopolitical.py`, which stacks them with a `level` column and links each row to its parent by `parent_id`. Changes to the exported values: one exact duplicate first-order row dropped (Juznobanatski District, RS); 17 second-order names of Puerto Rico and New Mexico that were double-encoded repaired (`DoÃ±a Ana` → `Doña Ana`); CRLF line endings converted to LF. Division types are the source's spelling, including `Perfecture`, `Urban Perfecture` and `Rerion`; the same name can appear twice in a country with two types (e.g. Albanian counties and districts, Virginia's independent cities and counties). `country_bgn_name` is empty for the United States Minor Outlying Islands.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/geopolitical,geopolitical in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geopolitical/2026-12-16,release geopolitical 2026-12-16
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/geopolitical/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=geopolitical,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,geopolitical/2026-12-16/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geopolitical/2026-12-16,release geopolitical 2026-12-16
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geopolitical/2026-12-16/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,814701,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,1c01d3a149663b6c313736722d551b0919aa2bf26421057f59d814fa5602917b,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:03Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,geopolitical/2026-12-16/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it by scripts/build_schema.py.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geopolitical/2026-12-16,release geopolitical 2026-12-16
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geopolitical/2026-12-16/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,3553,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,0555cf5b98c270850a5f4bbfc1a5b7be849168b79f1341377163872ef07d40ec,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:03Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,geopolitical/2026-12-16/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geopolitical/2026-12-16,release geopolitical 2026-12-16
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geopolitical/2026-12-16/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,6297,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:03Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,geopolitical/2026-12-16/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geopolitical/2026-12-16,release geopolitical 2026-12-16
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geopolitical/2026-12-16/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8235,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:03Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-16,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-16T16:38:03Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/geopolitical/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by scripts/build_dcat_metadata.py from datapackage.json; do not edit.,

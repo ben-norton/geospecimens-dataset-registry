@@ -1,0 +1,5 @@
+outs:
+- md5: 23815adad03903dca0f0e823e6216292
+  size: 60531622
+  hash: md5
+  path: metsocbulletin.csv

@@ -3,7 +3,7 @@
 Generate the dataset metadata schema for the collections-portal authoritative
 dataset registry, aligned to W3C DCAT 3 (Recommendation, 22 Aug 2024).
 
-Outputs (to ../schemas/dcat/ relative to this script):
+Outputs (to ../../schemas/dcat/ relative to this script):
   dataset_metadata_schema.csv        field dictionary, one row per field (incl. nested)
   dataset_metadata_schema.json       JSON Schema (draft 2020-12) for a registry record
   dataset_metadata_context.jsonld    JSON-LD context mapping field names -> DCAT IRIs
@@ -13,7 +13,7 @@ The two primary files are produced from the single FIELDS list below.
 import csv, json, os
 from collections import OrderedDict
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schemas", "dcat")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "schemas", "dcat")
 os.makedirs(OUT, exist_ok=True)
 
 SCHEMA_VERSION = "1.0.0"

@@ -6,7 +6,7 @@
 > Geological Collections Portal. It does **not** govern the reference datasets in
 > `datasets/`: those are described by their Frictionless `datapackage.json` and data
 > dictionary, as set out in the main README. The generator now lives at
-> `scripts/build_dataset_metadata_schema.py` and writes to this folder.
+> `src/build/build_dataset_metadata_schema.py` and writes to this folder.
 
 
 Metadata schema for datasets in the authoritative dataset registry of the Swiss geology collections portal.
@@ -21,7 +21,7 @@ collections-specific fields (record count, IPT URL, sensitivity flag, GRSciColl 
 | `dataset_metadata_schema.json` | JSON Schema (draft 2020-12) for one registry record. Every property carries an `x-dcat` block (property, IRI, range, cardinality) so records export to DCAT RDF without loss. |
 | `dataset_metadata_context.jsonld` | JSON-LD context: a record that validates against the JSON Schema can be read directly as DCAT RDF by adding `"@context"`. |
 
-All three files are generated from one field list by `scripts/build_dataset_metadata_schema.py`; edit that script, not the outputs, and run `python scripts/build_dataset_metadata_schema.py` from the repository root.
+All three files are generated from one field list by `src/build/build_dataset_metadata_schema.py`; edit that script, not the outputs, and run `python src/build/build_dataset_metadata_schema.py` from the repository root.
 
 ## Conventions
 

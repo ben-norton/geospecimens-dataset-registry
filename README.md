@@ -32,7 +32,7 @@ The live catalog of every dataset and version is `registry.json` / `registry.csv
 3. A version is published when the commit reaches `main`: CI tags it
    `<dataset-id>/<version>`, creates a GitHub Release with the files attached, and
    rebuilds the catalog. A changed dataset without a later version **fails CI**
-   (`scripts/check_versions.py`), so an unversioned change cannot land.
+   (`src/validate/check_versions.py`), so an unversioned change cannot land.
 
 You normally never type a version: the pre-commit hook stamps today's date (and
 the file hashes) into `datapackage.json` whenever you commit a change to those
@@ -56,10 +56,10 @@ datasets/<dataset-id>/
                      from (kept for the record; not part of a release, not versioned)
   sources/           optional: the source export(s) data.csv was built from
   metadata/dcat.csv  DCAT 3 metadata record generated from datapackage.json by
-                     scripts/build_dcat_metadata.py (do not edit)
+                     src/build/build_dcat_metadata.py (do not edit)
 ```
 
-`datasets/dist/` is not a dataset: it is the staging folder where `scripts/build_dist.py`
+`datasets/dist/` is not a dataset: it is the staging folder where `src/load/build_dist.py`
 writes distribution bundles for all datasets. It is gitignored and skipped by `validate.py`
 and the other scripts, and holds no licensing of its own — each bundle carries its dataset's
 license record.
@@ -89,8 +89,8 @@ git clone https://github.com/geospecimens/geospecimens-dataset-registry
 cd geospecimens-dataset-registry
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-git config core.hooksPath scripts/hooks          # auto-version on commit
-python scripts/validate.py                       # everything should say OK
+git config core.hooksPath src/hooks          # auto-version on commit
+python src/validate/validate.py                       # everything should say OK
 ```
 
 ## Add a new dataset
@@ -98,7 +98,7 @@ python scripts/validate.py                       # everything should say OK
 Step-by-step version: [docs/how-to/add-a-dataset.md](docs/how-to/add-a-dataset.md).
 
 ```bash
-python scripts/new_dataset.py my-dataset --title "My Dataset" --description "What it is"
+python src/build/new_dataset.py my-dataset --title "My Dataset" --description "What it is"
 ```
 
 1. Put your table in `datasets/my-dataset/data.csv`.
@@ -107,8 +107,8 @@ python scripts/new_dataset.py my-dataset --title "My Dataset" --description "Wha
 4. Build and check:
 
 ```bash
-python scripts/build_schema.py datasets/my-dataset
-python scripts/validate.py datasets/my-dataset
+python src/build/build_schema.py datasets/my-dataset
+python src/validate/validate.py datasets/my-dataset
 ```
 
 `validate.py` checks that every column in `data.csv` is in the dictionary and vice
@@ -133,19 +133,19 @@ On `main`, CI tags `my-dataset/2026-12-11`, publishes the release (`data.csv`,
 `dictionary.csv`, `schema.json`, `datapackage.json`, zip) and regenerates
 `registry.json`, `registry.csv` and `docs/index.md`.
 
-`scripts/release.sh my-dataset [YYYY-MM-DD]` does the same steps explicitly
+`src/load/release.sh my-dataset [YYYY-MM-DD]` does the same steps explicitly
 (build schema → stamp → validate → check → commit → push) if you'd rather not
 rely on the hook, or want a specific date.
 
-To see what the next push would release: `python scripts/check_versions.py`.
+To see what the next push would release: `python src/validate/check_versions.py`.
 
 ## Build a distribution bundle
 
 To hand a dataset to someone as plain CSV files rather than a data package:
 
 ```bash
-python scripts/build_dist.py                      # every dataset
-python scripts/build_dist.py datasets/my-dataset  # one dataset; --clean empties datasets/dist/ first
+python src/load/build_dist.py                      # every dataset
+python src/load/build_dist.py datasets/my-dataset  # one dataset; --clean empties datasets/dist/ first
 ```
 
 This reads `datapackage.json` and writes to the shared staging folder `datasets/dist/`
@@ -203,7 +203,7 @@ To add a classification system, export it with columns `<scheme>_number, rank,
 label, parent_number, …extras` and run:
 
 ```bash
-python scripts/prepare_classification.py export.csv datasets/heys-classification/data.csv \
+python src/transform/prepare_classification.py export.csv datasets/heys-classification/data.csv \
     --code-column heys_number --scheme heys            # add --id-column if the source has stable ids
 ```
 
@@ -232,22 +232,40 @@ side — filter on `classification_system` to work with one scheme.
 
 ## Scripts
 
+Scripts live under `src/`, one folder per kind of step, following the standard pipeline
+repository scaffolding (`pipeline-repo-scaffolding`). Only the folders this registry
+needs exist. `src/hooks/` is the one folder outside that scheme: git needs a directory
+that holds nothing but hooks. Run every script from the repository root.
+
+| folder | purpose |
+|---|---|
+| `src/build/` | builders that assemble supporting artifacts: a dataset's `schema.json`, the catalog, DCAT metadata records, the DCAT schema, a new dataset's skeleton |
+| `src/transform/` | steps that reshape a source export into a dataset's `data.csv` without changing what it means |
+| `src/validate/` | checks that pass or fail: dataset validation and the versioning rule |
+| `src/load/` | release steps that stamp, bundle and push a version; they move data, they do not change it |
+| `src/hooks/` | git hooks; enable with `git config core.hooksPath src/hooks` |
+
 | script | does |
 |---|---|
-| `scripts/new_dataset.py` | scaffold a dataset folder |
-| `scripts/build_schema.py` | `dictionary.csv` → `schema.json` (and inlines the dictionary schema into `datapackage.json`) |
-| `scripts/validate.py` | all checks; `--strict` also requires hashes to be current |
-| `scripts/stamp.py` | set version/modified and file hashes; `--bump` picks today's date; `--check` verifies |
-| `scripts/check_versions.py` | the rule: changed datasets must have a later version than their last tag |
-| `scripts/release.sh` | build schema → stamp → validate → check → commit → push |
-| `scripts/hooks/pre-commit` | stamps today's version + hashes on any committed dataset change (`git config core.hooksPath scripts/hooks`) |
-| `scripts/build_registry.py` | regenerate `registry.json`, `registry.csv`, `docs/index.md` from tags |
-| `scripts/build_dist.py` | rebuild a package as two CSVs (data + dictionary) in `datasets/dist/` and zip them with a copy of the package for distribution |
-| `scripts/prepare_classification.py` | normalize a classification export into the shared structure |
-| `scripts/prepare_geologic_timescales.py` | `datasets/geologic-timescales/sources/*.csv` → `data.csv` (adds `id`, normalises rank case) |
-| `scripts/prepare_geopolitical.py` | the three `datasets/geopolitical/sources/*.csv` exports → one `data.csv` linked by `parent_id` |
-| `scripts/build_dcat_metadata.py` | `datapackage.json` → `datasets/<id>/metadata/dcat.csv`, a DCAT 3 record (one row per statement) |
-| `scripts/build_dataset_metadata_schema.py` | regenerate the Swiss portal DCAT 3 dataset metadata schema in `schemas/dcat/` |
+| `src/build/new_dataset.py` | scaffold a dataset folder |
+| `src/build/build_schema.py` | `dictionary.csv` → `schema.json` (and inlines the dictionary schema into `datapackage.json`) |
+| `src/build/build_registry.py` | regenerate `registry.json`, `registry.csv`, `docs/index.md` from tags |
+| `src/build/build_dcat_metadata.py` | `datapackage.json` → `datasets/<id>/metadata/dcat.csv`, a DCAT 3 record (one row per statement) |
+| `src/build/build_dataset_metadata_schema.py` | regenerate the Swiss portal DCAT 3 dataset metadata schema in `schemas/dcat/` |
+| `src/transform/prepare_classification.py` | normalize a classification export into the shared structure |
+| `src/transform/prepare_geologic_timescales.py` | `datasets/geologic-timescales/sources/*.csv` → `data.csv` (adds `id`, normalises rank case) |
+| `src/transform/prepare_geopolitical.py` | the three `datasets/geopolitical/sources/*.csv` exports → one `data.csv` linked by `parent_id` |
+| `src/validate/validate.py` | all checks; `--strict` also requires hashes to be current |
+| `src/validate/check_versions.py` | the rule: changed datasets must have a later version than their last tag |
+| `src/load/stamp.py` | set version/modified and file hashes; `--bump` picks today's date; `--check` verifies |
+| `src/load/build_dist.py` | rebuild a package as two CSVs (data + dictionary) in `datasets/dist/` and zip them with a copy of the package for distribution |
+| `src/load/release.sh` | build schema → stamp → validate → check → commit → push |
+| `src/hooks/pre-commit` | stamps today's version + hashes on any committed dataset change |
+
+Documentation follows the same scaffolding: `docs/` is organised by Diátaxis
+(`tutorials/`, `how-to/`, `reference/`, `explanation/`) plus `specifications/`,
+`mappings/`, `reviews/` and `archive/`; see [docs/README.md](docs/README.md).
+The current dataset inventory is [docs/reference/dataset_inventory.md](docs/reference/dataset_inventory.md).
 
 ## Swiss portal dataset metadata schema (DCAT 3)
 

@@ -18,6 +18,6 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Validate all datasets (strict — hashes must be current)
-        run: python scripts/validate.py --strict
+        run: python src/validate/validate.py --strict
       - name: Changed datasets must carry a new version
-        run: python scripts/check_versions.py
+        run: python src/validate/check_versions.py

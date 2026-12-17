@@ -4,20 +4,20 @@
 # just makes sure the commit is release-ready.
 #
 # Usage:
-#   scripts/release.sh <dataset-id> [YYYY-MM-DD]     (default: automatic — today)
+#   src/load/release.sh <dataset-id> [YYYY-MM-DD]     (default: automatic — today)
 set -euo pipefail
-ID="${1:?usage: scripts/release.sh <dataset-id> [YYYY-MM-DD]}"
+ID="${1:?usage: src/load/release.sh <dataset-id> [YYYY-MM-DD]}"
 DIR="datasets/$ID"
 cd "$(git rev-parse --show-toplevel)"
 [ -d "$DIR" ] || { echo "no such dataset: $DIR" >&2; exit 1; }
 [ -f "$DIR/dictionary.csv" ] || { echo "$DIR has no dictionary.csv — every dataset must have one" >&2; exit 1; }
 
-python scripts/build_schema.py "$DIR"
-if [ -n "${2:-}" ]; then python scripts/stamp.py "$DIR" --version "$2"; else python scripts/stamp.py "$DIR" --bump; fi
+python src/build/build_schema.py "$DIR"
+if [ -n "${2:-}" ]; then python src/load/stamp.py "$DIR" --version "$2"; else python src/load/stamp.py "$DIR" --bump; fi
 VERSION=$(python -c "import json;print(json.load(open('$DIR/datapackage.json'))['version'])")
 grep -q "^## $VERSION" "$DIR/CHANGELOG.md" || { echo "add a '## $VERSION' entry to $DIR/CHANGELOG.md, then re-run" >&2; exit 1; }
-python scripts/validate.py "$DIR" --strict
-python scripts/check_versions.py >/dev/null || { python scripts/check_versions.py; exit 1; }
+python src/validate/validate.py "$DIR" --strict
+python src/validate/check_versions.py >/dev/null || { python src/validate/check_versions.py; exit 1; }
 
 git add "$DIR"
 git commit -m "release($ID): $VERSION"

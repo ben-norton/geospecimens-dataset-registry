@@ -2,7 +2,7 @@
 """Build datasets/geologic-timescales/data.csv from the GeoSpecimens registry export.
 
 Usage:
-    python scripts/prepare_geologic_timescales.py [sources/<export>.csv]
+    python src/transform/prepare_geologic_timescales.py [sources/<export>.csv]
 
 Default input: the newest geologic_timescale_intervals_*.csv in
 datasets/geologic-timescales/sources/.
@@ -22,7 +22,7 @@ import csv
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DATASET = REPO / "datasets" / "geologic-timescales"
 
 RANK_FIX = {"subage": "Subage", "subepoch": "Subepoch", "Sub-Epoch": "Subepoch"}

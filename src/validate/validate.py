@@ -3,9 +3,9 @@
 vs. data header, hashes, and a full Frictionless validation of the package.
 
 Usage:
-    python scripts/validate.py                     # all datasets
-    python scripts/validate.py datasets/<id>       # one dataset
-    python scripts/validate.py --strict            # also require hashes to be current
+    python src/validate/validate.py                     # all datasets
+    python src/validate/validate.py datasets/<id>       # one dataset
+    python src/validate/validate.py --strict            # also require hashes to be current
 
 Exit code 1 on any error. Used by CI on every push and before every release.
 """
@@ -19,9 +19,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DATASETS = REPO / "datasets"
-sys.path.insert(0, str(REPO / "scripts"))
+SRC = REPO / "src"
+sys.path[:0] = [str(SRC / "build"), str(SRC / "load")]
 
 from build_schema import dictionary_to_schema  # noqa: E402
 from stamp import VERSION_RE, check as check_hashes  # noqa: E402
@@ -56,7 +57,7 @@ def validate_dataset(d: Path, strict: bool) -> list[str]:
         expected = dictionary_to_schema(d / "dictionary.csv")
         actual = json.loads((d / "schema.json").read_text(encoding="utf-8"))
         if expected != actual:
-            errors.append("schema.json is out of date — run scripts/build_schema.py")
+            errors.append("schema.json is out of date — run src/build/build_schema.py")
     except Exception as e:  # noqa: BLE001
         errors.append(f"dictionary.csv could not be parsed: {e}")
 
@@ -66,7 +67,7 @@ def validate_dataset(d: Path, strict: bool) -> list[str]:
     if dict_res is None:
         errors.append("datapackage.json: no resource named 'dictionary'")
     elif dict_res.get("schema") != shared:
-        errors.append("dictionary resource schema is out of date — run scripts/build_schema.py")
+        errors.append("dictionary resource schema is out of date — run src/build/build_schema.py")
 
     # dictionary fields == data.csv header (order-insensitive)
     with (d / "dictionary.csv").open(newline="", encoding="utf-8") as fh:
@@ -112,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--strict", action="store_true", help="Require stored hashes/bytes to match files")
     args = ap.parse_args(argv)
 
-    # datasets/dist is build output (scripts/build_dist.py), not a dataset
+    # datasets/dist is build output (src/load/build_dist.py), not a dataset
     targets = [Path(args.dataset).resolve()] if args.dataset else sorted(
         p for p in DATASETS.iterdir() if p.is_dir() and p.name != "dist")
     failed = 0

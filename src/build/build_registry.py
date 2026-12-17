@@ -12,7 +12,7 @@ For each tagged version the datapackage.json is read from the tag, so hashes
 and sizes in the index are those of the released files.
 
 Usage:
-    python scripts/build_registry.py [--repo-url https://github.com/<owner>/<repo>]
+    python src/build/build_registry.py [--repo-url https://github.com/<owner>/<repo>]
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DATASETS = REPO / "datasets"
 
 

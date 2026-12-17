@@ -2,7 +2,7 @@
 # Pre-commit hook: any staged change to a dataset's datapackage.json, data.csv or
 # dictionary.csv gets a new date version automatically.
 #
-# Install once per clone:   git config core.hooksPath scripts/hooks
+# Install once per clone:   git config core.hooksPath src/hooks
 #
 # For each dataset with staged changes it:
 #   1. rebuilds schema.json from dictionary.csv
@@ -20,8 +20,8 @@ changed=$(git diff --cached --name-only --diff-filter=ACMR -- 'datasets/*/datapa
 for id in $changed; do
   dir="datasets/$id"
   [ -f "$dir/dictionary.csv" ] || { echo "pre-commit: $dir has no dictionary.csv — every dataset must have one" >&2; exit 1; }
-  python scripts/build_schema.py "$dir" >/dev/null
-  python scripts/stamp.py "$dir" --bump >/dev/null
+  python src/build/build_schema.py "$dir" >/dev/null
+  python src/load/stamp.py "$dir" --bump >/dev/null
   version=$(python -c "import json;print(json.load(open('$dir/datapackage.json'))['version'])")
   if ! grep -q "^## $version" "$dir/CHANGELOG.md" 2>/dev/null; then
     tmp=$(mktemp)
@@ -31,7 +31,7 @@ for id in $changed; do
     mv "$tmp" "$dir/CHANGELOG.md"
     echo "pre-commit: added CHANGELOG stub for $id $version — edit it before pushing" >&2
   fi
-  python scripts/validate.py "$dir" --strict >/dev/null || { python scripts/validate.py "$dir" --strict; exit 1; }
+  python src/validate/validate.py "$dir" --strict >/dev/null || { python src/validate/validate.py "$dir" --strict; exit 1; }
   git add "$dir"
   echo "pre-commit: $id -> version $version"
 done

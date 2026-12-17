@@ -2,8 +2,8 @@
 """Generate schema.json (Frictionless Table Schema) from a dataset's dictionary.csv.
 
 Usage:
-    python scripts/build_schema.py datasets/<dataset-id>
-    python scripts/build_schema.py --all
+    python src/build/build_schema.py datasets/<dataset-id>
+    python src/build/build_schema.py --all
 
 The dictionary is the human-edited source of truth; schema.json is derived and
 should not be edited by hand. The dictionary's own columns are defined in
@@ -17,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DATASETS = REPO / "datasets"
 
 NUMERIC_TYPES = {"number", "integer"}

@@ -13,9 +13,9 @@ For every dataset this compares the working tree against the latest release tag
     STALE       files changed but version is not later than the last release -> error
 
 Usage:
-    python scripts/check_versions.py            # human report; exit 1 on any STALE
-    python scripts/check_versions.py --json     # {"release": [...ids needing a tag...], "stale": [...]}
-    python scripts/check_versions.py --changed  # just the ids that differ from their last tag
+    python src/validate/check_versions.py            # human report; exit 1 on any STALE
+    python src/validate/check_versions.py --json     # {"release": [...ids needing a tag...], "stale": [...]}
+    python src/validate/check_versions.py --changed  # just the ids that differ from their last tag
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DATASETS = REPO / "datasets"
 VERSIONED_FILES = ["datapackage.json", "data.csv", "dictionary.csv"]
 
@@ -86,7 +86,7 @@ def main(argv=None) -> int:
         for r in rows:
             print(f"[{r['status']:<9}] {r['id']:<30} version {r['version']:<14} last release {r['last_release'] or '—'}")
         if stale:
-            print(f"\n{len(stale)} dataset(s) changed without a new version. Run: python scripts/stamp.py datasets/<id>"
+            print(f"\n{len(stale)} dataset(s) changed without a new version. Run: python src/load/stamp.py datasets/<id>"
                   f" and add a CHANGELOG entry.", file=sys.stderr)
     return 1 if stale else 0
 

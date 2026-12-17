@@ -2,9 +2,9 @@
 """Reconstruct a data package as a pair of CSV files and zip them for distribution.
 
 Usage:
-    python scripts/build_dist.py                              # every dataset under datasets/
-    python scripts/build_dist.py datasets/<dataset-id> [...]  # just these
-    python scripts/build_dist.py --clean                      # empty datasets/dist/ first
+    python src/load/build_dist.py                              # every dataset under datasets/
+    python src/load/build_dist.py datasets/<dataset-id> [...]  # just these
+    python src/load/build_dist.py --clean                      # empty datasets/dist/ first
 
 For each dataset the script reads datapackage.json, resolves its two tabular
 resources (the data table and the data dictionary) and writes, into the shared
@@ -39,7 +39,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DATASETS = ROOT / "datasets"
 
 # dictionary.csv columns, in the order the dictionary schema defines them

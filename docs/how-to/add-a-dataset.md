@@ -13,7 +13,7 @@ git clone https://github.com/geospecimens/geospecimens-dataset-registry
 cd geospecimens-dataset-registry
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-git config core.hooksPath scripts/hooks          # enables automatic versioning on commit
+git config core.hooksPath src/hooks          # enables automatic versioning on commit
 ```
 
 And you need the dataset itself:
@@ -31,7 +31,7 @@ release tag. Examples: `dana-classification`, `mineral-names`, `rock-types-fr-de
 ## Step 1 — Scaffold the folder
 
 ```bash
-python scripts/new_dataset.py rock-types --title "Rock Types" --description "One sentence on what it is"
+python src/build/new_dataset.py rock-types --title "Rock Types" --description "One sentence on what it is"
 ```
 
 This creates `datasets/rock-types/` with five files:
@@ -121,8 +121,8 @@ either — it's a copy of the registry-wide dictionary schema that
 ## Step 5 — Build and validate
 
 ```bash
-python scripts/build_schema.py datasets/rock-types
-python scripts/validate.py datasets/rock-types
+python src/build/build_schema.py datasets/rock-types
+python src/validate/validate.py datasets/rock-types
 ```
 
 `validate.py` checks that
@@ -180,7 +180,7 @@ version — that's the rule, and CI enforces it. The workflow is the same as abo
 edit, add a `## <date>` entry to the changelog, commit (the hook stamps the new
 date), push, merge. The old version stays available under its tag and release.
 
-To check what the next merge would release: `python scripts/check_versions.py`.
+To check what the next merge would release: `python src/validate/check_versions.py`.
 
 ## Classification datasets
 
@@ -196,8 +196,8 @@ Export your source with at least `<scheme>_number, rank, label, parent_number`
 (plus any extra columns), then generate the table instead of writing it by hand:
 
 ```bash
-python scripts/new_dataset.py heys-classification --title "Hey's Chemical Index of Minerals"
-python scripts/prepare_classification.py heys_export.csv datasets/heys-classification/data.csv \
+python src/build/new_dataset.py heys-classification --title "Hey's Chemical Index of Minerals"
+python src/transform/prepare_classification.py heys_export.csv datasets/heys-classification/data.csv \
     --code-column heys_number --scheme heys
 ```
 
@@ -216,5 +216,5 @@ from [Step 4](#step-4--fill-in-the-metadata).
 - [ ] `dictionary.csv`: one row per column, every row has a description and a type
 - [ ] `datapackage.json`: no `TODO` left; license, contributors, sources, citation filled
 - [ ] `CHANGELOG.md`: entry for the version describes the content
-- [ ] `python scripts/validate.py datasets/<id>` prints `OK`
+- [ ] `python src/validate/validate.py datasets/<id>` prints `OK`
 - [ ] committed with the hook enabled, pull request opened

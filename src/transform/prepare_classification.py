@@ -25,11 +25,11 @@ it as a self-referencing foreignKey, so `frictionless validate` checks that
 every parent_id points at an existing id.
 
 Usage:
-    python scripts/prepare_classification.py SOURCE.csv datasets/<id>/data.csv \
+    python src/transform/prepare_classification.py SOURCE.csv datasets/<id>/data.csv \
         --code-column dana_number --id-column term_guid \
         --link-column mineral_name_uri --drop term_guid
 
-    python scripts/prepare_classification.py SOURCE.csv datasets/<id>/data.csv \
+    python src/transform/prepare_classification.py SOURCE.csv datasets/<id>/data.csv \
         --code-column strunz_number --scheme strunz
 
 If --id-column is not given, ids are deterministic UUID5 values derived from

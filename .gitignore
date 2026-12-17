@@ -8,13 +8,14 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+# anchored to the root: src/build/ and src/lib/ are source folders, not packaging output
+/build/
 develop-eggs/
 dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -184,3 +185,4 @@ cython_debug/
 .idea/
 
 # Large source exports are tracked with DVC (see *.dvc files); DVC writes its own .gitignore next to each
+/datasets/metsocbulletin/

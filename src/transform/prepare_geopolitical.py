@@ -2,7 +2,7 @@
 """Build datasets/geopolitical/data.csv from the three GeoSpecimens registry exports.
 
 Usage:
-    python scripts/prepare_geopolitical.py
+    python src/transform/prepare_geopolitical.py
 
 Input (newest of each in datasets/geopolitical/sources/):
     countries_*.csv                 ISO 3166-1 countries: iso_en_name, bgn_name, iso3166_a2, iso3166_a3
@@ -30,7 +30,7 @@ import csv
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 DATASET = REPO / "datasets" / "geopolitical"
 SOURCES = DATASET / "sources"
 

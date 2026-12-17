@@ -2,7 +2,7 @@
 """Scaffold a new dataset folder.
 
 Usage:
-    python scripts/new_dataset.py <dataset-id> --title "Human title" [--description "..."]
+    python src/build/new_dataset.py <dataset-id> --title "Human title" [--description "..."]
 
 Creates datasets/<dataset-id>/ with datapackage.json, an empty data.csv,
 a dictionary.csv with the header row, CHANGELOG.md, and schema.json.
@@ -16,8 +16,8 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "scripts"))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # src/build/
 from build_schema import build as build_schema  # noqa: E402
 
 # Full license entries for the common choices; any other SPDX id gets a generic entry.
@@ -79,8 +79,8 @@ def main(argv=None) -> int:
     (d / "CHANGELOG.md").write_text(f"# Changelog — {args.dataset_id}\n\nVersions are dates (`YYYY-MM-DD`). Newest first.\n\n## {today}\n\n- Initial release.\n", encoding="utf-8")
     build_schema(d)
     print(f"created datasets/{args.dataset_id}/ — fill in data.csv, dictionary.csv and datapackage.json, then run:\n"
-          f"  python scripts/build_schema.py datasets/{args.dataset_id}\n"
-          f"  python scripts/validate.py datasets/{args.dataset_id}")
+          f"  python src/build/build_schema.py datasets/{args.dataset_id}\n"
+          f"  python src/validate/validate.py datasets/{args.dataset_id}")
     return 0
 
 

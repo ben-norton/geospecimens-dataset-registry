@@ -2,9 +2,9 @@
 """Stamp a dataset for release: set version/modified, compute file hashes and sizes.
 
 Usage:
-    python scripts/stamp.py datasets/<dataset-id>                 # version = today (UTC)
-    python scripts/stamp.py datasets/<dataset-id> --version 2026-12-11
-    python scripts/stamp.py datasets/<dataset-id> --check         # verify hashes only, no writes
+    python src/load/stamp.py datasets/<dataset-id>                 # version = today (UTC)
+    python src/load/stamp.py datasets/<dataset-id> --version 2026-12-11
+    python src/load/stamp.py datasets/<dataset-id> --check         # verify hashes only, no writes
 
 What it does to datapackage.json:
   * sets "version" to the date given (or today), and "modified" to now (UTC)
@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
 
     version = args.version
     if args.bump and not version:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "validate"))
         from check_versions import latest_tag_version, version_key  # noqa: E402
         current = str(json.loads((d / "datapackage.json").read_text(encoding="utf-8")).get("version", ""))
         last = latest_tag_version(d.name)

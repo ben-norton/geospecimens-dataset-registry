@@ -7,7 +7,7 @@ Versions are dates (`YYYY-MM-DD`). Newest first.
 - Initial release: 3,977 rows, one per interval per timescale; 2,735 distinct intervals (`uuid`) in 119
   timescales (`title`) of 7 publishers, grouped into 8 timescale groups.
 - Transformed from the GeoSpecimens registry export `geologic_timescale_intervals_202612141605.csv`
-  (kept in `sources/`) by `scripts/prepare_geologic_timescales.py`: an integer `id` column was prepended
+  (kept in `sources/`) by `src/transform/prepare_geologic_timescales.py`: an integer `id` column was prepended
   as the row key, because `uuid` repeats for intervals that belong to several timescales; the case variants
   `subage`, `subepoch` and `Sub-Epoch` of `interval_rank` were normalised to `Subage` and `Subepoch`
   (82 rows). All other values are as exported.

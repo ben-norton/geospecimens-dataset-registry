@@ -1,0 +1,94 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,geospecimens-vocabularies,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,GeoSpecimens SKOS Vocabularies,
+Dataset,dct:description,http://purl.org/dc/terms/description,"The concepts of the 7 SKOS concept schemes published by GeoSpecimens at kos.geospecimens.org that the Swiss Geological Collections Portal import schema binds columns and assertion values to, in one table of 104 concepts: Aggregate Form (26); Geological Material Assertion Types (17); Geological Specimen Material Category (16); Geological Specimen Name Type (19); Hazard Types (6); Luster (12); Specimen Part Proportion (8). One row per concept with its labels, notation, definition, notes, sources, registration status, hierarchical and mapping relations (IRIs, pipe-separated); filter on `vocabulary` to work with one scheme. Vocabulary versions as published on 2026-12-14. The vocabularies themselves are maintained on kos.geospecimens.org (Turtle, JSON-LD, CSV); this package is their tabular snapshot for reconciliation.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,SKOS,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,controlled vocabulary,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,luster,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,aggregate form,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,hazard,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,material category,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,name type,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,assertion types,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,mineralogy,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-24,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:29Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://kos.geospecimens.org,"GeoSpecimens Knowledge Organization Systems (kos.geospecimens.org): the seven vocabularies named in the dictionary, each at /def/<scheme>"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://kos.geospecimens.org/data/vocabs.json,"vocab-processor exports of the schemes (one CSV per scheme) and vocabulary_inventory.csv of 2026-12-14, kept in sources/"
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). GeoSpecimens SKOS Vocabularies (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Vocabularies by GeoSpecimens, CC BY 4.0; the Geological Material Assertion Types were developed by the TDWG Mineralogy Extension Task Group.",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-24,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial package: 104 concepts of 7 SKOS concept schemes of kos.geospecimens.org, as published on 2026-12-14: Aggregate Form (26); Geological Material Assertion Types (17); Geological Specimen Material Category (16); Geological Specimen Name Type (19); Hazard Types (6); Luster (12); Specimen Part Proportion (8). Built from the per-scheme CSV exports and `vocabulary_inventory.csv` in `sources/` by `src/transform/prepare_geospecimens_vocabularies.py`, which stacks them with a `vocabulary` column (the scheme's name) and prepends an integer `id`; the export's `id`, the concept's local identifier, is `concept_id`. The byte order mark of the exports is dropped. No value was changed; multi-valued cells keep the exports' `|` separator. Until this package the exports were held as `data/authorities/vocabularies/<scheme>.csv` in the ch-geo-portal pipelines.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/geospecimens-vocabularies,geospecimens-vocabularies in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geospecimens-vocabularies/2026-12-24,release geospecimens-vocabularies 2026-12-24
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/geospecimens-vocabularies/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=geospecimens-vocabularies,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,geospecimens-vocabularies/2026-12-24/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geospecimens-vocabularies/2026-12-24,release geospecimens-vocabularies 2026-12-24
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geospecimens-vocabularies/2026-12-24/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,76100,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,fcb4389ab364705177e6772539c8ba4533fa0d7d3c72ee27d5fd908c210d33d7,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:29Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,geospecimens-vocabularies/2026-12-24/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it by src/build/build_schema.py.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geospecimens-vocabularies/2026-12-24,release geospecimens-vocabularies 2026-12-24
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geospecimens-vocabularies/2026-12-24/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,9278,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,f4e8355b0adf4fea089f05317d0a23bb1a8face7b2eb7ac0a41da916065ce0be,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:29Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,geospecimens-vocabularies/2026-12-24/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geospecimens-vocabularies/2026-12-24,release geospecimens-vocabularies 2026-12-24
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geospecimens-vocabularies/2026-12-24/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,19187,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:29Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,geospecimens-vocabularies/2026-12-24/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/geospecimens-vocabularies/2026-12-24,release geospecimens-vocabularies 2026-12-24
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/geospecimens-vocabularies/2026-12-24/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8363,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://creativecommons.org/licenses/by/4.0/,Creative Commons Attribution 4.0
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:29Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-24,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:29Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/geospecimens-vocabularies/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by src/build/build_dcat_metadata.py from datapackage.json; do not edit.,

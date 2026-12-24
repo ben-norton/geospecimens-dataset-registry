@@ -1,0 +1,8 @@
+Meteoritical Bulletin Database - terms
+
+The Meteoritical Bulletin Database (https://www.lpi.usra.edu/meteor/) is published by The Meteoritical
+Society and hosted by the Lunar and Planetary Institute. At the time of this package the publisher states no
+license for redistribution of the Database as a whole; individual records are cited as
+'Meteoritical Bulletin Database, The Meteoritical Society'. Until the terms are confirmed the data table
+(data.csv) of this package is kept out of the git repository and of every release and tracked with DVC for the
+registry's own use. The metadata, dictionary and schema in this folder describe the table and are CC BY 4.0.

@@ -1,0 +1,721 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "iso3166_numeric",
+      "type": "integer",
+      "title": "ISO 3166-1 numeric",
+      "description": "Three-digit numeric code of the country or territory (ISO 3166-1 numeric, the UN M49 code), without leading zeros. The row key of this file.",
+      "example": "756",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "iso3166_a2",
+      "type": "string",
+      "title": "ISO 3166-1 alpha-2",
+      "description": "Two-letter code of the country or territory (ISO 3166-1 alpha-2), upper case.",
+      "example": "CH",
+      "mapping": {
+        "note": "The source has lower case."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "iso3166_a3",
+      "type": "string",
+      "title": "ISO 3166-1 alpha-3",
+      "description": "Three-letter code of the country or territory (ISO 3166-1 alpha-3), upper case.",
+      "example": "CHE",
+      "mapping": {
+        "note": "The source has lower case."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "ar",
+      "type": "string",
+      "title": "Name (Arabic)",
+      "description": "Short name of the country or territory in Arabic (language code ar), as published by world_countries. Every row has a value.",
+      "example": "سويسرا",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Arabic."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "bg",
+      "type": "string",
+      "title": "Name (Bulgarian)",
+      "description": "Short name of the country or territory in Bulgarian (language code bg), as published by world_countries. Every row has a value.",
+      "example": "Швейцария",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Bulgarian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "br",
+      "type": "string",
+      "title": "Name (Breton)",
+      "description": "Short name of the country or territory in Breton (language code br), as published by world_countries. Every row has a value.",
+      "example": "Suis",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Breton."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "cs",
+      "type": "string",
+      "title": "Name (Czech)",
+      "description": "Short name of the country or territory in Czech (language code cs), as published by world_countries. Every row has a value.",
+      "example": "Švýcarsko",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Czech."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "da",
+      "type": "string",
+      "title": "Name (Danish)",
+      "description": "Short name of the country or territory in Danish (language code da), as published by world_countries. Every row has a value.",
+      "example": "Schweiz",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Danish."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "de",
+      "type": "string",
+      "title": "Name (German)",
+      "description": "Short name of the country or territory in German (language code de), as published by world_countries. Every row has a value.",
+      "example": "Schweiz",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in German."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "el",
+      "type": "string",
+      "title": "Name (Greek)",
+      "description": "Short name of the country or territory in Greek (language code el), as published by world_countries. Every row has a value.",
+      "example": "Ελβετία",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Greek."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "en",
+      "type": "string",
+      "title": "Name (English)",
+      "description": "Short name of the country or territory in English (language code en), as published by world_countries. Every row has a value.",
+      "example": "Switzerland",
+      "mapping": {
+        "term": "dwc:country",
+        "iri": "http://rs.tdwg.org/dwc/terms/country",
+        "standard": "Darwin Core",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "eo",
+      "type": "string",
+      "title": "Name (Esperanto)",
+      "description": "Short name of the country or territory in Esperanto (language code eo), as published by world_countries. Every row has a value.",
+      "example": "Svislando",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Esperanto."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "es",
+      "type": "string",
+      "title": "Name (Spanish)",
+      "description": "Short name of the country or territory in Spanish (language code es), as published by world_countries. Every row has a value.",
+      "example": "Suiza",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Spanish."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "et",
+      "type": "string",
+      "title": "Name (Estonian)",
+      "description": "Short name of the country or territory in Estonian (language code et), as published by world_countries. Every row has a value.",
+      "example": "Šveits",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Estonian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "eu",
+      "type": "string",
+      "title": "Name (Basque)",
+      "description": "Short name of the country or territory in Basque (language code eu), as published by world_countries. Every row has a value.",
+      "example": "Suitza",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Basque."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fa",
+      "type": "string",
+      "title": "Name (Persian)",
+      "description": "Short name of the country or territory in Persian (language code fa), as published by world_countries. Every row has a value.",
+      "example": "سوئیس",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Persian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fi",
+      "type": "string",
+      "title": "Name (Finnish)",
+      "description": "Short name of the country or territory in Finnish (language code fi), as published by world_countries. Every row has a value.",
+      "example": "Sveitsi",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Finnish."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fr",
+      "type": "string",
+      "title": "Name (French)",
+      "description": "Short name of the country or territory in French (language code fr), as published by world_countries. Every row has a value.",
+      "example": "Suisse",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in French."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "hr",
+      "type": "string",
+      "title": "Name (Croatian)",
+      "description": "Short name of the country or territory in Croatian (language code hr), as published by world_countries. Every row has a value.",
+      "example": "Švicarska",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Croatian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "hu",
+      "type": "string",
+      "title": "Name (Hungarian)",
+      "description": "Short name of the country or territory in Hungarian (language code hu), as published by world_countries. Every row has a value.",
+      "example": "Svájc",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Hungarian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "hy",
+      "type": "string",
+      "title": "Name (Armenian)",
+      "description": "Short name of the country or territory in Armenian (language code hy), as published by world_countries. Every row has a value.",
+      "example": "Շվեյցարիա",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Armenian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "it",
+      "type": "string",
+      "title": "Name (Italian)",
+      "description": "Short name of the country or territory in Italian (language code it), as published by world_countries. Every row has a value.",
+      "example": "Svizzera",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Italian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ja",
+      "type": "string",
+      "title": "Name (Japanese)",
+      "description": "Short name of the country or territory in Japanese (language code ja), as published by world_countries. Every row has a value.",
+      "example": "スイス",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Japanese."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ko",
+      "type": "string",
+      "title": "Name (Korean)",
+      "description": "Short name of the country or territory in Korean (language code ko), as published by world_countries. Every row has a value.",
+      "example": "스위스",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Korean."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "lt",
+      "type": "string",
+      "title": "Name (Lithuanian)",
+      "description": "Short name of the country or territory in Lithuanian (language code lt), as published by world_countries. Every row has a value.",
+      "example": "Šveicarija",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Lithuanian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nl",
+      "type": "string",
+      "title": "Name (Dutch)",
+      "description": "Short name of the country or territory in Dutch (language code nl), as published by world_countries. Every row has a value.",
+      "example": "Zwitserland",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Dutch."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "no",
+      "type": "string",
+      "title": "Name (Norwegian)",
+      "description": "Short name of the country or territory in Norwegian (language code no), as published by world_countries. Every row has a value.",
+      "example": "Sveits",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Norwegian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "pl",
+      "type": "string",
+      "title": "Name (Polish)",
+      "description": "Short name of the country or territory in Polish (language code pl), as published by world_countries. Every row has a value.",
+      "example": "Szwajcaria",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Polish."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "pt",
+      "type": "string",
+      "title": "Name (Portuguese)",
+      "description": "Short name of the country or territory in Portuguese (language code pt), as published by world_countries. Every row has a value.",
+      "example": "Suíça",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Portuguese."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ro",
+      "type": "string",
+      "title": "Name (Romanian)",
+      "description": "Short name of the country or territory in Romanian (language code ro), as published by world_countries. Every row has a value.",
+      "example": "Elveția",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Romanian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ru",
+      "type": "string",
+      "title": "Name (Russian)",
+      "description": "Short name of the country or territory in Russian (language code ru), as published by world_countries. Every row has a value.",
+      "example": "Швейцария",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Russian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "sk",
+      "type": "string",
+      "title": "Name (Slovak)",
+      "description": "Short name of the country or territory in Slovak (language code sk), as published by world_countries. Every row has a value.",
+      "example": "Švajčiarsko",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Slovak."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "sl",
+      "type": "string",
+      "title": "Name (Slovenian)",
+      "description": "Short name of the country or territory in Slovenian (language code sl), as published by world_countries. Every row has a value.",
+      "example": "Švica",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Slovenian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "sr",
+      "type": "string",
+      "title": "Name (Serbian)",
+      "description": "Short name of the country or territory in Serbian (language code sr), as published by world_countries. Every row has a value.",
+      "example": "Švajcarska",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Serbian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "sv",
+      "type": "string",
+      "title": "Name (Swedish)",
+      "description": "Short name of the country or territory in Swedish (language code sv), as published by world_countries. Every row has a value.",
+      "example": "Schweiz",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Swedish."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "th",
+      "type": "string",
+      "title": "Name (Thai)",
+      "description": "Short name of the country or territory in Thai (language code th), as published by world_countries. Every row has a value.",
+      "example": "สวิตเซอร์แลนด์",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Thai."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "tr",
+      "type": "string",
+      "title": "Name (Turkish)",
+      "description": "Short name of the country or territory in Turkish (language code tr), as published by world_countries. Every row has a value.",
+      "example": "İsviçre",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Turkish."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "uk",
+      "type": "string",
+      "title": "Name (Ukrainian)",
+      "description": "Short name of the country or territory in Ukrainian (language code uk), as published by world_countries. Every row has a value.",
+      "example": "Швейцарія",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Ukrainian."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "zh",
+      "type": "string",
+      "title": "Name (Chinese (Simplified))",
+      "description": "Short name of the country or territory in Chinese (Simplified) (language code zh), as published by world_countries. Every row has a value.",
+      "example": "瑞士",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Chinese (Simplified)."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "zh_tw",
+      "type": "string",
+      "title": "Name (Chinese (Traditional, Taiwan))",
+      "description": "Short name of the country or territory in Chinese (Traditional, Taiwan) (language code zh-tw), as published by world_countries. Every row has a value.",
+      "example": "瑞士",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "close",
+        "note": "Label in Chinese (Traditional, Taiwan)."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    }
+  ],
+  "primaryKey": [
+    "iso3166_numeric"
+  ]
+}

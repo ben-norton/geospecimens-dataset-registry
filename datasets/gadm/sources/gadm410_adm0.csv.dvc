@@ -1,0 +1,5 @@
+outs:
+- md5: 3e1f074e4b606277c79b397443eacdc8
+  size: 5671
+  hash: md5
+  path: gadm410_adm0.csv

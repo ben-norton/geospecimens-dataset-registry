@@ -1,0 +1,599 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "integer",
+      "title": "Identifier",
+      "description": "Sequential integer identifying the row in this file: the concepts of each vocabulary in the order of the export, vocabularies in the order of the inventory. The row key of this file.",
+      "example": "1",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "Dataset-scoped identifier."
+      },
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "minimum": 1
+      }
+    },
+    {
+      "name": "vocabulary",
+      "type": "string",
+      "title": "Vocabulary",
+      "description": "Name of the SKOS concept scheme the concept belongs to, as the inventory of kos.geospecimens.org names it (snake case): aggregate_form, geological_material_assertion_types, geological_specimen_material_category, geological_specimen_name_type, hazard_types, luster, specimen_part_proportion. Filter on it to work with one vocabulary; inScheme carries the scheme's URI.",
+      "example": "luster",
+      "mapping": {
+        "term": "skos:inScheme",
+        "iri": "http://www.w3.org/2004/02/skos/core#inScheme",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Name of the scheme; the URI is in inScheme."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "aggregate_form",
+          "geological_material_assertion_types",
+          "geological_specimen_material_category",
+          "geological_specimen_name_type",
+          "hazard_types",
+          "luster",
+          "specimen_part_proportion"
+        ]
+      }
+    },
+    {
+      "name": "concept_id",
+      "type": "string",
+      "title": "Concept id",
+      "description": "Local identifier of the concept within its scheme (the last path segment of uri, camel case or kebab case as published). Unique within a vocabulary, not across vocabularies.",
+      "example": "waxy",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "close"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "uri",
+      "type": "string",
+      "title": "Concept URI",
+      "description": "IRI of the concept on kos.geospecimens.org; resolves to the concept's page and RDF. Unique.",
+      "format": "uri",
+      "example": "https://kos.geospecimens.org/def/luster/waxy",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "The concept's IRI."
+      },
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "title": "Preferred label",
+      "description": "Preferred label of the concept in English.",
+      "example": "Waxy",
+      "mapping": {
+        "term": "skos:prefLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "altLabel",
+      "type": "string",
+      "title": "Alternative labels",
+      "description": "Alternative labels (synonyms, other spellings), separated by |.",
+      "example": "Twinning type|twinning description",
+      "mapping": {
+        "term": "skos:altLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Pipe-separated list."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "hiddenLabel",
+      "type": "string",
+      "title": "Hidden labels",
+      "description": "Hidden labels (misspellings, forms kept for search), separated by |.",
+      "mapping": {
+        "term": "skos:hiddenLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#hiddenLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Pipe-separated list."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "notation",
+      "type": "string",
+      "title": "Notation",
+      "description": "Notation of the concept in its scheme (a code, camel case).",
+      "example": "waxy",
+      "mapping": {
+        "term": "skos:notation",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "identifier",
+      "type": "string",
+      "title": "Identifier (dcterms)",
+      "description": "An identifier from another system, where the publisher gives one. Empty in this version.",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "definition",
+      "type": "string",
+      "title": "Definition",
+      "description": "Definition of the concept.",
+      "example": "A luster resembling that of wax, giving the mineral a soft, slightly matte sheen, as seen in chalcedony.",
+      "mapping": {
+        "term": "skos:definition",
+        "iri": "http://www.w3.org/2004/02/skos/core#definition",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "scopeNote",
+      "type": "string",
+      "title": "Scope note",
+      "description": "Scope note: what the concept covers and does not cover.",
+      "mapping": {
+        "term": "skos:scopeNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#scopeNote",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "usageNote",
+      "type": "string",
+      "title": "Usage note",
+      "description": "Guidance on how to apply the concept.",
+      "mapping": {
+        "term": "skos:note",
+        "iri": "http://www.w3.org/2004/02/skos/core#note",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Publisher's usage note."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "example",
+      "type": "string",
+      "title": "Example",
+      "description": "Example of the concept's use or of a value.",
+      "mapping": {
+        "term": "skos:example",
+        "iri": "http://www.w3.org/2004/02/skos/core#example",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "title": "Note",
+      "description": "General note.",
+      "mapping": {
+        "term": "skos:note",
+        "iri": "http://www.w3.org/2004/02/skos/core#note",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "historyNote",
+      "type": "string",
+      "title": "History note",
+      "description": "Note on the concept's history in the scheme.",
+      "mapping": {
+        "term": "skos:historyNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#historyNote",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "changeNote",
+      "type": "string",
+      "title": "Change note",
+      "description": "Note on a change made to the concept.",
+      "mapping": {
+        "term": "skos:changeNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#changeNote",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "editorialNote",
+      "type": "string",
+      "title": "Editorial note",
+      "description": "Note for the editors of the scheme.",
+      "mapping": {
+        "term": "skos:editorialNote",
+        "iri": "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "provenance",
+      "type": "string",
+      "title": "Provenance",
+      "description": "Statement of the concept's provenance.",
+      "mapping": {
+        "term": "dcterms:provenance",
+        "iri": "http://purl.org/dc/terms/provenance",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "title": "Source",
+      "description": "Reference the definition or concept was taken from (a citation or URL).",
+      "example": "Wenk, H.-R., & Bulakh, A. (2016). Minerals: Their constitution and origin (2nd ed.). Cambridge University Press.",
+      "mapping": {
+        "term": "dcterms:source",
+        "iri": "http://purl.org/dc/terms/source",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "isDefinedBy",
+      "type": "string",
+      "title": "Is defined by",
+      "description": "IRI of the resource that defines the concept, where given. Empty in this version.",
+      "format": "uri",
+      "mapping": {
+        "term": "rdfs:isDefinedBy",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
+        "standard": "RDF Schema",
+        "match": "exact"
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "coreContentNote",
+      "type": "string",
+      "title": "Core content note",
+      "description": "Publisher's note on the core content the concept denotes (Geological Specimen Material Category).",
+      "mapping": {
+        "note": "Publisher-specific property of kos.geospecimens.org."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "additionalContentNote",
+      "type": "string",
+      "title": "Additional content note",
+      "description": "Publisher's note on additional content the concept admits.",
+      "mapping": {
+        "note": "Publisher-specific property of kos.geospecimens.org."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "inclusionNote",
+      "type": "string",
+      "title": "Inclusion note",
+      "description": "Publisher's note on what the concept includes.",
+      "mapping": {
+        "note": "Publisher-specific property of kos.geospecimens.org."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "exclusionNote",
+      "type": "string",
+      "title": "Exclusion note",
+      "description": "Publisher's note on what the concept excludes.",
+      "mapping": {
+        "note": "Publisher-specific property of kos.geospecimens.org."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "title": "Status",
+      "description": "IRI of the concept's registration status in the Registry Status vocabulary (stable, deprecated, superseded, ...).",
+      "format": "uri",
+      "example": "https://linked.data.gov.au/def/reg-statuses/stable",
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "modified",
+      "type": "date",
+      "title": "Modified",
+      "description": "Date the concept was last modified (ISO 8601).",
+      "example": "2026-12-14",
+      "mapping": {
+        "term": "dcterms:modified",
+        "iri": "http://purl.org/dc/terms/modified",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:date"
+    },
+    {
+      "name": "replacedBy",
+      "type": "string",
+      "title": "Replaced by",
+      "description": "IRI of the concept that replaces this one, for superseded concepts.",
+      "format": "uri",
+      "mapping": {
+        "term": "dcterms:isReplacedBy",
+        "iri": "http://purl.org/dc/terms/isReplacedBy",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "isMaterialAggregate",
+      "type": "boolean",
+      "title": "Is material aggregate",
+      "description": "Whether the concept denotes an aggregate of material (Aggregate Form vocabulary only); true or false, empty for the other vocabularies.",
+      "example": "true",
+      "mapping": {
+        "note": "Vocabulary-specific flag."
+      },
+      "xsdType": "xsd:boolean"
+    },
+    {
+      "name": "broader",
+      "type": "string",
+      "title": "Broader",
+      "description": "IRIs of the broader concepts, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:broader",
+        "iri": "http://www.w3.org/2004/02/skos/core#broader",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "narrower",
+      "type": "string",
+      "title": "Narrower",
+      "description": "IRIs of the narrower concepts, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:narrower",
+        "iri": "http://www.w3.org/2004/02/skos/core#narrower",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "related",
+      "type": "string",
+      "title": "Related",
+      "description": "IRIs of related concepts, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:related",
+        "iri": "http://www.w3.org/2004/02/skos/core#related",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "specializes",
+      "type": "string",
+      "title": "Specializes",
+      "description": "IRIs of the concepts this one specializes (publisher's property). Empty in this version.",
+      "format": "uri",
+      "mapping": {
+        "note": "Publisher-specific property."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "generalizes",
+      "type": "string",
+      "title": "Generalizes",
+      "description": "IRIs of the concepts this one generalizes (publisher's property). Empty in this version.",
+      "format": "uri",
+      "mapping": {
+        "note": "Publisher-specific property."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "memberOf",
+      "type": "string",
+      "title": "Member of",
+      "description": "IRIs of the collections the concept is a member of. Empty in this version.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:member",
+        "iri": "http://www.w3.org/2004/02/skos/core#member",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Inverse direction of skos:member."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "exactMatch",
+      "type": "string",
+      "title": "Exact match",
+      "description": "IRIs of exactly matching concepts in other vocabularies, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:exactMatch",
+        "iri": "http://www.w3.org/2004/02/skos/core#exactMatch",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "closeMatch",
+      "type": "string",
+      "title": "Close match",
+      "description": "IRIs of closely matching concepts in other vocabularies, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:closeMatch",
+        "iri": "http://www.w3.org/2004/02/skos/core#closeMatch",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "broadMatch",
+      "type": "string",
+      "title": "Broad match",
+      "description": "IRIs of broader concepts in other vocabularies, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:broadMatch",
+        "iri": "http://www.w3.org/2004/02/skos/core#broadMatch",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "narrowMatch",
+      "type": "string",
+      "title": "Narrow match",
+      "description": "IRIs of narrower concepts in other vocabularies, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:narrowMatch",
+        "iri": "http://www.w3.org/2004/02/skos/core#narrowMatch",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "relatedMatch",
+      "type": "string",
+      "title": "Related match",
+      "description": "IRIs of related concepts in other vocabularies, separated by |.",
+      "format": "uri",
+      "mapping": {
+        "term": "skos:relatedMatch",
+        "iri": "http://www.w3.org/2004/02/skos/core#relatedMatch",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "URIs separated by |."
+      },
+      "xsdType": "xsd:anyURI"
+    },
+    {
+      "name": "isTopConcept",
+      "type": "boolean",
+      "title": "Is top concept",
+      "description": "Whether the concept is a top concept of its scheme (true/false).",
+      "example": "true",
+      "mapping": {
+        "term": "skos:topConceptOf",
+        "iri": "http://www.w3.org/2004/02/skos/core#topConceptOf",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Boolean flag standing for the topConceptOf relation."
+      },
+      "xsdType": "xsd:boolean",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "inScheme",
+      "type": "string",
+      "title": "In scheme",
+      "description": "IRI of the concept scheme the concept belongs to.",
+      "format": "uri",
+      "example": "https://kos.geospecimens.org/def/luster",
+      "mapping": {
+        "term": "skos:inScheme",
+        "iri": "http://www.w3.org/2004/02/skos/core#inScheme",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true
+      }
+    }
+  ],
+  "primaryKey": [
+    "id"
+  ]
+}

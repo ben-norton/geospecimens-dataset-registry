@@ -1,0 +1,229 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "gadm",
+  "title": "GADM 4.1 Administrative Areas",
+  "description": "Administrative units of the Database of Global Administrative Areas (GADM), version 4.1, in one table linked by parent_id: 263 countries (level 0), 3,660 first-order divisions (level 1, with their local and English type, ISO 3166-2 code and alternate names), 47,216 second-order (level 2) and 144,192 third-order divisions (level 3). Filter on `level` to work with one level; follow parent_id upwards for the containing unit. The attribute table only: no geometry. Built from the four per-level exports of the GADM 4.1 geopackage made for the Swiss Geological Collections Portal pipeline. GADM allows academic and other non-commercial use only and no redistribution without permission: data.csv and the exports in sources/ are tracked with DVC and are not in the git repository or any release.",
+  "version": "2026-12-24",
+  "created": "2026-12-24T22:08:16Z",
+  "modified": "2026-12-24T22:09:06Z",
+  "homepage": "https://github.com/geospecimens/geospecimens-dataset-registry",
+  "keywords": [
+    "administrative divisions",
+    "countries",
+    "states",
+    "provinces",
+    "districts",
+    "municipalities",
+    "GADM",
+    "gazetteer",
+    "geopolitical",
+    "geospecimens"
+  ],
+  "licenses": [
+    {
+      "name": "GADM-license",
+      "path": "https://gadm.org/license.html",
+      "title": "GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Ben Norton",
+      "roles": [
+        "creator",
+        "publisher"
+      ],
+      "organization": "geospecimens.org"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GADM, Database of Global Administrative Areas, version 4.1 (July 2022)",
+      "path": "https://gadm.org/data.html"
+    },
+    {
+      "title": "Per-level exports gadm410_adm0.csv .. gadm410_adm3.csv of the GADM 4.1 geopackage, made for the ch-geo-portal pipeline (kept in sources/, DVC)",
+      "path": "https://github.com/swiss-geo-portal"
+    }
+  ],
+  "citation": "Norton, B. (2026). GADM 4.1 Administrative Areas (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: GADM (https://gadm.org).",
+  "resources": [
+    {
+      "name": "data",
+      "path": "data.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ","
+      },
+      "schema": "schema.json",
+      "bytes": 14985973,
+      "hash": "sha256:ea0b6b6131090884960f91d073931aed00b0293e216ba0ad288b2e2f28375cfc"
+    },
+    {
+      "name": "dictionary",
+      "path": "dictionary.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Data dictionary for data.csv; schema.json is generated from it by src/build/build_schema.py.",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "field",
+            "type": "string",
+            "title": "Field name",
+            "description": "Column name exactly as it appears in the data file header.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "title": "Title",
+            "description": "Human-readable label."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": "Description",
+            "description": "What the field means, units, how it was derived.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "title": "Type",
+            "description": "Table Schema type.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "date",
+                "datetime",
+                "time",
+                "year",
+                "yearmonth",
+                "duration",
+                "geopoint",
+                "geojson",
+                "array",
+                "object",
+                "any"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "title": "Format",
+            "description": "Table Schema format for the type (e.g. 'default', 'uri', 'email', or a strptime pattern for dates)."
+          },
+          {
+            "name": "constraints_required",
+            "type": "boolean",
+            "title": "Required",
+            "description": "true if every row must have a value."
+          },
+          {
+            "name": "constraints_unique",
+            "type": "boolean",
+            "title": "Unique",
+            "description": "true if values must be unique across rows."
+          },
+          {
+            "name": "constraints_enum",
+            "type": "string",
+            "title": "Allowed values",
+            "description": "Pipe-separated list of allowed values."
+          },
+          {
+            "name": "constraints_minimum",
+            "type": "string",
+            "title": "Minimum",
+            "description": "Minimum value (numbers, dates)."
+          },
+          {
+            "name": "constraints_maximum",
+            "type": "string",
+            "title": "Maximum",
+            "description": "Maximum value (numbers, dates)."
+          },
+          {
+            "name": "example",
+            "type": "string",
+            "title": "Example",
+            "description": "An example value."
+          },
+          {
+            "name": "references",
+            "type": "string",
+            "title": "References",
+            "description": "Foreign key target as <resource>.<field>. Use self.id for a recursive self join (parent_id -> id)."
+          },
+          {
+            "name": "xsd_datatype",
+            "type": "string",
+            "title": "XSD datatype",
+            "description": "XSD datatype to use when the field is serialized as RDF (e.g. xsd:string, xsd:anyURI, xsd:integer)."
+          },
+          {
+            "name": "qualified_term",
+            "type": "string",
+            "title": "Qualified term",
+            "description": "Prefixed name of the standard term this field maps to (e.g. dwc:taxonRank, skos:prefLabel)."
+          },
+          {
+            "name": "qualified_term_iri",
+            "type": "string",
+            "title": "Term IRI",
+            "description": "Full IRI of the mapped term.",
+            "format": "uri"
+          },
+          {
+            "name": "qualified_term_standard",
+            "type": "string",
+            "title": "Term standard",
+            "description": "Name and version of the standard that defines the mapped term."
+          },
+          {
+            "name": "mapping_match",
+            "type": "string",
+            "title": "Mapping match",
+            "description": "Strength of the mapping (SKOS-style).",
+            "constraints": {
+              "enum": [
+                "exact",
+                "close",
+                "analogous",
+                "approximate",
+                "none"
+              ]
+            }
+          },
+          {
+            "name": "mapping_note",
+            "type": "string",
+            "title": "Mapping note",
+            "description": "How the mapping should be read, and any caveats."
+          }
+        ],
+        "primaryKey": [
+          "field"
+        ]
+      },
+      "bytes": 3670,
+      "hash": "sha256:3428da53c8f7eb6ec5ababe0470e6a3e2ef79965b6bc681357fb17d99602dae3"
+    }
+  ]
+}

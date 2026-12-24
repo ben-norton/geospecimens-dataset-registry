@@ -184,5 +184,5 @@ cython_debug/
 .idea
 .idea/
 
-# Large source exports are tracked with DVC (see *.dvc files); DVC writes its own .gitignore next to each
-/datasets/metsocbulletin/
+# Large or license-restricted data files are tracked with DVC (see *.dvc files): gk500/sources, gadm (data.csv
+# and sources), metsocbulletin (data.csv). DVC writes its own .gitignore next to each; nothing to list here.

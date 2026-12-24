@@ -1,0 +1,497 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "code",
+      "type": "integer",
+      "title": "Record number",
+      "description": "Record number of the meteorite in the Meteoritical Bulletin Database (the `code` parameter of its URL). The row key of this file.",
+      "example": "1",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact"
+      },
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "minimum": 1
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "description": "Name of the meteorite as the Nomenclature Committee of the Meteoritical Society approved it, or the name under which a provisional, doubtful or pseudo entry is listed. Unique in practice but not declared so: the export is taken as published.",
+      "example": "Aachen",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "title": "Status",
+      "description": "Status of the entry in the Database: Official 79,825, Provisional 6,185, Pseudo 299, Doubtful 193, Crater 190, Relict 99 and others. Official entries are approved names; Provisional names await approval; Doubtful and Pseudo entries are not confirmed meteorites.",
+      "example": "Official",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": "URL",
+      "description": "URL of the record on the Meteoritical Bulletin Database.",
+      "format": "uri",
+      "example": "https://www.lpi.usra.edu/meteor/metbull.cfm?code=1",
+      "xsdType": "xsd:anyURI",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "abbreviation",
+      "type": "string",
+      "title": "Abbreviation",
+      "description": "Official abbreviation of the name, or the sentence 'There is no official abbreviation for this meteorite.'",
+      "example": "There is no official abbreviation for this meteorite.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "observed_fall",
+      "type": "string",
+      "title": "Observed fall",
+      "description": "Whether the fall was observed (Yes: a fall) or the meteorite was found later (No: a find), with the Database's qualifications.",
+      "example": "Yes",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "No",
+          "No, but it is possible",
+          "No, it is doubtful that it is a fall",
+          "Yes",
+          "Yes, confirmed fall",
+          "Yes, probable fall"
+        ]
+      }
+    },
+    {
+      "name": "year_fell",
+      "type": "string",
+      "title": "Year of fall",
+      "description": "Year of the observed fall, as given (text; may carry a qualifier).",
+      "example": "1880",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "title": "Country",
+      "description": "Country of the fall or find, as the record header gives it.",
+      "example": "Germany",
+      "mapping": {
+        "term": "dwc:country",
+        "iri": "http://rs.tdwg.org/dwc/terms/country",
+        "standard": "Darwin Core",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "mass",
+      "type": "string",
+      "title": "Mass (text)",
+      "description": "Total known mass as the record header gives it, with unit (21 g, 3.5 kg).",
+      "example": "21 g",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "year_found",
+      "type": "string",
+      "title": "Year found",
+      "description": "Year the meteorite was found, as given (text; may carry a qualifier).",
+      "example": "1990",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "planet",
+      "type": "string",
+      "title": "Planet",
+      "description": "Body on which the meteorite was found, for non-terrestrial finds; empty for Earth.",
+      "example": "Mars",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "enum": [
+          "Mars",
+          "Moon"
+        ]
+      }
+    },
+    {
+      "name": "year_of_probable_fall",
+      "type": "integer",
+      "title": "Year of probable fall",
+      "description": "Year of the probable fall, for finds whose fall is inferred.",
+      "example": "1908",
+      "xsdType": "xsd:integer"
+    },
+    {
+      "name": "age",
+      "type": "string",
+      "title": "Age",
+      "description": "Age statement given in the record (terrestrial age or other), as text.",
+      "example": "Terrestrial age 1,000 years",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "alternate_name",
+      "type": "string",
+      "title": "Alternate names",
+      "description": "Alternative names (synonyms, former names) of the meteorite, separated by ; or |.",
+      "mapping": {
+        "term": "skos:altLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "standard": "SKOS",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "alternate_abbreviation",
+      "type": "string",
+      "title": "Alternate abbreviations",
+      "description": "Abbreviations of the alternate names, in the same order.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classification_recommended",
+      "type": "string",
+      "title": "Recommended classification",
+      "description": "The Database's current recommended classification (L5, Iron, IAB-sLL, Eucrite-mmict).",
+      "example": "L5",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "classification_1",
+      "type": "string",
+      "title": "Classification 1",
+      "description": "Classification as given by the first source listed in the record.",
+      "example": "L5",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source_1",
+      "type": "string",
+      "title": "Source 1",
+      "description": "The first source (bulletin, catalogue or database) listed for the classification.",
+      "example": "Meteoritical Bulletin, MB 78 (1995)",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classification_2",
+      "type": "string",
+      "title": "Classification 2",
+      "description": "Classification as given by the second source listed in the record.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source_2",
+      "type": "string",
+      "title": "Source 2",
+      "description": "The second source (bulletin, catalogue or database) listed for the classification.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classification_3",
+      "type": "string",
+      "title": "Classification 3",
+      "description": "Classification as given by the third source listed in the record.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source_3",
+      "type": "string",
+      "title": "Source 3",
+      "description": "The third source (bulletin, catalogue or database) listed for the classification.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classification_4",
+      "type": "string",
+      "title": "Classification 4",
+      "description": "Classification as given by the fourth source listed in the record.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source_4",
+      "type": "string",
+      "title": "Source 4",
+      "description": "The fourth source (bulletin, catalogue or database) listed for the classification.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classification_5",
+      "type": "string",
+      "title": "Classification 5",
+      "description": "Classification as given by the fifth source listed in the record.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "source_5",
+      "type": "string",
+      "title": "Source 5",
+      "description": "The fifth source (bulletin, catalogue or database) listed for the classification.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_country",
+      "type": "string",
+      "title": "Country (geography section)",
+      "description": "Country as the Geography section of the record gives it.",
+      "example": "Germany",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_coordinates",
+      "type": "string",
+      "title": "Coordinates (geography section)",
+      "description": "Coordinates as the Geography section gives them (degrees, minutes, seconds, or 'Unknown.').",
+      "example": "(50° 46' 30\"N, 6° 5' 0\"E)",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_catalogue_of_meteorites",
+      "type": "string",
+      "title": "Coordinates (Catalogue of Meteorites)",
+      "description": "Coordinates after the Catalogue of Meteorites (Natural History Museum, 5th edition, 2000).",
+      "example": "(50° 46' 30\"N, 6° 5' 0\"E)",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_recommended",
+      "type": "string",
+      "title": "Recommended coordinates",
+      "description": "Coordinates the Database recommends.",
+      "example": "(50° 46' 30\"N, 6° 5' 0\"E)",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_statistics",
+      "type": "string",
+      "title": "Statistics (geography section)",
+      "description": "Statistics line of the Geography section. Empty in this export.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_coordinates_on_the_moon",
+      "type": "string",
+      "title": "Coordinates on the Moon",
+      "description": "Coordinates on the Moon for lunar finds. One value in this export.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "geo_coordinates_on_mars",
+      "type": "string",
+      "title": "Coordinates on Mars",
+      "description": "Coordinates on Mars for martian finds. Empty in this export.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "writeup",
+      "type": "string",
+      "title": "Write-up",
+      "description": "Text of the write-up published in the Meteoritical Bulletin for the meteorite (Writeup from MB nn: place, date of fall or find, history, petrography, classification, specimens), as scraped.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "catalogs",
+      "type": "string",
+      "title": "Catalogues",
+      "description": "Links to collection catalogues holding specimens of the meteorite (Smithsonian, Natural History Museum, ...), as text.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "latitude",
+      "type": "string",
+      "title": "Latitude (write-up)",
+      "description": "Latitude of the fall or find as the write-up gives it (degrees and minutes with hemisphere), text.",
+      "example": "27°27'N",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "longitude",
+      "type": "string",
+      "title": "Longitude (write-up)",
+      "description": "Longitude of the fall or find as the write-up gives it, text.",
+      "example": "4°07'E",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "mass_g",
+      "type": "string",
+      "title": "Mass in grams (write-up)",
+      "description": "Total known mass in grams as the write-up gives it; text, may carry a qualifier.",
+      "example": "3487",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "pieces",
+      "type": "string",
+      "title": "Pieces",
+      "description": "Number of pieces (stones, fragments) as the write-up gives it; text.",
+      "example": "6",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "title": "Class (write-up)",
+      "description": "Classification stated in the write-up; may differ from classification_recommended.",
+      "example": "LL5-6",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "fayalite_mol_pct",
+      "type": "string",
+      "title": "Fayalite (mol%)",
+      "description": "Olivine fayalite content in mol% from the write-up's mineral compositions; text, may hold a range or a statistic.",
+      "example": "28.7",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "ferrosilite_mol_pct",
+      "type": "string",
+      "title": "Ferrosilite (mol%)",
+      "description": "Low-Ca pyroxene ferrosilite content in mol% from the write-up; text.",
+      "example": "23.45",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "classifier",
+      "type": "string",
+      "title": "Classifier",
+      "description": "Person(s) and institution(s) who classified the meteorite, from the write-up.",
+      "example": "A. Bischoff, Institut fur Planetologie",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "type_spec_location",
+      "type": "string",
+      "title": "Type specimen location",
+      "description": "Where the type specimen is held, from the write-up.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "main_mass",
+      "type": "string",
+      "title": "Main mass",
+      "description": "Who holds the main mass, from the write-up.",
+      "example": "finder",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "comments",
+      "type": "string",
+      "title": "Comments",
+      "description": "Comments of the write-up.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "origin_or_pseudonym",
+      "type": "string",
+      "title": "Origin or pseudonym",
+      "description": "Origin of the name, or the pseudonym under which the meteorite was known, from the write-up.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "weathering_grade",
+      "type": "string",
+      "title": "Weathering grade",
+      "description": "Weathering grade (W0 to W6) from the write-up; text.",
+      "example": "W2",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "title": "Date (write-up)",
+      "description": "Date of the fall or find as the write-up states it; text.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "finder",
+      "type": "string",
+      "title": "Finder",
+      "description": "Finder of the meteorite, from the write-up.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "type_spec_mass_g",
+      "type": "string",
+      "title": "Type specimen mass (g)",
+      "description": "Mass of the type specimen in grams, from the write-up; text.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "state_prov_county",
+      "type": "string",
+      "title": "State, province or county",
+      "description": "State, province or county of the fall or find, from the write-up.",
+      "mapping": {
+        "term": "dwc:stateProvince",
+        "iri": "http://rs.tdwg.org/dwc/terms/stateProvince",
+        "standard": "Darwin Core",
+        "match": "close",
+        "note": "May be a county or district."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "shock_stage",
+      "type": "string",
+      "title": "Shock stage",
+      "description": "Shock stage (S1 to S6) from the write-up; text.",
+      "example": "S3",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "wollastonite_mol_pct",
+      "type": "string",
+      "title": "Wollastonite (mol%)",
+      "description": "Pyroxene wollastonite content in mol% from the write-up; text.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "magnetic_suscept",
+      "type": "string",
+      "title": "Magnetic susceptibility",
+      "description": "Magnetic susceptibility (log chi, in 10^-9 m^3/kg) from the write-up; text.",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "place_of_purchase",
+      "type": "string",
+      "title": "Place of purchase",
+      "description": "Place where the meteorite was purchased, from the write-up.",
+      "xsdType": "xsd:string"
+    }
+  ],
+  "primaryKey": [
+    "code"
+  ]
+}

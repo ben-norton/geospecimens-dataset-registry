@@ -6,6 +6,9 @@ name: Release changed datasets
 # carries a later version, tags it <dataset-id>/<version>, publishes a GitHub
 # Release with the files attached, and rebuilds registry.json / registry.csv /
 # docs/index.md. A changed dataset whose version was not bumped fails the run.
+# A dataset whose data.csv is DVC-tracked and not in git (gadm, metsocbulletin) is
+# validated and released without the table: the action warns that the data.csv
+# pattern matched nothing, and the release notes say why.
 
 on:
   push:
@@ -81,11 +84,19 @@ jobs:
           for r in pkg["resources"]:
               print(f"- `{r['path']}` — {r.get('bytes','?')} bytes — `{r.get('hash','')}`")
           PY
+          if [ ! -f "$DIR/data.csv" ] && [ -f "$DIR/data.csv.dvc" ]; then
+            printf '\n`data.csv` is tracked with DVC and not published here (size or license: see the package terms). This release carries the metadata, dictionary and schema; the hash above identifies the table.\n' >> notes.md
+          fi
 
       - name: Bundle
         run: |
-          (cd "datasets/${{ matrix.dataset }}" && zip -q "$GITHUB_WORKSPACE/${{ matrix.dataset }}-${{ steps.v.outputs.version }}.zip" \
-             datapackage.json data.csv dictionary.csv schema.json CHANGELOG.md)
+          # data.csv is absent when it is DVC-tracked and not published (gadm, metsocbulletin): bundle what is there
+          cd "datasets/${{ matrix.dataset }}"
+          FILES=""
+          for f in datapackage.json data.csv dictionary.csv schema.json CHANGELOG.md; do
+            if [ -f "$f" ]; then FILES="$FILES $f"; fi
+          done
+          zip -q "$GITHUB_WORKSPACE/${{ matrix.dataset }}-${{ steps.v.outputs.version }}.zip" $FILES
 
       - name: Tag and publish release
         uses: softprops/action-gh-release@v2

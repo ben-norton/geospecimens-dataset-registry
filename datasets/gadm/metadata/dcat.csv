@@ -1,0 +1,94 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,gadm,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,GADM 4.1 Administrative Areas,
+Dataset,dct:description,http://purl.org/dc/terms/description,"Administrative units of the Database of Global Administrative Areas (GADM), version 4.1, in one table linked by parent_id: 263 countries (level 0), 3,660 first-order divisions (level 1, with their local and English type, ISO 3166-2 code and alternate names), 47,216 second-order (level 2) and 144,192 third-order divisions (level 3). Filter on `level` to work with one level; follow parent_id upwards for the containing unit. The attribute table only: no geometry. Built from the four per-level exports of the GADM 4.1 geopackage made for the Swiss Geological Collections Portal pipeline. GADM allows academic and other non-commercial use only and no redistribution without permission: data.csv and the exports in sources/ are tracked with DVC and are not in the git repository or any release.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,administrative divisions,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,countries,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,states,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,provinces,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,districts,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,municipalities,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,GADM,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,gazetteer,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geopolitical,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-24,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:09:06Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://gadm.org/license.html,GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://gadm.org/data.html,"GADM, Database of Global Administrative Areas, version 4.1 (July 2022)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://github.com/swiss-geo-portal,"Per-level exports gadm410_adm0.csv .. gadm410_adm3.csv of the GADM 4.1 geopackage, made for the ch-geo-portal pipeline (kept in sources/, DVC)"
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). GADM 4.1 Administrative Areas (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: GADM (https://gadm.org).",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-24,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial package: 195,331 administrative units in one table: 263 countries (`level` 0), 3,660 first-order divisions (level 1), 47,216 second-order (level 2) and 144,192 third-order divisions (level 3), linked by `parent_id`. Built from the four per-level exports `gadm410_adm0.csv` .. `gadm410_adm3.csv` of the GADM 4.1 geopackage in `sources/` by `src/transform/prepare_gadm.py`, which stacks them with a `level` column and unifies the per-level column names (`type`, `type_en`, `alt_names`). Changes to the exported values: 4 placeholder rows whose id was `NA` or `?` dropped (export fids 974 and 3356 at level 1, 41340 at level 2, 19351 at level 3); `NA` written as an empty cell; the parent of 3 United Kingdom units (GBR.1.6_1 Blackpool, GBR.3.27_1 Shetland Islands, GBR.1.36.16_1 Hillingdon) derived from the id because the export said `NA`. Every other value is as exported; 2,071 level-1 rows carry an ISO 3166-2 code, 28,383 rows carry alternate names, 2927 units have no name (GADM `NA`). Licensing: GADM permits academic and other non-commercial use and no redistribution without permission (https://gadm.org/license.html). `data.csv` and `sources/*.csv` are tracked with DVC and ignored by git, so no release carries them; `src/validate/validate.py` skips the dataset where `data.csv` is not checked out.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/gadm,gadm in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/gadm/2026-12-24,release gadm 2026-12-24
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/gadm/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=gadm,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,gadm/2026-12-24/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/gadm/2026-12-24,release gadm 2026-12-24
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/gadm/2026-12-24/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,14985973,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,ea0b6b6131090884960f91d073931aed00b0293e216ba0ad288b2e2f28375cfc,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://gadm.org/license.html,GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:09:06Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,gadm/2026-12-24/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it by src/build/build_schema.py.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/gadm/2026-12-24,release gadm 2026-12-24
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/gadm/2026-12-24/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,3670,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,3428da53c8f7eb6ec5ababe0470e6a3e2ef79965b6bc681357fb17d99602dae3,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://gadm.org/license.html,GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:09:06Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,gadm/2026-12-24/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/gadm/2026-12-24,release gadm 2026-12-24
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/gadm/2026-12-24/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,6401,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://gadm.org/license.html,GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:09:06Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,gadm/2026-12-24/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/gadm/2026-12-24,release gadm 2026-12-24
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/gadm/2026-12-24/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8301,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://gadm.org/license.html,GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:09:06Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-24,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:09:06Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/gadm/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by src/build/build_dcat_metadata.py from datapackage.json; do not edit.,

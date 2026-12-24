@@ -1,0 +1,92 @@
+entity,property,property_iri,value,label
+Dataset,dct:identifier,http://purl.org/dc/terms/identifier,metsocbulletin,
+Dataset,dct:type,http://purl.org/dc/terms/type,http://purl.org/dc/dcmitype/Dataset,Dataset
+Dataset,dct:title,http://purl.org/dc/terms/title,Meteoritical Bulletin Database,
+Dataset,dct:description,http://purl.org/dc/terms/description,"Every entry of the Meteoritical Bulletin Database of the Meteoritical Society as exported on 2026-09-10: 86,885 named meteorites and other entries (Official 79,825, Provisional 6,185, Pseudo 299, Doubtful 193, Crater 190, Relict 99), with the record header (name, status, abbreviation, fall or find, years, country, mass, alternate names, the recommended classification and up to five classifications with their sources, the geography section) and the fields of the published write-up (mass, pieces, class, mineral compositions, classifier, type specimen, weathering and shock stage, ...). One row per Database record; the row key is the Database's record number. The Database's text is kept as scraped: numbers and dates are text columns. 1,421 entries are observed falls. The Meteoritical Society states no redistribution license for the Database: data.csv is tracked with DVC and is not in the git repository or any release.",
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,meteorites,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Meteoritical Bulletin,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,Meteoritical Society,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,nomenclature,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,classification,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,falls,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,finds,
+Dataset,dcat:keyword,http://www.w3.org/ns/dcat#keyword,geospecimens,
+Dataset,dcat:theme,http://www.w3.org/ns/dcat#theme,http://publications.europa.eu/resource/authority/data-theme/ENVI,ENVI
+Dataset,dct:publisher,http://purl.org/dc/terms/publisher,geospecimens.org,
+Dataset,dct:creator,http://purl.org/dc/terms/creator,Ben Norton,
+Dataset,dcat:contactPoint,http://www.w3.org/ns/dcat#contactPoint,geospecimens.org,
+Dataset,dct:issued,http://purl.org/dc/terms/issued,2026-12-24,
+Dataset,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:30Z,
+Dataset,dct:accrualPeriodicity,http://purl.org/dc/terms/accrualPeriodicity,http://publications.europa.eu/resource/authority/frequency/IRREG,irregular
+Dataset,adms:status,http://www.w3.org/ns/adms#status,http://publications.europa.eu/resource/authority/dataset-status/COMPLETED,completed
+Dataset,dct:language,http://purl.org/dc/terms/language,en,
+Dataset,dct:license,http://purl.org/dc/terms/license,https://www.lpi.usra.edu/meteor/,"Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+Dataset,dct:rights,http://purl.org/dc/terms/rights,The dataset-level license(s) above apply to the compilation and to every record that carries no license of its own; the license record (license text file) in the dataset folder is authoritative for the dataset level.,
+Dataset,dct:accessRights,http://purl.org/dc/terms/accessRights,http://publications.europa.eu/resource/authority/access-right/PUBLIC,public
+Dataset,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,Data Package standard v2.0
+Dataset,dct:source,http://purl.org/dc/terms/source,https://www.lpi.usra.edu/meteor/metbull.php,"The Meteoritical Society: Meteoritical Bulletin Database (export of 2026-09-10, 86,885 records)"
+Dataset,dct:source,http://purl.org/dc/terms/source,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/meteorite-classifications/sources/metsocbulletin,Export metsocbulletin.csv made by the emu-data-parser pipeline; the same file is the source of the meteorite-classifications dataset (sources/metsocbulletin/)
+Dataset,dct:bibliographicCitation,http://purl.org/dc/terms/bibliographicCitation,"Norton, B. (2026). Meteoritical Bulletin Database (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: The Meteoritical Society, Meteoritical Bulletin Database.",
+Dataset,dcat:version,http://www.w3.org/ns/dcat#version,2026-12-24,
+Dataset,adms:versionNotes,http://www.w3.org/ns/adms#versionNotes,"Initial package: 86,885 entries of the Meteoritical Bulletin Database as exported on 2026-09-10 (Official 79,825, Provisional 6,185, Pseudo 299, Doubtful 193, Crater 190, Relict 99), 56 columns; 1,421 observed falls. Values as scraped; no column was renamed, typed or changed. The row key is `code`, the Database's record number. Until this version the file lay in this folder as `metsocbulletin.csv` (DVC-tracked, the whole folder ignored by git) without metadata or dictionary; the same export is `datasets/meteorite-classifications/sources/metsocbulletin/metsocbulletin.csv`. Licensing: the Meteoritical Society states no redistribution license for the Database (MetBull-terms.txt). `data.csv` is tracked with DVC and ignored by git, so no release carries it; `src/validate/validate.py` skips the dataset where `data.csv` is not checked out.",
+Dataset,dcat:landingPage,http://www.w3.org/ns/dcat#landingPage,https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/metsocbulletin,metsocbulletin in the registry (current version)
+Dataset,dcat:hasCurrentVersion,http://www.w3.org/ns/dcat#hasCurrentVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/metsocbulletin/2026-12-24,release metsocbulletin 2026-12-24
+Dataset,foaf:page,http://xmlns.com/foaf/0.1/page,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/metsocbulletin/CHANGELOG.md,changelog
+Dataset,dcat:hasVersion,http://www.w3.org/ns/dcat#hasVersion,https://github.com/geospecimens/geospecimens-dataset-registry/releases?q=metsocbulletin,all released versions
+Dataset,dct:isReferencedBy,http://purl.org/dc/terms/isReferencedBy,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/registry.json,registry.json (catalog of every dataset and version)
+Dataset,dcat:distribution,http://www.w3.org/ns/dcat#distribution,"data.csv, dictionary.csv, schema.json, datapackage.json",
+Distribution data.csv,dct:identifier,http://purl.org/dc/terms/identifier,metsocbulletin/2026-12-24/data.csv,
+Distribution data.csv,dct:title,http://purl.org/dc/terms/title,Data table,
+Distribution data.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/metsocbulletin/2026-12-24,release metsocbulletin 2026-12-24
+Distribution data.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/metsocbulletin/2026-12-24/data.csv,
+Distribution data.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution data.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution data.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,60531622,
+Distribution data.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,252600a13208b327988d26fc7250afd982e810601d60f413c9bd22e5d954c364,spdx:checksumAlgorithm_sha256
+Distribution data.csv,dct:license,http://purl.org/dc/terms/license,https://www.lpi.usra.edu/meteor/,"Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+Distribution data.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution data.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:30Z,
+Distribution dictionary.csv,dct:identifier,http://purl.org/dc/terms/identifier,metsocbulletin/2026-12-24/dictionary.csv,
+Distribution dictionary.csv,dct:title,http://purl.org/dc/terms/title,Data dictionary,
+Distribution dictionary.csv,dct:description,http://purl.org/dc/terms/description,Data dictionary for data.csv; schema.json is generated from it by src/build/build_schema.py.,
+Distribution dictionary.csv,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/metsocbulletin/2026-12-24,release metsocbulletin 2026-12-24
+Distribution dictionary.csv,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/metsocbulletin/2026-12-24/dictionary.csv,
+Distribution dictionary.csv,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,text/csv,
+Distribution dictionary.csv,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/CSV,CSV
+Distribution dictionary.csv,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,9201,
+Distribution dictionary.csv,spdx:checksum,http://spdx.org/rdf/terms#checksum,141bec7483ed15b427c871c6a1f7bf11813f3b3de660f5d91925adf7ae08719f,spdx:checksumAlgorithm_sha256
+Distribution dictionary.csv,dct:license,http://purl.org/dc/terms/license,https://www.lpi.usra.edu/meteor/,"Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+Distribution dictionary.csv,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/schemas/dictionary.schema.json,
+Distribution dictionary.csv,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:30Z,
+Distribution schema.json,dct:identifier,http://purl.org/dc/terms/identifier,metsocbulletin/2026-12-24/schema.json,
+Distribution schema.json,dct:title,http://purl.org/dc/terms/title,Table Schema of data.csv,
+Distribution schema.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/metsocbulletin/2026-12-24,release metsocbulletin 2026-12-24
+Distribution schema.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/metsocbulletin/2026-12-24/schema.json,
+Distribution schema.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution schema.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution schema.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,16601,
+Distribution schema.json,dct:license,http://purl.org/dc/terms/license,https://www.lpi.usra.edu/meteor/,"Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+Distribution schema.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/tableschema.json,
+Distribution schema.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:30Z,
+Distribution datapackage.json,dct:identifier,http://purl.org/dc/terms/identifier,metsocbulletin/2026-12-24/datapackage.json,
+Distribution datapackage.json,dct:title,http://purl.org/dc/terms/title,Data Package descriptor,
+Distribution datapackage.json,dcat:accessURL,http://www.w3.org/ns/dcat#accessURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/tag/metsocbulletin/2026-12-24,release metsocbulletin 2026-12-24
+Distribution datapackage.json,dcat:downloadURL,http://www.w3.org/ns/dcat#downloadURL,https://github.com/geospecimens/geospecimens-dataset-registry/releases/download/metsocbulletin/2026-12-24/datapackage.json,
+Distribution datapackage.json,dcat:mediaType,http://www.w3.org/ns/dcat#mediaType,application/json,
+Distribution datapackage.json,dct:format,http://purl.org/dc/terms/format,http://publications.europa.eu/resource/authority/file-type/JSON,JSON
+Distribution datapackage.json,dcat:byteSize,http://www.w3.org/ns/dcat#byteSize,8582,
+Distribution datapackage.json,dct:license,http://purl.org/dc/terms/license,https://www.lpi.usra.edu/meteor/,"Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+Distribution datapackage.json,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://datapackage.org/profiles/2.0/datapackage.json,
+Distribution datapackage.json,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:30Z,
+Publisher,foaf:name,http://xmlns.com/foaf/0.1/name,geospecimens.org,
+Publisher,dct:type,http://purl.org/dc/terms/type,Organization,
+Publisher,foaf:homepage,http://xmlns.com/foaf/0.1/homepage,https://geospecimens.org,
+Creator,foaf:name,http://xmlns.com/foaf/0.1/name,Ben Norton,
+Creator,dct:type,http://purl.org/dc/terms/type,Person,
+ContactPoint,vcard:fn,http://www.w3.org/2006/vcard/ns#fn,geospecimens.org,
+ContactPoint,vcard:hasURL,http://www.w3.org/2006/vcard/ns#hasURL,https://github.com/geospecimens/geospecimens-dataset-registry/issues,issue tracker
+CatalogRecord,dct:issued,http://purl.org/dc/terms/issued,2026-12-24,
+CatalogRecord,dct:modified,http://purl.org/dc/terms/modified,2026-12-24T22:08:30Z,
+CatalogRecord,dct:conformsTo,http://purl.org/dc/terms/conformsTo,https://www.w3.org/TR/vocab-dcat-3/,W3C DCAT 3
+CatalogRecord,prov:wasDerivedFrom,http://www.w3.org/ns/prov#wasDerivedFrom,https://github.com/geospecimens/geospecimens-dataset-registry/blob/main/datasets/metsocbulletin/datapackage.json,datapackage.json
+CatalogRecord,rdfs:comment,http://www.w3.org/2000/01/rdf-schema#comment,Generated by src/build/build_dcat_metadata.py from datapackage.json; do not edit.,

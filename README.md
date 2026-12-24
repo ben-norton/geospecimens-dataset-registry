@@ -20,6 +20,10 @@ transformed to this registry's layout and rules.
 | `datasets/rock-classifications` | Rock names from the BGS, Mindat, IUGS metamorphic and USGS volcanic schemes with de/fr/it labels — a flat table |
 | `datasets/geologic-timescales` | Intervals of 119 international, regional, bio-, magnetostratigraphic and planetary timescales with en/de/fr/it labels, ages and per-timescale citation and license — one row per interval per timescale |
 | `datasets/geopolitical` | ISO 3166-1 countries, first-order divisions (states, provinces…) and US second-order divisions (counties…) in one table linked by `parent_id` |
+| `datasets/world-countries` | The 249 ISO 3166-1 countries and territories with their codes and short names in 37 languages (world_countries, MIT) — a flat table, one column per language |
+| `datasets/gadm` | GADM 4.1 administrative units, levels 0–3 (countries, states/cantons, districts, municipalities) in one table linked by `parent_id` — attribute table only; `data.csv` is DVC-tracked, not in git (GADM license) |
+| `datasets/metsocbulletin` | The Meteoritical Bulletin Database, every entry with its header and write-up fields — a flat table; `data.csv` is DVC-tracked, not in git (no redistribution license stated) |
+| `datasets/geospecimens-vocabularies` | The concepts of the seven GeoSpecimens SKOS vocabularies (material category, name type, hazard type, part proportion, aggregate form, luster, assertion types) — a flat table, filter on `vocabulary` |
 
 The live catalog of every dataset and version is `registry.json` / `registry.csv`
 (and `docs/index.md`, published to GitHub Pages). They are generated — never edit them.
@@ -255,6 +259,9 @@ that holds nothing but hooks. Run every script from the repository root.
 | `src/transform/prepare_classification.py` | normalize a classification export into the shared structure |
 | `src/transform/prepare_geologic_timescales.py` | `datasets/geologic-timescales/sources/*.csv` → `data.csv` (adds `id`, normalises rank case) |
 | `src/transform/prepare_geopolitical.py` | the three `datasets/geopolitical/sources/*.csv` exports → one `data.csv` linked by `parent_id` |
+| `src/transform/prepare_gadm.py` | the four `datasets/gadm/sources/gadm410_adm*.csv` level exports → one `data.csv` linked by `parent_id` (`--dry-run` for counts) |
+| `src/transform/prepare_world_countries.py` | `datasets/world-countries/sources/world.csv` → `data.csv` (renames the code columns, upper-cases the codes) |
+| `src/transform/prepare_geospecimens_vocabularies.py` | the per-scheme `datasets/geospecimens-vocabularies/sources/*.csv` exports → one `data.csv` with a `vocabulary` column |
 | `src/validate/validate.py` | all checks; `--strict` also requires hashes to be current |
 | `src/validate/check_versions.py` | the rule: changed datasets must have a later version than their last tag |
 | `src/load/stamp.py` | set version/modified and file hashes; `--bump` picks today's date; `--check` verifies |
@@ -298,6 +305,9 @@ The same statement is written into each generated `metadata/dcat.csv` as `dct:ri
 - Dataset ids: lowercase kebab-case, equal to the folder name and `datapackage.json.name`.
 - Versions: `YYYY-MM-DD` (UTC), optional `.n` for a same-day re-release.
 - Files: UTF-8, LF line endings, comma-separated, header row.
-- Large tables (tens of MB+): track with Git LFS (`git lfs track "datasets/<id>/data.csv"`).
+- Large tables (tens of MB+) and tables whose license forbids redistribution (`gadm`, `metsocbulletin`): track
+  `data.csv` with DVC (`dvc add datasets/<id>/data.csv`; the pointer and the folder's `.gitignore` are committed, the
+  file is not). `validate.py` skips such a dataset where the file is not checked out; a release of it carries the
+  metadata, dictionary and schema only. Git LFS is the alternative for a large table that may be published.
 - DOIs: enable the Zenodo–GitHub integration on this repo; every release then gets a versioned DOI.
 - License: [CC-BY-4.0](LICENSE) for the repository; new datasets default to it too (`new_dataset.py --license` to choose another).

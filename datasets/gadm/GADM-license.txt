@@ -1,0 +1,11 @@
+GADM license - summary
+
+The authoritative text is https://gadm.org/license.html (GADM, Database of Global Administrative
+Areas, version 4.1). In short: the data are freely available for academic use and other non-commercial use;
+redistribution, or commercial use, is not allowed without prior permission from GADM; maps made from the
+data may be published in academic articles. Data for some countries are covered by different terms, listed
+on that page.
+
+Because of these terms the data table (data.csv) and the source exports (sources/) of this package
+are kept out of the git repository and of every release; they are tracked with DVC for the registry's own use.
+Anyone obtaining the table must obtain the data under GADM's terms.

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "metsocbulletin",
+  "title": "Meteoritical Bulletin Database",
+  "description": "Every entry of the Meteoritical Bulletin Database of the Meteoritical Society as exported on 2026-09-10: 86,885 named meteorites and other entries (Official 79,825, Provisional 6,185, Pseudo 299, Doubtful 193, Crater 190, Relict 99), with the record header (name, status, abbreviation, fall or find, years, country, mass, alternate names, the recommended classification and up to five classifications with their sources, the geography section) and the fields of the published write-up (mass, pieces, class, mineral compositions, classifier, type specimen, weathering and shock stage, ...). One row per Database record; the row key is the Database's record number. The Database's text is kept as scraped: numbers and dates are text columns. 1,421 entries are observed falls. The Meteoritical Society states no redistribution license for the Database: data.csv is tracked with DVC and is not in the git repository or any release.",
+  "version": "2026-12-24",
+  "created": "2026-12-24T22:08:16Z",
+  "modified": "2026-12-24T22:08:30Z",
+  "homepage": "https://github.com/geospecimens/geospecimens-dataset-registry",
+  "keywords": [
+    "meteorites",
+    "Meteoritical Bulletin",
+    "Meteoritical Society",
+    "nomenclature",
+    "classification",
+    "falls",
+    "finds",
+    "geospecimens"
+  ],
+  "licenses": [
+    {
+      "name": "MetBull-terms",
+      "path": "https://www.lpi.usra.edu/meteor/",
+      "title": "Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Ben Norton",
+      "roles": [
+        "creator",
+        "publisher"
+      ],
+      "organization": "geospecimens.org"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Meteoritical Society: Meteoritical Bulletin Database (export of 2026-09-10, 86,885 records)",
+      "path": "https://www.lpi.usra.edu/meteor/metbull.php"
+    },
+    {
+      "title": "Export metsocbulletin.csv made by the emu-data-parser pipeline; the same file is the source of the meteorite-classifications dataset (sources/metsocbulletin/)",
+      "path": "https://github.com/geospecimens/geospecimens-dataset-registry/tree/main/datasets/meteorite-classifications/sources/metsocbulletin"
+    }
+  ],
+  "citation": "Norton, B. (2026). Meteoritical Bulletin Database (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: The Meteoritical Society, Meteoritical Bulletin Database.",
+  "resources": [
+    {
+      "name": "data",
+      "path": "data.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ","
+      },
+      "schema": "schema.json",
+      "bytes": 60531622,
+      "hash": "sha256:252600a13208b327988d26fc7250afd982e810601d60f413c9bd22e5d954c364"
+    },
+    {
+      "name": "dictionary",
+      "path": "dictionary.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Data dictionary for data.csv; schema.json is generated from it by src/build/build_schema.py.",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "field",
+            "type": "string",
+            "title": "Field name",
+            "description": "Column name exactly as it appears in the data file header.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "title": "Title",
+            "description": "Human-readable label."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": "Description",
+            "description": "What the field means, units, how it was derived.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "title": "Type",
+            "description": "Table Schema type.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "date",
+                "datetime",
+                "time",
+                "year",
+                "yearmonth",
+                "duration",
+                "geopoint",
+                "geojson",
+                "array",
+                "object",
+                "any"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "title": "Format",
+            "description": "Table Schema format for the type (e.g. 'default', 'uri', 'email', or a strptime pattern for dates)."
+          },
+          {
+            "name": "constraints_required",
+            "type": "boolean",
+            "title": "Required",
+            "description": "true if every row must have a value."
+          },
+          {
+            "name": "constraints_unique",
+            "type": "boolean",
+            "title": "Unique",
+            "description": "true if values must be unique across rows."
+          },
+          {
+            "name": "constraints_enum",
+            "type": "string",
+            "title": "Allowed values",
+            "description": "Pipe-separated list of allowed values."
+          },
+          {
+            "name": "constraints_minimum",
+            "type": "string",
+            "title": "Minimum",
+            "description": "Minimum value (numbers, dates)."
+          },
+          {
+            "name": "constraints_maximum",
+            "type": "string",
+            "title": "Maximum",
+            "description": "Maximum value (numbers, dates)."
+          },
+          {
+            "name": "example",
+            "type": "string",
+            "title": "Example",
+            "description": "An example value."
+          },
+          {
+            "name": "references",
+            "type": "string",
+            "title": "References",
+            "description": "Foreign key target as <resource>.<field>. Use self.id for a recursive self join (parent_id -> id)."
+          },
+          {
+            "name": "xsd_datatype",
+            "type": "string",
+            "title": "XSD datatype",
+            "description": "XSD datatype to use when the field is serialized as RDF (e.g. xsd:string, xsd:anyURI, xsd:integer)."
+          },
+          {
+            "name": "qualified_term",
+            "type": "string",
+            "title": "Qualified term",
+            "description": "Prefixed name of the standard term this field maps to (e.g. dwc:taxonRank, skos:prefLabel)."
+          },
+          {
+            "name": "qualified_term_iri",
+            "type": "string",
+            "title": "Term IRI",
+            "description": "Full IRI of the mapped term.",
+            "format": "uri"
+          },
+          {
+            "name": "qualified_term_standard",
+            "type": "string",
+            "title": "Term standard",
+            "description": "Name and version of the standard that defines the mapped term."
+          },
+          {
+            "name": "mapping_match",
+            "type": "string",
+            "title": "Mapping match",
+            "description": "Strength of the mapping (SKOS-style).",
+            "constraints": {
+              "enum": [
+                "exact",
+                "close",
+                "analogous",
+                "approximate",
+                "none"
+              ]
+            }
+          },
+          {
+            "name": "mapping_note",
+            "type": "string",
+            "title": "Mapping note",
+            "description": "How the mapping should be read, and any caveats."
+          }
+        ],
+        "primaryKey": [
+          "field"
+        ]
+      },
+      "bytes": 9201,
+      "hash": "sha256:141bec7483ed15b427c871c6a1f7bf11813f3b3de660f5d91925adf7ae08719f"
+    }
+  ]
+}

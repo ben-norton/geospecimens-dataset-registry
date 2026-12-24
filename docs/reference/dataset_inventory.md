@@ -22,6 +22,10 @@ Regenerate the counts with `python src/validate/check_versions.py` (release stat
 | `geopolitical` | Geopolitical Units | 2026-12-16 | no | 8,362 | 11 | 0.8 MB | three levels in one table, linked by `parent_id` |
 | `gk500` | Lithostratigraphic Map of Switzerland (GK500) | 2026-12-14 | no | 23,216 | 13 | 7.1 MB | one row per map polygon |
 | `tk500` | Tectonic Map of Switzerland (TK500) | 2026-12-14 | no | 1,555 | 16 | 0.6 MB | one row per map polygon |
+| `world-countries` | World Countries (ISO 3166-1, 37 languages) | 2026-12-24 | no | 249 | 40 | 0.1 MB | flat table, one column per language |
+| `gadm` | GADM 4.1 Administrative Areas | 2026-12-24 | no | 195,331 | 11 | 15.0 MB | four levels in one table, linked by `parent_id`; `data.csv` DVC-tracked |
+| `metsocbulletin` | Meteoritical Bulletin Database | 2026-12-24 | no | 86,885 | 56 | 60.5 MB | flat table; `data.csv` DVC-tracked |
+| `geospecimens-vocabularies` | GeoSpecimens SKOS Vocabularies | 2026-12-24 | no | 104 | 41 | 76 KB | flat table, seven schemes side by side |
 
 Nine datasets; four released (all on 2026-12-11), five awaiting their first release.
 Every dataset has the five required files (`datapackage.json`, `data.csv`, `dictionary.csv`,
@@ -41,6 +45,10 @@ Every dataset has the five required files (`datapackage.json`, `data.csv`, `dict
 | `geopolitical` | CC-BY-NC-4.0.txt | – | three registry exports (countries, first-order, second-order divisions), moved from `sources/` | – |
 | `gk500` | swisstopo-OGD-terms-of-use.txt | `gk500_lithostratigraphy.csv` (7.2 MB) | – | `sources/gk500_lithostratigraphy.csv` |
 | `tk500` | swisstopo-OGD-terms-of-use.txt | `tk500_tectonic_units.csv` (0.6 MB) | – | – |
+| `world-countries` | LICENSE-MIT.txt | `world.csv` (0.1 MB) | – | – |
+| `gadm` | GADM-license.txt (summary, points to gadm.org/license.html) | `gadm410_adm0.csv` .. `gadm410_adm3.csv` (20 MB) | – | `data.csv`, `sources/*.csv` |
+| `metsocbulletin` | MetBull-terms.txt | – | – | `data.csv` (60.5 MB) |
+| `geospecimens-vocabularies` | CC-BY-4.0.txt | seven per-scheme CSVs and `vocabulary_inventory.csv` | – | – |
 
 ## Datasets
 
@@ -164,6 +172,26 @@ No geometry.
 | `datasets/gk500/sources/gk500_lithostratigraphy.csv` | `sources/.gitignore` written by DVC | Source export of `gk500`; the `.dvc` pointer is tracked. |
 | `datasets/meteorite-classifications/sources/metsocbulletin/metsocbulletin.csv` | `metsocbulletin/.gitignore` written by DVC | MetBull export behind `meteorite-classifications`; the `.dvc` pointer is tracked. |
 
+## Changes of 2026-12-24
+
+Four datasets were added on 2026-12-24 (uncommitted at the time of writing), so that every
+reference dataset the Swiss Geological Collections Portal pipeline checks against is a
+package of this registry. All thirteen pass `validate.py --strict`.
+
+- `world-countries`: the 249 ISO 3166-1 countries with names in 37 languages, from
+  world_countries (MIT); `src/transform/prepare_world_countries.py`.
+- `gadm`: GADM 4.1 levels 0–3 in one table (195,331 units); `src/transform/prepare_gadm.py`.
+  GADM forbids redistribution, so `data.csv` and the four level exports in `sources/` are
+  DVC-tracked and gitignored; the metadata, dictionary and schema are in git.
+- `metsocbulletin`: the former bare `metsocbulletin.csv` of this folder became `data.csv` with
+  a dictionary, metadata and changelog; the file stays DVC-tracked and gitignored (no
+  redistribution license is stated by the Meteoritical Society). The root `.gitignore` no
+  longer ignores the folder.
+- `geospecimens-vocabularies`: the 104 concepts of the seven SKOS vocabularies of
+  kos.geospecimens.org in one table; `src/transform/prepare_geospecimens_vocabularies.py`.
+- `src/validate/validate.py` skips a dataset whose `data.csv` is DVC-tracked and not checked
+  out (`[SKIP]`), instead of failing on the missing file, so CI without the DVC cache passes.
+
 ## Pending changes
 
 Uncommitted in the working tree on 2026-12-17, alongside the move of `scripts/` to `src/`:
@@ -172,7 +200,7 @@ Uncommitted in the working tree on 2026-12-17, alongside the move of `scripts/` 
   rename). `src/transform/prepare_geopolitical.py` still reads `sources/`, so it will not find
   its inputs until it is pointed at `provenance/` or the files are moved back.
 - `geologic-timescales` and `geopolitical`: a `CC-BY-NC-4.0.txt` license text was added.
-- `.gitignore`: `/datasets/metsocbulletin/` added.
+- `.gitignore`: `/datasets/metsocbulletin/` added (removed again on 2026-12-24, see above).
 
 ## Observations
 
@@ -188,9 +216,8 @@ Uncommitted in the working tree on 2026-12-17, alongside the move of `scripts/` 
 - **Duplicate MetBull export.** `datasets/metsocbulletin/metsocbulletin.csv` and
   `datasets/meteorite-classifications/sources/metsocbulletin/metsocbulletin.csv` are the same
   file (identical MD5 in their `.dvc` pointers).
-- **`validate.py` fails locally on `metsocbulletin`.** The script treats every folder under
-  `datasets/` except `dist` as a dataset, so the gitignored `datasets/metsocbulletin/` folder
-  reports five missing files. CI does not see the folder and is unaffected.
+- **`validate.py` fails locally on `metsocbulletin`.** Resolved on 2026-12-24: the folder is a
+  dataset now and the validator skips a DVC-tracked `data.csv` that is not checked out.
 - **Stale script path in released metadata.** The `dictionary` resource description in six
   `datapackage.json` files (`dana-classification`, `strunz-classification`, `mineral-names`,
   `rock-classifications`, `geologic-timescales`, `geopolitical`) still says `scripts/build_schema.py`.

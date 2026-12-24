@@ -7,6 +7,9 @@ Usage:
     python src/validate/validate.py datasets/<id>       # one dataset
     python src/validate/validate.py --strict            # also require hashes to be current
 
+A dataset whose data.csv is tracked with DVC and not checked out (a data.csv.dvc beside a
+missing data.csv: gadm, metsocbulletin) is skipped, not failed.
+
 Exit code 1 on any error. Used by CI on every push and before every release.
 """
 from __future__ import annotations
@@ -30,10 +33,14 @@ from stamp import VERSION_RE, check as check_hashes  # noqa: E402
 REQUIRED_FILES = ["datapackage.json", "data.csv", "dictionary.csv", "schema.json", "CHANGELOG.md"]
 REQUIRED_META = ["name", "title", "description", "version", "created", "modified", "licenses", "contributors", "resources"]
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SKIP = "skipped: "
 
 
 def validate_dataset(d: Path, strict: bool) -> list[str]:
     errors: list[str] = []
+    if not (d / "data.csv").exists() and (d / "data.csv.dvc").exists():
+        # data tracked with DVC (license or size) and not pulled: nothing to validate the dictionary against
+        return [SKIP + "data.csv is tracked with DVC and not checked out (dvc pull datasets/%s)" % d.name]
     for f in REQUIRED_FILES:
         if not (d / f).exists():
             errors.append(f"missing {f}")
@@ -116,15 +123,20 @@ def main(argv: list[str] | None = None) -> int:
     # datasets/dist is build output (src/load/build_dist.py), not a dataset
     targets = [Path(args.dataset).resolve()] if args.dataset else sorted(
         p for p in DATASETS.iterdir() if p.is_dir() and p.name != "dist")
-    failed = 0
+    failed = skipped = 0
     for d in targets:
         errs = validate_dataset(d, args.strict)
+        if errs and errs[0].startswith(SKIP):
+            print(f"[SKIP] {d.name}: {errs[0][len(SKIP):]}")
+            skipped += 1
+            continue
         status = "OK " if not errs else "FAIL"
         print(f"[{status}] {d.name}")
         for e in errs:
             print(f"       - {e}")
         failed += bool(errs)
-    print(f"\n{len(targets) - failed}/{len(targets)} datasets valid")
+    note = f", {skipped} skipped (data not checked out)" if skipped else ""
+    print(f"\n{len(targets) - failed - skipped}/{len(targets)} datasets valid{note}")
     return 1 if failed else 0
 
 

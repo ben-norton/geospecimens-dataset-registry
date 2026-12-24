@@ -1,0 +1,178 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "title": "GADM identifier",
+      "description": "GADM identifier (GID) of the unit: the alpha-3 country code at level 0 (CHE), then the parent's id with a dot-separated index and a version suffix at the lower levels (CHE.1_1, CHE.1.2_1, CHE.1.2.3_1). The row key of this file and the target of parent_id.",
+      "example": "CHE.1_1",
+      "mapping": {
+        "term": "dcterms:identifier",
+        "iri": "http://purl.org/dc/terms/identifier",
+        "standard": "DCMI Metadata Terms",
+        "match": "exact",
+        "note": "GADM GID_0 .. GID_3."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "level",
+      "type": "integer",
+      "title": "Level",
+      "description": "Administrative level of the unit: 0 country, 1 first-order division (state, province, canton, region), 2 second-order division (district, county, Bezirk, département), 3 third-order division (municipality, commune, parish).",
+      "example": "1",
+      "xsdType": "xsd:integer",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "minimum": 0,
+        "maximum": 3
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "description": "Name of the unit as GADM records it (NAME_0 .. NAME_3): the Latin-script form GADM uses, accents kept. Not unique: the same name occurs in several countries and at several levels. Empty for the 2927 units GADM leaves unnamed (NA in the export: mostly water bodies and unassigned areas at levels 2 and 3).",
+      "example": "Aargau",
+      "mapping": {
+        "term": "rdfs:label",
+        "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+        "standard": "RDF Schema",
+        "match": "exact"
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "alt_names",
+      "type": "string",
+      "title": "Alternate names",
+      "description": "Alternate names and spellings GADM lists for the unit (VARNAME_1 .. VARNAME_3), separated by |. Empty where GADM lists none (NA in the export). A few values carry a character mis-encoded upstream (Arg¢via), kept as exported.",
+      "example": "Argovia|Arg¢via|Argovie",
+      "mapping": {
+        "term": "skos:altLabel",
+        "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "standard": "SKOS",
+        "match": "exact",
+        "note": "Pipe-separated list."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "title": "Type",
+      "description": "Type of the unit in the local language as GADM records it (TYPE_1 .. TYPE_3: Kanton, Département, Wuleswali, Comuna). Empty for countries.",
+      "example": "Kanton",
+      "mapping": {
+        "term": "dcterms:type",
+        "iri": "http://purl.org/dc/terms/type",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Free-text type names in the local language."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "type_en",
+      "type": "string",
+      "title": "Type (English)",
+      "description": "English type of the unit as GADM records it (ENGTYPE_1 .. ENGTYPE_3: Canton, Department, District, Municipality; 274 distinct values). Empty for countries.",
+      "example": "Canton",
+      "mapping": {
+        "term": "dcterms:type",
+        "iri": "http://purl.org/dc/terms/type",
+        "standard": "DCMI Metadata Terms",
+        "match": "close",
+        "note": "Free-text type names in English."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "iso_code",
+      "type": "string",
+      "title": "ISO 3166-2 code",
+      "description": "ISO 3166-2 code of the division (CH-AG) where GADM has one; level-1 rows only (2,071 of 3,660). Empty elsewhere.",
+      "example": "CH-AG",
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "parent_id",
+      "type": "string",
+      "title": "Parent id",
+      "description": "id of the unit this one lies in: the country for a level-1 unit, the first-order division for a level-2 unit, the second-order division for a level-3 unit. Empty for countries. From the export's parent GID; derived from the id's own structure for the three United Kingdom rows whose export value was NA. The recursive self join of this file.",
+      "example": "CHE",
+      "mapping": {
+        "term": "skos:broader",
+        "iri": "http://www.w3.org/2004/02/skos/core#broader",
+        "standard": "SKOS",
+        "match": "close",
+        "note": "Containment of administrative units."
+      },
+      "xsdType": "xsd:string"
+    },
+    {
+      "name": "country_id",
+      "type": "string",
+      "title": "Country id",
+      "description": "GADM id (alpha-3 code) of the country the unit belongs to; equal to id for level-0 rows. Repeated on every row for filtering.",
+      "example": "CHE",
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "title": "Country name",
+      "description": "GADM name of that country (NAME_0), repeated on every row for filtering.",
+      "example": "Switzerland",
+      "mapping": {
+        "term": "dwc:country",
+        "iri": "http://rs.tdwg.org/dwc/terms/country",
+        "standard": "Darwin Core",
+        "match": "close",
+        "note": "GADM names, not ISO short names."
+      },
+      "xsdType": "xsd:string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "source_fid",
+      "type": "integer",
+      "title": "Source feature id",
+      "description": "Feature id (fid) of the row in the per-level export it came from. Unique within a level, not across levels.",
+      "example": "447",
+      "xsdType": "xsd:integer"
+    }
+  ],
+  "primaryKey": [
+    "id"
+  ],
+  "foreignKeys": [
+    {
+      "fields": [
+        "parent_id"
+      ],
+      "reference": {
+        "resource": "",
+        "fields": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

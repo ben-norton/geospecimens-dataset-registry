@@ -3,9 +3,9 @@
   "name": "geospecimens-dataset-registry",
   "title": "geospecimens.org Dataset Registry",
   "homepage": "https://github.com/ben-norton/geospecimens-dataset-registry",
-  "generated": "2026-12-12T17:49:35-05:00",
-  "commit": "4547524601bdc5f6306eebb675673fb0b3cbb756",
-  "dataset_count": 4,
+  "generated": "2026-12-24T18:14:13-05:00",
+  "commit": "9c897750451e96b3f45ee4b50717f16f5db8b71a",
+  "dataset_count": 13,
   "datasets": [
     {
       "id": "dana-classification",
@@ -63,6 +63,488 @@
               "bytes": 3222,
               "hash": "sha256:a147a8a92a0e201ed19ce84bb2dacfd6f7e771b545dfa34c1d3759f7f6431c14",
               "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/dana-classification/2026-12-11/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gadm",
+      "title": "GADM 4.1 Administrative Areas",
+      "description": "Administrative units of the Database of Global Administrative Areas (GADM), version 4.1, in one table linked by parent_id: 263 countries (level 0), 3,660 first-order divisions (level 1, with their local and English type, ISO 3166-2 code and alternate names), 47,216 second-order (level 2) and 144,192 third-order divisions (level 3). Filter on `level` to work with one level; follow parent_id upwards for the containing unit. The attribute table only: no geometry. Built from the four per-level exports of the GADM 4.1 geopackage made for the Swiss Geological Collections Portal pipeline. GADM allows academic and other non-commercial use only and no redistribution without permission: data.csv and the exports in sources/ are tracked with DVC and are not in the git repository or any release.",
+      "keywords": [
+        "administrative divisions",
+        "countries",
+        "states",
+        "provinces",
+        "districts",
+        "municipalities",
+        "GADM",
+        "gazetteer",
+        "geopolitical",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "GADM-license",
+          "path": "https://gadm.org/license.html",
+          "title": "GADM license: free for academic and other non-commercial use; redistribution or commercial use not allowed without prior permission (summary in GADM-license.txt; data.csv is therefore kept out of git)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). GADM 4.1 Administrative Areas (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: GADM (https://gadm.org).",
+      "created": "2026-12-24T22:08:16Z",
+      "modified": "2026-12-24T22:09:06Z",
+      "current_version": "2026-12-24",
+      "latest_release": "2026-12-24",
+      "path": "datasets/gadm",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/gadm/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-24",
+          "tag": "gadm/2026-12-24",
+          "current": true,
+          "modified": "2026-12-24T22:09:06Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/gadm/2026-12-24",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/gadm/2026-12-24/datasets/gadm",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 14985973,
+              "hash": "sha256:ea0b6b6131090884960f91d073931aed00b0293e216ba0ad288b2e2f28375cfc",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/gadm/2026-12-24/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 3670,
+              "hash": "sha256:3428da53c8f7eb6ec5ababe0470e6a3e2ef79965b6bc681357fb17d99602dae3",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/gadm/2026-12-24/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geologic-timescales",
+      "title": "Geologic Timescales",
+      "description": "Geologic time intervals of 119 international, regional, biostratigraphic, magnetostratigraphic, land-mammal-age and planetary timescales, aggregated by the GeoSpecimens registry. One row per interval per timescale (3,977 rows, 2,735 distinct intervals): labels in English, German, French and Italian; rank; start and end ages in Ma with the source's verbatim values and uncertainties; duration; chart colours; and, for the timescale the interval belongs to, its title, citation, publisher, spatial coverage, version and license. Sources include the International Commission on Stratigraphy chart, Geologic Time Scale 2020 (via the Paleobiology Database), Macrostrat, DeepTimeKB regional standards, GeoWhen, the geomagnetic polarity timescale of Gee & Kent (2007) and planetary timescales. Not a hierarchy: intervals carry no parent link in this version.",
+      "keywords": [
+        "geologic time",
+        "chronostratigraphy",
+        "geochronology",
+        "timescale",
+        "ICS",
+        "stages",
+        "biozones",
+        "magnetic polarity",
+        "land mammal ages",
+        "planetary timescales",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        },
+        {
+          "name": "CC-BY-NC-SA-4.0",
+          "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "title": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (rows whose license column says so: Paleobiology Database and PaleoEarthLabs timescales, 1,960 rows)"
+        },
+        {
+          "name": "MIT",
+          "path": "https://mit-license.org/",
+          "title": "MIT License (DeepTimeKB regional timescales, 495 rows)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). Geologic Timescales (version 2026-12-16) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Compiled from the International Commission on Stratigraphy, Paleobiology Database, Macrostrat, DeepTimeKB, GeoWhen and PaleoEarthLabs; see the citation and license columns for each timescale.",
+      "created": "2026-12-16T16:36:22Z",
+      "modified": "2026-12-16T16:38:02Z",
+      "current_version": "2026-12-16",
+      "latest_release": "2026-12-16",
+      "path": "datasets/geologic-timescales",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/geologic-timescales/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-16",
+          "tag": "geologic-timescales/2026-12-16",
+          "current": true,
+          "modified": "2026-12-16T16:38:02Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/geologic-timescales/2026-12-16",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/geologic-timescales/2026-12-16/datasets/geologic-timescales",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 1799741,
+              "hash": "sha256:c1c70cc768c158c85472e95eb328cd17a35c0f76097e46f80cf5081d68c540ce",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/geologic-timescales/2026-12-16/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 8231,
+              "hash": "sha256:f17103e0d868157e1da34cefe298fd5d99c19fe1bc4b6af4e9a87e13e2628f39",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/geologic-timescales/2026-12-16/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geopolitical",
+      "title": "Geopolitical Units",
+      "description": "Countries and their administrative divisions as recorded in the GeoSpecimens registry, in one table linked by parent_id: 249 ISO 3166-1 countries and territories (ISO English short name, United States Board on Geographic Names conventional name, alpha-2 and alpha-3 codes), 4,892 first-order divisions (states, provinces, regions, cantons... with their country-specific type) for 204 of them, and 3,221 second-order divisions (counties, parishes, municipios, independent cities...) for the United States and its outlying areas. Filter on `level` to work with one level; follow parent_id upwards for the containing unit. Intended as the reference list for the country and state/province fields of specimen records.",
+      "keywords": [
+        "countries",
+        "ISO 3166",
+        "administrative divisions",
+        "states",
+        "provinces",
+        "counties",
+        "gazetteer",
+        "geopolitical",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). Geopolitical Units (version 2026-12-16) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry.",
+      "created": "2026-12-16T16:36:22Z",
+      "modified": "2026-12-16T16:38:03Z",
+      "current_version": "2026-12-16",
+      "latest_release": "2026-12-16",
+      "path": "datasets/geopolitical",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/geopolitical/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-16",
+          "tag": "geopolitical/2026-12-16",
+          "current": true,
+          "modified": "2026-12-16T16:38:03Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/geopolitical/2026-12-16",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/geopolitical/2026-12-16/datasets/geopolitical",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 814701,
+              "hash": "sha256:1c01d3a149663b6c313736722d551b0919aa2bf26421057f59d814fa5602917b",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/geopolitical/2026-12-16/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 3553,
+              "hash": "sha256:0555cf5b98c270850a5f4bbfc1a5b7be849168b79f1341377163872ef07d40ec",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/geopolitical/2026-12-16/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geospecimens-vocabularies",
+      "title": "GeoSpecimens SKOS Vocabularies",
+      "description": "The concepts of the 7 SKOS concept schemes published by GeoSpecimens at kos.geospecimens.org that the Swiss Geological Collections Portal import schema binds columns and assertion values to, in one table of 104 concepts: Aggregate Form (26); Geological Material Assertion Types (17); Geological Specimen Material Category (16); Geological Specimen Name Type (19); Hazard Types (6); Luster (12); Specimen Part Proportion (8). One row per concept with its labels, notation, definition, notes, sources, registration status, hierarchical and mapping relations (IRIs, pipe-separated); filter on `vocabulary` to work with one scheme. Vocabulary versions as published on 2026-12-14. The vocabularies themselves are maintained on kos.geospecimens.org (Turtle, JSON-LD, CSV); this package is their tabular snapshot for reconciliation.",
+      "keywords": [
+        "SKOS",
+        "controlled vocabulary",
+        "luster",
+        "aggregate form",
+        "hazard",
+        "material category",
+        "name type",
+        "assertion types",
+        "mineralogy",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). GeoSpecimens SKOS Vocabularies (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Vocabularies by GeoSpecimens, CC BY 4.0; the Geological Material Assertion Types were developed by the TDWG Mineralogy Extension Task Group.",
+      "created": "2026-12-24T22:08:16Z",
+      "modified": "2026-12-24T22:08:29Z",
+      "current_version": "2026-12-24",
+      "latest_release": "2026-12-24",
+      "path": "datasets/geospecimens-vocabularies",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/geospecimens-vocabularies/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-24",
+          "tag": "geospecimens-vocabularies/2026-12-24",
+          "current": true,
+          "modified": "2026-12-24T22:08:29Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/geospecimens-vocabularies/2026-12-24",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/geospecimens-vocabularies/2026-12-24/datasets/geospecimens-vocabularies",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 76100,
+              "hash": "sha256:fcb4389ab364705177e6772539c8ba4533fa0d7d3c72ee27d5fd908c210d33d7",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/geospecimens-vocabularies/2026-12-24/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 9278,
+              "hash": "sha256:f4e8355b0adf4fea089f05317d0a23bb1a8face7b2eb7ac0a41da916065ce0be",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/geospecimens-vocabularies/2026-12-24/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk500",
+      "title": "Lithostratigraphic Map of Switzerland (GK500)",
+      "description": "Attribute table of the Geological Map of Switzerland 1:500 000 (GK500, swisstopo) for Switzerland and neighbouring regions, one row per map polygon (23,216 rows, no geometry). Each polygon carries its GK500 legend unit (138 lithostratigraphic, chronostratigraphic and lithological units), its age (period, epoch, stage), its tectonic position (domain, subdomain, unit) and the lithological attributes of the Lithological Map of Switzerland 1:500 000 (petrography, lithological group, main rock group), which reuses the GK500 (2005) polygons and attributes them from the Lithological-petrographic Map 1:200 000 (2nd edition, 1963-1967). All values are in German; some columns write umlauts as ae/oe/ue. To work with map units rather than polygons, group by formation_name. Transformed from the GeoSpecimens registry export gk500_lithostratigraphy.csv. Source data: Federal Office of Topography swisstopo.",
+      "keywords": [
+        "geological map",
+        "lithostratigraphy",
+        "lithology",
+        "chronostratigraphy",
+        "tectonics",
+        "Switzerland",
+        "Alps",
+        "GK500",
+        "swisstopo",
+        "geospecimens",
+        "Swiss Geological Collections Portal"
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        },
+        {
+          "name": "swisstopo-OGD",
+          "path": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+          "title": "Terms of use for free geodata and geoservices (OGD) from swisstopo, version 1.3.2021 (applies to the swisstopo source data; a swisstopo source reference is mandatory; text in licenses/swisstopo-OGD-terms-of-use.txt)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). Lithostratigraphic Map of Switzerland (GK500) (version 2026-12-14) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: Federal Office of Topography swisstopo.",
+      "created": "2026-12-14T19:06:12Z",
+      "modified": "2026-12-14T19:25:37Z",
+      "current_version": "2026-12-14",
+      "latest_release": "2026-12-14",
+      "path": "datasets/gk500",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/gk500/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-14",
+          "tag": "gk500/2026-12-14",
+          "current": true,
+          "modified": "2026-12-14T19:25:37Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/gk500/2026-12-14",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/gk500/2026-12-14/datasets/gk500",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 7133902,
+              "hash": "sha256:a0c7ae41bf268b638460a65f2c298c3d7e1e22cd522d64fb690e974986158902",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/gk500/2026-12-14/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 4525,
+              "hash": "sha256:1696138ba8ebcd238946f61193d4bdea3d720feced7f0c4ddd5cb2f911fdd6c2",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/gk500/2026-12-14/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meteorite-classifications",
+      "title": "Meteorite Classifications (Weisberg et al. 2006, extended with the Meteoritical Bulletin)",
+      "description": "Hierarchical classification of meteorites: Weisberg, McCoy & Krot (2006) as the foundation, extended to finer levels with the Meteoritical Bulletin Database (MetBull). 118 nodes over the ranks division > class > clan > group > subgroup (70 from Weisberg et al. 2006, 48 MetBull extensions such as subgroups, lunar lithologies, post-2006 groups, ungrouped bins and intermediates). Each node has a description, its source, its MetBull label, MetBull record counts and a hand-checked SKOS mapping to Wikidata. Petrologic type (H5, CO3.05) and qualifiers (-an, -melt breccia) are facets of a MetBull classification, not ranks, so H5 and H4/5 both belong to the H node. Shared classification structure: base columns id, code, rank, label, parent_id, parent_code, depth, path, mineral_name_uri, followed by scheme-specific extension columns. The hierarchy is a recursive self join parent_id -> id; path gives the materialized root-to-node path for subtree queries without recursion.",
+      "keywords": [
+        "meteorite classification",
+        "meteorites",
+        "chondrites",
+        "achondrites",
+        "Weisberg 2006",
+        "Meteoritical Bulletin",
+        "Wikidata",
+        "planetary science",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). Meteorite Classifications (Weisberg et al. 2006, extended with the Meteoritical Bulletin) (version 2026-12-14) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry",
+      "created": "2026-12-14T18:29:16Z",
+      "modified": "2026-12-14T18:59:47Z",
+      "current_version": "2026-12-14",
+      "latest_release": "2026-12-14",
+      "path": "datasets/meteorite-classifications",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/meteorite-classifications/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-14",
+          "tag": "meteorite-classifications/2026-12-14",
+          "current": true,
+          "modified": "2026-12-14T18:59:47Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/meteorite-classifications/2026-12-14",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/meteorite-classifications/2026-12-14/datasets/meteorite-classifications",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 79819,
+              "hash": "sha256:7f9806233db7ece0974a1c8b14cce9fbfe1e797e5b1f150d329fd6e20d82f05e",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/meteorite-classifications/2026-12-14/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 8207,
+              "hash": "sha256:ebb8b1cf8e8c7ed6a3cec7456162003f19a721c22477994c7354968b2fe0fa76",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/meteorite-classifications/2026-12-14/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metsocbulletin",
+      "title": "Meteoritical Bulletin Database",
+      "description": "Every entry of the Meteoritical Bulletin Database of the Meteoritical Society as exported on 2026-09-10: 86,885 named meteorites and other entries (Official 79,825, Provisional 6,185, Pseudo 299, Doubtful 193, Crater 190, Relict 99), with the record header (name, status, abbreviation, fall or find, years, country, mass, alternate names, the recommended classification and up to five classifications with their sources, the geography section) and the fields of the published write-up (mass, pieces, class, mineral compositions, classifier, type specimen, weathering and shock stage, ...). One row per Database record; the row key is the Database's record number. The Database's text is kept as scraped: numbers and dates are text columns. 1,421 entries are observed falls. The Meteoritical Society states no redistribution license for the Database: data.csv is tracked with DVC and is not in the git repository or any release.",
+      "keywords": [
+        "meteorites",
+        "Meteoritical Bulletin",
+        "Meteoritical Society",
+        "nomenclature",
+        "classification",
+        "falls",
+        "finds",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "MetBull-terms",
+          "path": "https://www.lpi.usra.edu/meteor/",
+          "title": "Meteoritical Bulletin Database, The Meteoritical Society: no redistribution license is stated by the publisher (see MetBull-terms.txt); data.csv is therefore kept out of git"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). Meteoritical Bulletin Database (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: The Meteoritical Society, Meteoritical Bulletin Database.",
+      "created": "2026-12-24T22:08:16Z",
+      "modified": "2026-12-24T22:08:30Z",
+      "current_version": "2026-12-24",
+      "latest_release": "2026-12-24",
+      "path": "datasets/metsocbulletin",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/metsocbulletin/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-24",
+          "tag": "metsocbulletin/2026-12-24",
+          "current": true,
+          "modified": "2026-12-24T22:08:30Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/metsocbulletin/2026-12-24",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/metsocbulletin/2026-12-24/datasets/metsocbulletin",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 60531622,
+              "hash": "sha256:252600a13208b327988d26fc7250afd982e810601d60f413c9bd22e5d954c364",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/metsocbulletin/2026-12-24/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 9201,
+              "hash": "sha256:141bec7483ed15b427c871c6a1f7bf11813f3b3de660f5d91925adf7ae08719f",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/metsocbulletin/2026-12-24/dictionary.csv"
             }
           ]
         }
@@ -253,6 +735,144 @@
               "bytes": 3229,
               "hash": "sha256:00d1fe40b569b1360b2cba8f05979d94c04c03f4722fd7124aacedfcea1c2ad8",
               "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/strunz-classification/2026-12-11/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tk500",
+      "title": "Tectonic Map of Switzerland (TK500)",
+      "description": "Attribute table of the Tectonic Map of Switzerland 1:500 000 (TK500, 4th edition, 2024, swisstopo) for Switzerland and neighbouring regions, one row per map polygon (1,555 rows, no geometry). Each polygon carries its place in the tectonic hierarchy (domain > subdomain > unit > subunit), its TK500 legend code (122 codes), its paleogeographic origin, lithology, age and rock type, and its perimeter and area. Tectonic units group rocks with a common geodynamic history and are separated from one another by tectonic discontinuities; units are grouped into structural domains separated by major discontinuities. The explanatory notes (documentation_url) define each unit. Values are in English. To work with map units rather than polygons, group by tk_id or by the unit columns. Transformed from the GeoSpecimens registry export tk500_tectonic_units.csv. Source data: Federal Office of Topography swisstopo.",
+      "keywords": [
+        "tectonic map",
+        "tectonics",
+        "tectonic units",
+        "nappes",
+        "paleogeography",
+        "Switzerland",
+        "Alps",
+        "TK500",
+        "swisstopo",
+        "geospecimens",
+        "Swiss Geological Collections Portal"
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        },
+        {
+          "name": "swisstopo-OGD",
+          "path": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+          "title": "Terms of use for free geodata and geoservices (OGD) from swisstopo, version 1.3.2021 (applies to the swisstopo source data; a swisstopo source reference is mandatory; text in licenses/swisstopo-OGD-terms-of-use.txt)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). Tectonic Map of Switzerland (TK500) (version 2026-12-14) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: Federal Office of Topography swisstopo.",
+      "created": "2026-12-14T19:05:04Z",
+      "modified": "2026-12-14T19:25:37Z",
+      "current_version": "2026-12-14",
+      "latest_release": "2026-12-14",
+      "path": "datasets/tk500",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/tk500/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-14",
+          "tag": "tk500/2026-12-14",
+          "current": true,
+          "modified": "2026-12-14T19:25:37Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/tk500/2026-12-14",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/tk500/2026-12-14/datasets/tk500",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 622310,
+              "hash": "sha256:011e2564395c45abc4bfd2a0c426ebef2e81cb0e5f0aefedef6ecabccb9b4b8d",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/tk500/2026-12-14/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 4352,
+              "hash": "sha256:5b417725e68482d85cfbc71a874ea6dd32612fb899f4a2262cf09656c99e5eae",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/tk500/2026-12-14/dictionary.csv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world-countries",
+      "title": "World Countries (ISO 3166-1, 37 languages)",
+      "description": "The 249 countries, territories and areas of geographical interest that have an officially assigned ISO 3166-1 code, with their numeric, alpha-2 and alpha-3 codes and their short name in 37 languages (Arabic, Bulgarian, Breton, Czech, Danish, German, Greek, English, Esperanto, Spanish, Estonian, Basque, Persian, Finnish, French, Croatian, Hungarian, Armenian, Italian, Japanese, Korean, Lithuanian, Dutch, Norwegian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Serbian, Swedish, Thai, Turkish, Ukrainian, Simplified and Traditional Chinese), one column per language. From the world_countries project of Stefan Gabos (MIT). Intended for resolving a country name written in any of these languages to its ISO codes and English name, as a complement to the geopolitical dataset, which carries English names only.",
+      "keywords": [
+        "countries",
+        "ISO 3166",
+        "country names",
+        "translations",
+        "multilingual",
+        "gazetteer",
+        "geopolitical",
+        "geospecimens"
+      ],
+      "licenses": [
+        {
+          "name": "MIT",
+          "path": "https://github.com/stefangabos/world_countries/blob/master/LICENSE.md",
+          "title": "MIT License (world_countries, Stefan Gabos; text in LICENSE-MIT.txt)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Ben Norton",
+          "roles": [
+            "creator",
+            "publisher"
+          ],
+          "organization": "geospecimens.org"
+        }
+      ],
+      "citation": "Norton, B. (2026). World Countries (ISO 3166-1, 37 languages) (version 2026-12-24) [Data set]. geospecimens.org. https://github.com/geospecimens/geospecimens-dataset-registry. Source data: world_countries by Stefan Gabos, MIT.",
+      "created": "2026-12-24T22:08:16Z",
+      "modified": "2026-12-24T22:08:29Z",
+      "current_version": "2026-12-24",
+      "latest_release": "2026-12-24",
+      "path": "datasets/world-countries",
+      "datapackage": "https://github.com/ben-norton/geospecimens-dataset-registry/blob/main/datasets/world-countries/datapackage.json",
+      "versions": [
+        {
+          "version": "2026-12-24",
+          "tag": "world-countries/2026-12-24",
+          "current": true,
+          "modified": "2026-12-24T22:08:29Z",
+          "release": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/tag/world-countries/2026-12-24",
+          "tree": "https://github.com/ben-norton/geospecimens-dataset-registry/tree/world-countries/2026-12-24/datasets/world-countries",
+          "resources": [
+            {
+              "name": "data",
+              "path": "data.csv",
+              "bytes": 131244,
+              "hash": "sha256:5b477151f03bdb70e5910dd32193209c3c579417572a2085db08ebbaf285b451",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/world-countries/2026-12-24/data.csv"
+            },
+            {
+              "name": "dictionary",
+              "path": "dictionary.csv",
+              "bytes": 11203,
+              "hash": "sha256:44f3a2b13ce14357e11f9cbd2765fd2d9376a1c41d2b3370960a76415149d61b",
+              "url": "https://github.com/ben-norton/geospecimens-dataset-registry/releases/download/world-countries/2026-12-24/dictionary.csv"
             }
           ]
         }
